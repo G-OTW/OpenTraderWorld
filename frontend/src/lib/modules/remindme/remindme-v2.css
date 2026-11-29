@@ -1,0 +1,464 @@
+/* RemindMe, design V2 (remindme-list.html). Every rule sits under :root .rem.
+   Tokens only; numbers mono
+   tabular; focus is a fill plus a slight scale, never an outline, a border or a halo. */
+
+/* ── Page frame: full width beside the rail, one step off its edges. */
+:root .rem.rem {
+  padding: var(--space-3) var(--space-3) var(--space-8);
+}
+
+/* ── Header: 22/600 title, the count in mono; Channels as a 36px ring button (the shared
+   ChannelButton, restyled here as the other modules' header buttons), Add reminder 36px
+   primary. */
+:root .rem .head {
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  min-height: 36px;
+}
+:root .rem .title {
+  gap: 10px;
+}
+:root .rem h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+}
+:root .rem .sub {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .rem .sub .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .rem .head-actions {
+  gap: 6px;
+}
+:root .rem .head-actions > .nbtn {
+  height: 36px;
+  gap: 7px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .rem .head-actions > .nbtn:hover {
+  background: var(--bg-subtle);
+}
+:root .rem .head-actions > .nbtn:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+:root .rem .head-actions > button.primary {
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  box-shadow: none;
+}
+:root .rem .head-actions > * {
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .rem .head-actions > :focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+:root .rem .head-actions > button.primary:focus-visible {
+  box-shadow: none;
+}
+
+/* ── Filters: status tabs on a surface ring track, the type select and the sort field as
+   36px ring fields, Expand all / Collapse all as 34px ring buttons on the right. */
+:root .rem .controls {
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+:root .rem .seg {
+  gap: 2px;
+  padding: 3px;
+  border: none;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: visible;
+}
+:root .rem .seg-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .rem .seg-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .rem .seg-btn.on {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .rem .seg-btn:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+}
+:root .rem .seg-btn.on:focus-visible {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+}
+:root .rem .type-sel {
+  min-width: 150px;
+}
+:root .rem.rem .type-sel .dd .trigger {
+  height: 36px;
+  gap: 6px;
+  padding: 0 10px 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .rem.rem .type-sel .dd .trigger:hover {
+  background: var(--bg-subtle);
+}
+:root .rem.rem .type-sel .dd .trigger:is(:focus-visible, [aria-expanded='true']) {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .rem .sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-3) 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .rem .sort:hover {
+  border: none;
+  background: var(--bg-subtle);
+}
+:root .rem .sort:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .rem .sort-lab {
+  font-size: 11.5px;
+}
+:root .rem .sort-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .rem .controls-right {
+  gap: 6px;
+}
+:root .rem .controls-right .sort {
+  height: 34px;
+  gap: 7px;
+  padding: 0 var(--space-3);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+/* ── Table (step 1): one surface card (radius 14, ring); sentence-case 11.5 headers; 48px
+   rows on the subtle divider; month rows 36px on the sunken ground (chevron, month 600,
+   count mono at the right); Start and Limit mono, right-aligned; status dot + "Next" + mono
+   date; Edit and Delete as 30px ghost icons. */
+:root .rem .table-wrap {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .rem .rem-tbl {
+  font-size: var(--text-13);
+}
+:root .rem .rem-tbl .c-type { width: 108px; }
+:root .rem .rem-tbl .c-start { width: 168px; }
+:root .rem .rem-tbl .c-limit { width: 70px; }
+:root .rem .rem-tbl .c-status { width: 230px; }
+:root .rem .rem-tbl .c-act { width: 96px; }
+:root .rem .rem-tbl th {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: none;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  text-transform: none;
+  letter-spacing: 0;
+}
+:root .rem .rem-tbl th:nth-child(4),
+:root .rem .rem-tbl th:nth-child(5) {
+  text-align: right;
+}
+:root .rem .rem-tbl td {
+  height: 48px;
+  padding: 0 var(--space-3);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+}
+:root .rem .rem-tbl :is(th, td):first-child {
+  padding-left: 18px;
+}
+:root .rem .rem-tbl :is(th, td):last-child {
+  padding-right: 14px;
+}
+:root .rem .rem-tbl tbody:last-child tr:last-child td {
+  box-shadow: none;
+}
+:root .rem .rem-tbl tbody tr.item:hover td {
+  background: var(--bg-subtle);
+}
+:root .rem .rem-tbl tbody tr:hover {
+  background: transparent;
+}
+
+/* Month rows. */
+:root .rem .rem-tbl tr.grp td {
+  height: 36px;
+  padding: 0;
+  background: var(--bg-sunken);
+  box-shadow: none;
+}
+:root .rem .month-head {
+  height: 36px;
+  gap: var(--space-2);
+  padding: 0 14px 0 18px;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease;
+}
+:root .rem .month-head:hover {
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+}
+:root .rem .month-head:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+}
+:root .rem .chev {
+  color: var(--text-muted);
+}
+:root .rem .month-label {
+  font-weight: var(--weight-semibold);
+}
+:root .rem .month-count {
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Name, linked item, link. */
+:root .rem .strong {
+  font-weight: var(--weight-medium);
+}
+:root .rem .name-cell {
+  gap: 10px;
+}
+:root .rem .linked {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .rem .urllink {
+  gap: var(--space-1);
+  color: var(--text-link);
+  font-size: 12.5px;
+  font-weight: var(--weight-regular);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .rem .urllink:hover {
+  color: var(--text-primary);
+}
+:root .rem .urllink:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+
+/* Type chip: sunken, no frame. */
+:root .rem .kind {
+  padding: 0 7px;
+  border: none;
+  border-radius: 6px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  line-height: 20px;
+}
+
+/* Frequency 500, its details muted on the same line. */
+:root .rem .freq {
+  gap: var(--space-2);
+}
+:root .rem .freq-main {
+  font-weight: var(--weight-medium);
+}
+:root .rem .days {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .rem .sep {
+  padding: 0 2px;
+}
+
+/* Start and Limit: mono, right-aligned; the start time muted. */
+:root .rem .rem-tbl td.start,
+:root .rem .rem-tbl td.limit {
+  text-align: right;
+}
+:root .rem .mono,
+:root .rem .rem-tbl td.limit {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .rem .rem-tbl td.start {
+  font-size: 12.5px;
+}
+:root .rem .time {
+  color: var(--text-muted);
+}
+
+/* Status: dot + word + mono date; Finished muted, Paused amber dot. */
+:root .rem .rem-tbl td.status {
+  color: var(--text-muted);
+}
+:root .rem .status .mono {
+  font-size: 12.5px;
+}
+:root .rem .st-word {
+  margin-right: 2px;
+}
+:root .rem .dot {
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  background: var(--text-muted);
+}
+:root .rem .rem-tbl td.st-upcoming {
+  color: var(--text-primary);
+}
+:root .rem .st-upcoming .dot {
+  background: var(--up);
+}
+:root .rem .st-paused .dot {
+  background: var(--amber);
+}
+
+/* Row actions: 30px ghost icons. */
+:root .rem .row-actions {
+  white-space: nowrap;
+}
+:root .rem .row-actions .icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .rem .row-actions .icon:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .rem .row-actions .icon.danger-hover:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .rem .row-actions .icon:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+}
+
+/* ── States (step 2). A collapsed month keeps a hairline under it, so two closed months
+   in a row read as two rows. */
+:root .rem .rem-tbl tbody:not(:last-child) tr.grp:has(.month-head[aria-expanded='false']) td {
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+/* Loading: the skeleton takes the table's card, one 48px row per bone pair. */
+:root .rem .sk-list {
+  gap: 0;
+  margin-top: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: hidden;
+}
+:root .rem .sk-row {
+  justify-content: center;
+  height: 48px;
+  padding: 0 18px;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .rem .sk-row:last-child {
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  :root .rem.rem {
+    padding: var(--space-3) var(--space-3) 80px;
+  }
+  :root .rem .head-actions > :is(.nbtn, button.primary),
+  :root .rem.rem .type-sel .dd .trigger,
+  :root .rem .sort,
+  :root .rem .controls-right .sort {
+    height: 44px;
+  }
+  :root .rem .seg-btn {
+    height: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .rem :focus-visible,
+  :root .rem.rem .type-sel .dd .trigger[aria-expanded='true'] {
+    scale: none;
+  }
+}

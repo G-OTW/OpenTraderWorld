@@ -1,0 +1,538 @@
+/* Webhooks, design V2 (WEBHOOKS.md). Every rule sits under :root .webhooks-module
+   (or a webhooks class inside its dialogs). Tokens only; numbers mono tabular; focus is a fill
+   plus a slight scale, never an outline, a border or a halo. The doubled module class outranks the page's scoped rules
+   without !important. Not built (WEBHOOKS.md §5, not approved): the dark band (received,
+   enabled, last received, network), the target chip in the module colour with its icon, the
+   flow diagram in Connecting a sender, the numbered circles and code chips in the steps. */
+
+/* ── Step 0: page frame. Full width beside the rail, one step off its edges. */
+:root .webhooks-module.webhooks-module {
+  padding: var(--space-3) var(--space-3) var(--space-8);
+  background: var(--bg-page);
+}
+
+/* ── Step 0: header. Title 22/600 with the count beside it (13 muted, mono figure); the full
+   description under it in muted text (max 880px); Channels a 36px ring tile, New webhook a 36px
+   primary (mint plus on light). */
+:root .webhooks-module.webhooks-module .page-header {
+  margin-bottom: var(--space-3);
+}
+:root .webhooks-module.webhooks-module .page-header .row {
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+:root .webhooks-module.webhooks-module .page-header .titles {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  min-height: 36px;
+}
+:root .webhooks-module.webhooks-module .page-header h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+}
+:root .webhooks-module.webhooks-module .page-header .titles p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .webhooks-module.webhooks-module .page-header > .hint {
+  max-width: 880px;
+  margin: -6px 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+:root .webhooks-module.webhooks-module .page-header .actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+:root .webhooks-module.webhooks-module .page-header .actions > :is(.nbtn, .btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .webhooks-module.webhooks-module .page-header .actions > .nbtn {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+}
+:root .webhooks-module.webhooks-module .page-header .actions > .nbtn:hover {
+  background: var(--bg-subtle);
+}
+:root .webhooks-module.webhooks-module .page-header .actions > .btn.primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: none;
+}
+:root:root:not([data-theme='dark']) .webhooks-module :is(.page-header .actions, .ui-empty .action) > .btn.primary :where(svg) {
+  color: var(--accent);
+}
+:root .webhooks-module.webhooks-module .page-header .actions > :is(.nbtn, .btn):focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  scale: var(--focus-scale-btn);
+}
+
+/* ── Step 0: network warning. The alert strip: warn ground and ink, radius 12, warning icon,
+   the first sentence 600, then the Settings → Network link (underlined, 600) and the tunnel
+   sentence on the next line. Text unchanged. */
+:root .webhooks-module.webhooks-module .netwarn {
+  gap: 10px;
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: var(--text-13);
+  line-height: 1.5;
+}
+:root .webhooks-module.webhooks-module .netwarn > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--warn);
+}
+:root .webhooks-module.webhooks-module .netwarn > div {
+  flex: 1;
+  min-width: 0;
+}
+:root .webhooks-module.webhooks-module .netwarn p + p {
+  margin-top: 0;
+}
+:root .webhooks-module.webhooks-module .netwarn p:first-child {
+  font-weight: var(--weight-semibold);
+}
+:root .webhooks-module.webhooks-module .netwarn a {
+  border-radius: 4px;
+  color: var(--warn);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .webhooks-module.webhooks-module .netwarn a:hover {
+  color: var(--text-primary);
+}
+:root .webhooks-module.webhooks-module .netwarn a:focus-visible {
+  display: inline-block;
+  scale: var(--focus-scale-btn);
+}
+
+/* ── Step 1: endpoints table. One surface (radius 14, ring, no frame); sentence-case muted
+   headers, 56px rows on the subtle divider. Name 600; the target as plain text (the module chip is
+   not approved), its workflow or source muted under it; the masked URL mono 12 on a sunken chip;
+   Received mono 14/500 right; Last received mono 12.5; the status a mono chip (Enabled up,
+   Disabled neutral); Pause / Resume, Log, Edit, Delete 30px icon buttons. */
+:root .webhooks-module.webhooks-module .tablewrap {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .webhooks-module.webhooks-module .tablewrap table.tbl {
+  font-size: var(--text-13);
+}
+:root .webhooks-module.webhooks-module .tablewrap th {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: none;
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+}
+:root .webhooks-module.webhooks-module .tablewrap td {
+  height: 56px;
+  padding: 0 var(--space-3);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+:root .webhooks-module.webhooks-module .tablewrap tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .webhooks-module.webhooks-module .tablewrap :is(th, td):first-child {
+  padding-left: 18px;
+}
+:root .webhooks-module.webhooks-module .tablewrap :is(th, td):last-child {
+  padding-right: var(--space-3);
+}
+:root .webhooks-module.webhooks-module .tablewrap .strong {
+  font-weight: var(--weight-semibold);
+}
+:root .webhooks-module.webhooks-module .tablewrap .hintline {
+  margin-top: 1px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .webhooks-module.webhooks-module .tablewrap td.mono {
+  color: var(--text-secondary);
+}
+:root .webhooks-module.webhooks-module .wh-url {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+:root .webhooks-module.webhooks-module .tablewrap td.num {
+  font-family: var(--font-mono);
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+}
+:root .webhooks-module.webhooks-module .tablewrap td.when {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+:root .webhooks-module.webhooks-module .tablewrap td.when.never {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-13);
+  letter-spacing: 0;
+}
+/* Status and log chips: mono 11/500, radius 5, no frame; the tone on its soft ground. */
+:root .webhooks-module.webhooks-module .badge,
+:root .wh-events.wh-events .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+}
+:root :is(.webhooks-module.webhooks-module, .wh-events.wh-events) .badge.green {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root :is(.webhooks-module.webhooks-module, .wh-events.wh-events) .badge.red {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .webhooks-module.webhooks-module .tablewrap td.actions {
+  white-space: nowrap;
+}
+:root .webhooks-module.webhooks-module .tablewrap td.actions .icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .webhooks-module.webhooks-module .tablewrap td.actions .icon svg {
+  width: 13px;
+  height: 13px;
+}
+:root .webhooks-module.webhooks-module .tablewrap td.actions .icon:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .webhooks-module.webhooks-module .tablewrap td.actions .icon.danger-hover:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .webhooks-module.webhooks-module .tablewrap td.actions .icon:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+
+/* ── Step 1: Connecting a sender. A white widget (radius 14, ring): 46px head with the 14/600
+   title, then the four steps as rows on the subtle divider, 13.5 primary ink. The plain list
+   numbers stay (numbered circles and code chips are not approved), set mono and muted. */
+:root .webhooks-module.webhooks-module .card.setup {
+  margin-top: var(--space-3);
+  padding: 0 var(--space-5) var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .webhooks-module.webhooks-module .card.setup h3 {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  margin: 0 calc(-1 * var(--space-1));
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .webhooks-module.webhooks-module .card.setup .steps {
+  gap: 0;
+  margin: 0;
+  padding-left: 36px;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+:root .webhooks-module.webhooks-module .card.setup .steps li {
+  padding: 10px 0;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .webhooks-module.webhooks-module .card.setup .steps li:last-child {
+  box-shadow: none;
+}
+:root .webhooks-module.webhooks-module .card.setup .steps li::marker {
+  color: var(--text-link);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+
+/* ════════ Step 2: form, log and states not in the mockups (shared components only) ════════
+   The create / edit form, the URL shown once, the delivery log and the delete confirm take the
+   shared V2 modal shell (`shell`); the form fields are the global V2 fields. Empty list: the
+   shared EmptyState as a surface widget with the frost icon tile (as Prompts and Resources);
+   loading: the skeleton rows in the table surface; a failed call: the error on the down ground. */
+:root .webhooks-module.webhooks-module > .ui-empty {
+  gap: 0;
+  padding: 40px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .webhooks-module.webhooks-module > .ui-empty .icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-3);
+  border: none;
+  border-radius: 12px;
+  background: var(--otw-frost);
+  color: var(--text-link);
+}
+:root:root[data-theme='dark'] .webhooks-module > .ui-empty .icon {
+  background: var(--bg-selected);
+}
+:root .webhooks-module.webhooks-module > .ui-empty .title {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+}
+:root .webhooks-module.webhooks-module > .ui-empty .desc {
+  max-width: 420px;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .webhooks-module.webhooks-module > .ui-empty .action {
+  margin-top: var(--space-3);
+}
+:root .webhooks-module.webhooks-module > .ui-empty .action > .btn.primary {
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .webhooks-module.webhooks-module > .ui-empty .action > .btn.primary:focus-visible {
+  transform: none;
+  filter: none;
+  scale: var(--focus-scale-btn);
+}
+:root .webhooks-module.webhooks-module .tablewrap[aria-busy='true'] td {
+  height: 56px;
+}
+:root .webhooks-module.webhooks-module > .ui-error {
+  align-items: center;
+  margin: 0 0 var(--space-3);
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--down-bg);
+  color: var(--down);
+  font-size: var(--text-13);
+}
+
+/* Create / edit form (in the modal, outside the module). The inline lines (no workflow, no
+   source) muted 12.5; the new workflow row keeps its name field and New side by side. */
+:root .wh-form.wh-form {
+  gap: 14px;
+}
+:root .wh-form.wh-form > .hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .wh-form.wh-form > .ui-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--down-bg);
+  color: var(--down);
+  font-size: var(--text-13);
+}
+
+/* URL shown once: the sentence muted, the URL mono on the sunken ground with Copy as a ring
+   tile on it (one frame, the block itself has none). */
+:root .wh-created.wh-created > .hint {
+  margin: 0 0 var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.5;
+}
+:root .wh-created.wh-created .block {
+  margin: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-sunken);
+}
+:root .wh-created.wh-created .block pre {
+  padding: var(--space-3) 90px var(--space-3) 14px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  letter-spacing: -0.01em;
+}
+:root .wh-created.wh-created .block .copy {
+  top: 50%;
+  translate: 0 -50%;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .wh-created.wh-created .block .copy:hover {
+  background: var(--bg-subtle);
+}
+:root .wh-created.wh-created .block .copy:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+
+/* Delivery log: one row per delivery on the subtle divider, the status chip, the time mono 12
+   muted, the detail 12.5 secondary; the payload mono 12 on the sunken ground. */
+:root .wh-events.wh-events {
+  margin: 0;
+  padding: 0;
+}
+:root .wh-events.wh-events li.event {
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: none;
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .wh-events.wh-events li.event:last-child {
+  box-shadow: none;
+}
+:root .wh-events.wh-events .event-head {
+  gap: 10px;
+}
+:root .wh-events.wh-events .ev-time {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .wh-events.wh-events .ev-detail {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .wh-events.wh-events .payload {
+  margin: 0;
+  padding: var(--space-2) 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .webhooks-module :is(.page-header .actions > *, .netwarn a, td.actions .icon, .ui-empty .action > *),
+  :root .wh-created .block .copy {
+    scale: none !important;
+  }
+}
+
+/* Phone (max 600px, as the page): each endpoint stays a card inside the one surface, the header
+   label beside each value; the V2 row height, divider and first-cell inset give way to it. */
+@media (max-width: 600px) {
+  :root .webhooks-module.webhooks-module .page-header > .hint {
+    margin-top: var(--space-2);
+  }
+  :root .webhooks-module.webhooks-module .tablewrap tr {
+    padding: var(--space-2) 0;
+    border-bottom: none;
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+  :root .webhooks-module.webhooks-module .tablewrap tr:last-child {
+    box-shadow: none;
+  }
+  :root .webhooks-module.webhooks-module .tablewrap td,
+  :root .webhooks-module.webhooks-module .tablewrap td:is(:first-child, :last-child) {
+    height: auto;
+    padding: var(--space-1) var(--space-4);
+    box-shadow: none;
+    text-align: left;
+  }
+  :root .webhooks-module.webhooks-module .tablewrap td[data-label] {
+    padding-left: calc(38% + var(--space-3));
+  }
+  :root .webhooks-module.webhooks-module .tablewrap td[data-label]::before {
+    left: var(--space-4);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-12);
+    font-weight: var(--weight-regular);
+    letter-spacing: 0;
+  }
+  :root .webhooks-module.webhooks-module .tablewrap td.actions {
+    padding-right: var(--space-2);
+  }
+  :root .webhooks-module.webhooks-module .tablewrap td.actions .icon {
+    width: 44px;
+    height: 44px;
+  }
+  :root .webhooks-module.webhooks-module .wh-url {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :root .webhooks-module.webhooks-module .card.setup {
+    padding: 0 var(--space-4) var(--space-3);
+  }
+  :root .webhooks-module.webhooks-module .card.setup .steps {
+    padding-left: var(--space-6);
+  }
+}

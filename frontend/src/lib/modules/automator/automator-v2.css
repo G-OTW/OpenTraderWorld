@@ -1,0 +1,1274 @@
+/* Automator, design V2 (AUTOMATOR.md). Every rule sits under :root .automator.
+   Tokens only; dates, counts and durations mono tabular; focus is a fill plus a slight scale,
+   never an outline, a border or a halo. The module class is doubled where a page's scoped
+   rule weighs the same otherwise.
+   Not approved, not built (AUTOMATOR.md §5): the failing-workflow alert strip, the dark band
+   on Schedules and Jobs, ACTIVE / PAUSED chips on card schedule lines, the 4-column grid,
+   dimmed past occurrences, the error on the FAILED chip line, the LATE chip. */
+
+/* ── Page frame: 12px off the rail and the header, like every V2 module page. */
+:root .automator.automator {
+  padding: var(--space-3) var(--space-3) var(--space-8);
+  color: var(--text-primary);
+}
+:root .automator.automator > .modnav {
+  margin-bottom: 14px;
+}
+
+/* ── Header: 22/600 title, the count beside it (mono figure), the muted description under
+   it; the actions sit at the right, on the description's baseline. */
+:root .automator.automator .page-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+:root .automator .page-header > .row {
+  display: contents;
+}
+:root .automator .page-header .titles {
+  grid-column: 1;
+}
+:root .automator .page-header .titles:has(> p [data-num]) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+:root .automator.automator .page-header h1 {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.25;
+}
+:root .automator.automator .page-header .titles > p {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+:root .automator.automator .page-header .titles:has(> p [data-num]) > p {
+  margin: 0;
+  font-size: var(--text-13);
+}
+:root .automator .page-header [data-num] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .automator.automator .page-header > .hint {
+  grid-column: 1;
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+:root .automator.automator .page-header .actions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  gap: 6px;
+}
+:root .automator .page-header .actions :is(.btn, button.primary, button.ghost) {
+  height: 36px;
+}
+/* Channels at the New workflow height. */
+:root .automator .page-header .actions .nbtn {
+  height: 36px;
+  gap: 7px;
+  padding: 0 12px;
+  font-size: var(--text-13);
+}
+
+/* ── Chips: mono 11/500, radius 5, filled tint, no hairline. Tone from the Badge class. */
+:root .automator .badge {
+  gap: 3px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+}
+:root .automator .badge.green {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .automator .badge.red {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .automator .badge.amber {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+/* Catch up, running, queued: frost (mint tint, abyss ink). */
+:root .automator .badge.accent {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+
+/* ── Row and card icon actions: 30px, transparent, fill on hover; focus = fill + scale. */
+:root .automator :is(button.icon, a.icon) {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .automator :is(button.icon, a.icon):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .automator :is(button.icon, a.icon).danger-hover:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .automator :is(button, a):focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+:root .automator :is(button.icon, a.icon):focus-visible {
+  background: var(--focus-bg);
+  color: var(--text-primary);
+}
+
+/* ── Surfaces: one white widget with the ring, no hairline frame (tables, the agenda). */
+:root .automator.automator .tablewrap {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+
+/* ── Errors and the way out. */
+:root .automator .fix a {
+  color: var(--text-link);
+}
+
+/* ── Workflows: full-width search and the sort field, both white blocks with the ring and the
+   icon inside; the inner controls are borderless (one control, one frame). */
+:root .automator .v2-only {
+  display: inline-flex;
+  flex: none;
+  color: var(--text-muted);
+}
+:root .automator.automator .controls {
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+:root .automator.automator .controls :is(.search, .sort) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 38px;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .automator.automator .controls .sort {
+  min-width: 0;
+  padding-right: var(--space-1);
+}
+:root .automator.automator .controls :is(.search, .sort):focus-within {
+  background: var(--field-bg-focus);
+  box-shadow: none;
+  scale: var(--focus-scale);
+}
+:root .automator .controls :is(.search, .sort):focus-within .v2-only {
+  color: var(--field-accent);
+}
+:root .automator .controls :is(.search, .sort) > :not(.v2-only) {
+  flex: 1;
+  min-width: 0;
+}
+:root .automator .controls .search input {
+  height: 36px;
+  padding: 0;
+  font-size: var(--text-13);
+}
+:root .automator .controls .search input::placeholder {
+  color: var(--text-muted);
+}
+:root .automator.automator .controls .sort .trigger,
+:root .automator.automator .controls .sort .trigger[aria-expanded='true'] {
+  height: 36px;
+  padding: 0 var(--space-2) 0 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .automator.automator .controls .dir {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .automator.automator .controls .dir.hidden {
+  display: none;
+}
+:root .automator .nomatch {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+
+/* ── Workflow cards: white widgets with the ring, 10px apart; a failing workflow carries a 3px
+   down-colour edge on the left. */
+:root .automator.automator .grid {
+  gap: 10px;
+}
+:root .automator.automator .grid > .card {
+  gap: 0;
+  padding: 14px var(--space-3) 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .automator.automator .grid > .card:has(> .stack) {
+  padding-bottom: 14px;
+}
+:root .automator.automator .grid > .card.failed {
+  box-shadow: inset 3px 0 0 var(--down), var(--ring-surface);
+}
+:root .automator .card > header {
+  gap: var(--space-2);
+  min-width: 0;
+}
+:root .automator.automator .card .star {
+  flex: none;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+}
+:root .automator.automator .card:not(.off) .star:hover {
+  color: var(--channel-2);
+}
+:root .automator.automator .card .name {
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .automator .card .name:hover {
+  color: var(--text-link);
+  text-decoration: none;
+}
+:root .automator .card > header .badge {
+  flex: none;
+}
+:root .automator.automator .card .desc {
+  display: -webkit-box;
+  margin-top: 6px;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.45;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+:root .automator.automator .card .rules {
+  gap: var(--space-1);
+  margin: var(--space-2) 0 var(--space-3);
+}
+:root .automator.automator .card .rules li {
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: var(--text-12);
+}
+:root .automator .card .rules li > svg {
+  flex: none;
+  color: var(--text-muted);
+}
+/* A paused rule reads muted, not faded. */
+:root .automator.automator .card .rules li.paused {
+  opacity: 1;
+  color: var(--text-muted);
+}
+:root .automator.automator .card .rules li.muted {
+  color: var(--text-muted);
+}
+/* The next run stays on the rule's line while it fits, else it drops under it. */
+:root .automator.automator .card .rules li:has(> .next) {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+:root .automator .card .rules .rule {
+  min-width: 0;
+}
+:root .automator.automator .card .next {
+  flex: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .automator.automator .card > footer {
+  min-height: 44px;
+  padding: 6px 0 8px;
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .automator.automator .card .when {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .automator .card .when .at {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .automator.automator .card .actions {
+  gap: 0;
+}
+/* A paused schedule: the amber clock resumes it. */
+:root .automator.automator .card .icon.sched.paused {
+  color: var(--channel-2);
+}
+
+/* ── Data tables (Schedules, Runs, Jobs): 11.5 muted headers, 46px rows on the subtle divider,
+   first column 18px off the edge, hover on the subtle ground; dates mono. */
+:root .automator .tablewrap table.tbl {
+  font-size: var(--text-13);
+}
+:root .automator.automator .tablewrap table.tbl th {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: none;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+}
+:root .automator.automator .tablewrap table.tbl td {
+  height: 46px;
+  padding: 0 var(--space-3);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+}
+:root .automator.automator .tablewrap table.tbl tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .automator.automator .tablewrap table.tbl :is(th, td):first-child {
+  padding-left: 18px;
+}
+:root .automator.automator .tablewrap table.tbl tbody tr:hover {
+  background: transparent;
+}
+:root .automator.automator .tablewrap table.tbl tbody tr:hover td {
+  background: var(--bg-subtle);
+}
+:root .automator .tablewrap .at {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+:root .automator.automator .tablewrap table.tbl td.mono {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .automator.automator .tablewrap .strong a {
+  color: inherit;
+  font-weight: var(--weight-regular);
+}
+:root .automator .tablewrap .strong a:hover {
+  color: var(--text-link);
+  text-decoration: none;
+}
+:root .automator .tablewrap td.actions {
+  width: 1%;
+}
+
+/* ── Schedules: a paused rule reads in muted ink (not faded, its chips keep their tone); the
+   active one carries its name in 600. */
+:root .automator.automator .tablewrap tr.off td {
+  opacity: 1;
+  color: var(--text-muted);
+}
+:root .automator.automator .tablewrap tr:not(.off):has(> td.state) td.strong a {
+  font-weight: var(--weight-semibold);
+}
+:root .automator.automator .tablewrap td.state {
+  white-space: nowrap;
+}
+:root .automator .tablewrap td.state .badge + .badge {
+  margin-left: 2px;
+}
+
+/* ── Header pickers (Agenda and Runs workflow filter): white 38px blocks with the ring, the
+   trigger borderless inside. */
+:root .automator.automator .page-header .actions .trigger {
+  height: 38px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .automator.automator .page-header .actions .trigger[aria-expanded='true'],
+:root .automator.automator .page-header .actions .trigger:focus-visible {
+  background: var(--field-bg-focus);
+  box-shadow: none;
+}
+
+/* The workflow filter sits at the right edge of the header: its menu opens right-aligned
+   so a wide list never runs past the viewport and scrolls the page sideways. */
+.automator.automator .page-header .actions .filter .pop:not(.float) {
+  left: auto;
+  right: 0;
+}
+
+/* ── Agenda: one white surface; a compact toolbar (17/600 month with a mono year, Today as a
+   ring button, ghost arrows, Month / Week segmented on the sunken track), the month grid and
+   the footer with the mono count and the time zone. */
+:root .automator.automator:has(> .calendar-panel) {
+  padding-bottom: var(--space-3);
+}
+:root .automator.automator .calendar-panel {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .automator.automator .calendar-panel .toolbar {
+  min-height: 56px;
+  gap: var(--space-2);
+  padding: var(--space-3) 14px;
+  border-bottom: none;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .automator.automator .calendar-panel h2 {
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .automator .calendar-panel h2 .yr {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+:root .automator.automator .calendar-panel .period-nav {
+  gap: 2px;
+  margin-left: var(--space-2);
+}
+:root .automator.automator .calendar-panel .today-button {
+  height: 32px;
+  margin-right: var(--space-1);
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .automator.automator .calendar-panel .icon-button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+:root .automator.automator .calendar-panel :is(.today-button, .icon-button):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .automator.automator .calendar-panel .view-switch {
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .automator.automator .calendar-panel .view-switch button {
+  min-height: 26px;
+  height: 26px;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .automator.automator .calendar-panel .view-switch button:hover {
+  background: transparent;
+  color: var(--text-primary);
+}
+:root .automator.automator .calendar-panel .view-switch button.active {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .automator.automator .calendar-panel :is(.icon-button, .today-button, .view-switch button):focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .automator.automator .calendar-panel .calendar-footer {
+  min-height: 0;
+  gap: 10px;
+  padding: 10px var(--space-4);
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .automator.automator .calendar-panel .status-dot {
+  width: 7px;
+  height: 7px;
+}
+:root .automator .calendar-panel .calendar-status .count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .automator.automator .calendar-panel .timezone {
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+/* Month grid (FullCalendar): uppercase 11/600 day names, mono day numbers in a 24px circle,
+   today on a mint wash with the number on teal, weekends a shade off the surface. */
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) {
+  --fc-today-bg-color: color-mix(in srgb, var(--accent) 14%, var(--bg-surface));
+  --fc-classic-border: var(--border-subtle);
+  --fc-classic-background: var(--bg-surface);
+  --fc-classic-foreground: var(--text-primary);
+  --fc-classic-muted-foreground: var(--text-muted);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .fc-col-header-cell {
+  height: auto;
+  background: var(--bg-surface);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .fc-col-header-cell-cushion {
+  padding: 10px var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-11);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) :is(.fc-daygrid-day, .fc-timegrid-col, .fc-day-other) {
+  background: var(--bg-surface);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) :is(.fc-daygrid-day, .fc-timegrid-col):is(.fc-day-sat, .fc-day-sun) {
+  background: color-mix(in srgb, var(--text-muted) 4%, var(--bg-surface));
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) :is(.fc-daygrid-day, .fc-timegrid-col):hover {
+  background: var(--bg-subtle);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .fc-daygrid-day-number {
+  width: 24px;
+  height: 24px;
+  margin: var(--space-2) var(--space-2) 2px;
+  color: var(--text-primary);
+  font-size: var(--text-12);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .fc-day-today .fc-daygrid-day-number {
+  background: var(--text-link);
+  color: var(--text-on-active);
+  font-weight: var(--weight-medium);
+}
+/* Run chips: tinted ground, 2px edge in the workflow's colour, name 12/500, time mono 11. */
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .agenda-run {
+  --run-color: var(--channel-1);
+  --run-bg: var(--channel-1-bg);
+  border: none;
+  border-radius: 7px;
+  background: var(--run-bg);
+  box-shadow: inset 2px 0 0 var(--run-color);
+  transition: filter var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .run-tone-1 {
+  --run-color: var(--channel-3);
+  --run-bg: var(--channel-3-bg);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .run-tone-2 {
+  --run-color: var(--data-3);
+  --run-bg: var(--neutral-chip-bg);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .run-tone-3 {
+  --run-color: var(--channel-2);
+  --run-bg: var(--warn-bg);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .agenda-run:hover {
+  border: none;
+  background: var(--run-bg);
+  filter: brightness(0.96);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .fc-daygrid-event {
+  margin: 0 var(--space-2) var(--space-1);
+  padding: 0 7px;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .fc-daygrid-event .fc-event-main {
+  flex: 1;
+  min-width: 0;
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .run-content {
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .run-name {
+  color: var(--text-primary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .run-time {
+  color: var(--text-muted);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .fc-event:focus-visible {
+  outline: none;
+  filter: brightness(0.93);
+  scale: var(--focus-scale-btn);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .fc-daygrid-more-link {
+  color: var(--text-muted);
+}
+:root .fc-popover.otw-agenda-popover {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-pop);
+}
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) .fc-popover-header {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+/* Week view: mono time rail on the subtle dividers. */
+:root :is(.automator.automator .cal.fc, .otw-agenda-popover) :is(.fc-timegrid-slot-label-cushion, .fc-timegrid-axis-cushion) {
+  color: var(--text-muted);
+}
+
+/* ── Runs: header search as a white block with the icon (input borderless inside); sortable
+   headers as plain text buttons; trigger chips (Schedule neutral, Catch up frost, Test warn),
+   duration mono at the right, the error in down ink under the status chip, chevron to open. */
+:root .automator.automator .page-header .actions .search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 280px;
+  height: 38px;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .automator.automator .page-header .actions .search:focus-within {
+  background: var(--field-bg-focus);
+  box-shadow: none;
+  scale: var(--focus-scale);
+}
+:root .automator .page-header .actions .search:focus-within .v2-only {
+  color: var(--field-accent);
+}
+:root .automator .page-header .actions .search > :not(.v2-only) {
+  flex: 1;
+  min-width: 0;
+}
+:root .automator .page-header .actions .search input {
+  height: 36px;
+  padding: 0;
+  font-size: var(--text-13);
+}
+:root .automator .page-header .actions .search input::placeholder {
+  color: var(--text-muted);
+}
+:root .automator.automator .page-header .actions .filter {
+  min-width: 180px;
+}
+:root .automator.automator .tablewrap th .sort {
+  gap: 3px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+}
+:root .automator.automator .tablewrap th .sort:hover {
+  color: var(--text-primary);
+}
+:root .automator.automator .tablewrap th .sort:focus-visible {
+  background: var(--focus-bg);
+}
+:root .automator.automator .tablewrap :is(th, td).dur {
+  text-align: right;
+  white-space: nowrap;
+}
+:root .automator.automator .tablewrap table.tbl td.dur {
+  color: var(--text-primary);
+}
+:root .automator .trg {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  line-height: 21px;
+  white-space: nowrap;
+}
+:root .automator .trg-catchup {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+:root .automator .trg-test {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .automator.automator .tablewrap tr:not(:has(> td.state)) td.strong a {
+  font-weight: var(--weight-medium);
+}
+:root .automator .tablewrap td.strong .badge {
+  margin-left: 6px;
+}
+:root .automator.automator .tablewrap table.tbl td.status {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+:root .automator.automator .tablewrap .err {
+  margin-top: 2px;
+  max-width: 520px;
+  color: var(--down);
+  font-size: var(--text-12);
+}
+
+/* ── Jobs: name 600 with its source muted under it, PAUSED chip in warn; the interval picker as
+   a sunken field (no frame), plain intervals in primary ink; last run as a mono date with its
+   chip and the message under it (errors in down ink); a paused row reads muted, not faded; the
+   unfolded log on the subtle ground with mono times. */
+:root .automator.automator .tablewrap table.tbl td.job {
+  height: 58px;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+:root .automator.automator .tablewrap table.tbl td .muted {
+  color: var(--text-muted);
+}
+:root .automator.automator .tablewrap td.job .name a {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .automator .tablewrap td.job .name a:hover {
+  color: var(--text-link);
+  text-decoration: none;
+}
+:root .automator.automator .tablewrap td.job .small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .automator.automator .tablewrap td.interval {
+  min-width: 160px;
+}
+:root .automator.automator .tablewrap table.tbl td.interval .muted {
+  color: var(--text-primary);
+}
+:root .automator.automator .tablewrap td.interval .trigger {
+  width: auto;
+  min-width: 150px;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .automator.automator .tablewrap td.interval .trigger:hover {
+  background: var(--field-bg-focus);
+}
+:root .automator.automator .tablewrap td.interval .trigger[aria-expanded='true'],
+:root .automator.automator .tablewrap td.interval .trigger:focus-visible {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .automator.automator .tablewrap .last {
+  gap: 6px;
+}
+:root .automator.automator .tablewrap .sum {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .automator.automator .tablewrap tr.paused td:not(.interval) {
+  opacity: 1;
+}
+:root .automator.automator .tablewrap tr.paused td.job .name a {
+  color: var(--text-muted);
+  font-weight: var(--weight-regular);
+}
+:root .automator.automator .tablewrap td.next .muted {
+  color: var(--text-muted);
+}
+:root .automator.automator .tablewrap td.actions .icon.on {
+  background: var(--bg-selected);
+  color: var(--text-link);
+}
+:root .automator.automator .tablewrap tr.log td {
+  height: auto;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  background: var(--bg-subtle);
+}
+:root .automator .tablewrap tr.log .when {
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+:root .automator .tablewrap tr.log .runs li {
+  min-height: 24px;
+}
+
+/* ── Workflow editor (no mockup: same tokens and shared pieces). Header with the back link,
+   22/600 name, quiet save state; schedule pills as ring blocks; notices as filled tints; the
+   grid and the block palette in one white widget; steps on the subtle ground; a task is a
+   sunken tile (no frame inside the step), selected = selected ground + 3px teal edge, a run
+   result = 3px up / down / warn edge. */
+:root .automator.automator.editor {
+  padding: var(--space-3) var(--space-3) 0;
+}
+:root .automator.editor .head {
+  margin-bottom: var(--space-3);
+}
+:root .automator.editor .back {
+  gap: var(--space-1);
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .automator.editor .back:hover {
+  color: var(--text-link);
+}
+:root .automator.automator.editor .nameline,
+:root .automator.automator.editor .nameline .name {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .automator.automator.editor .nameline .name:focus {
+  border-radius: var(--radius-sm);
+  background: var(--field-bg-focus);
+  outline: none;
+  box-shadow: none;
+}
+:root .automator.automator.editor .sub {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .automator.automator.editor .right {
+  gap: 6px;
+}
+:root .automator.automator.editor .savestate {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .automator.automator.editor .savestate.pending {
+  color: var(--warn);
+}
+:root .automator.automator.editor .howto {
+  color: var(--text-link);
+  font-size: 12.5px;
+}
+:root .automator.automator.editor .draft {
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .automator.automator.editor .draft svg {
+  color: var(--warn);
+}
+:root .automator.automator.editor .rulebar {
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+:root .automator.automator.editor .rulebar li {
+  min-height: 30px;
+  gap: 6px;
+  padding: 0 var(--space-1) 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-12);
+}
+:root .automator.automator.editor .rulebar li.paused {
+  opacity: 1;
+  color: var(--text-muted);
+}
+:root .automator.automator.editor .rulebar li > svg {
+  color: var(--text-muted);
+}
+:root .automator.automator.editor .rulebar .rulebtn:hover {
+  color: var(--text-link);
+}
+:root .automator.automator.editor .rulebar .next {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-variant-numeric: tabular-nums;
+}
+:root .automator.automator.editor .rulebar li.paused .next {
+  color: var(--text-muted);
+}
+:root .automator.automator.editor .rulebar .icon {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+}
+:root .automator.automator.editor .work {
+  border: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: hidden;
+}
+:root .automator.automator.editor .board {
+  background: var(--bg-subtle);
+}
+:root .automator.automator.editor .stepgap .tag {
+  background: var(--bg-subtle);
+  font-family: var(--font-sans);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+}
+:root .automator.automator.editor .stepgap.on .line {
+  border-top-color: var(--text-link);
+}
+:root .automator.automator.editor .step {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+}
+:root .automator.automator.editor .step header {
+  border-right: none;
+  box-shadow: inset -1px 0 0 var(--border-subtle);
+}
+:root .automator.automator.editor .step .num {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+:root .automator.automator.editor .step .count {
+  border: none;
+  border-radius: 5px;
+  padding: 0 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+:root .automator.automator.editor .taskgap.on {
+  border-left-color: var(--text-link);
+}
+:root .automator.automator.editor .task {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .automator.automator.editor .task:hover {
+  background: var(--bg-selected);
+}
+:root .automator.automator.editor .task.selected {
+  background: var(--bg-selected);
+  box-shadow: inset 3px 0 0 var(--otw-teal);
+}
+:root .automator.automator.editor .task.ok {
+  box-shadow: inset 3px 0 0 var(--up);
+}
+:root .automator.automator.editor .task.failed {
+  box-shadow: inset 3px 0 0 var(--down);
+}
+:root .automator.automator.editor .task:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .automator.automator.editor .task .title {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .automator.automator.editor .task .sub {
+  color: var(--text-muted);
+  font-size: var(--text-11);
+}
+:root .automator.automator.editor .task .dot { background: var(--text-muted); }
+:root .automator.automator.editor .task .dot.ok { background: var(--up); }
+:root .automator.automator.editor .task .dot.failed { background: var(--down); }
+:root .automator.automator.editor .task .dot.simulated { background: var(--channel-2); }
+:root .automator.automator.editor .task .flag {
+  color: var(--text-muted);
+}
+:root .automator.automator.editor .mobile-move button,
+:root .automator.automator.editor .mobile-workspace button {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+}
+:root .automator.automator.editor .mobile-workspace button.current {
+  background: var(--bg-active);
+  box-shadow: none;
+  color: var(--text-on-active);
+}
+/* Block palette: the right column of the same widget, split by a subtle line; the search as a
+   sunken field with no frame; group titles 11/600 muted; endpoints with a mono verb chip. */
+:root .automator.automator.editor .rail {
+  border-left: none;
+  box-shadow: inset 1px 0 0 var(--border-subtle);
+  background: var(--bg-surface);
+}
+:root .automator.automator.editor .rail > .search {
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .automator.automator.editor .rail > .search input {
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .automator.automator.editor .rail > .search input:focus {
+  background: var(--field-bg-focus);
+  outline: none;
+  box-shadow: none;
+  scale: var(--focus-scale);
+  caret-color: var(--field-accent);
+}
+:root .automator.automator.editor .rail .grouptitle {
+  color: var(--text-muted);
+  font-size: var(--text-11);
+  font-weight: var(--weight-semibold);
+}
+:root .automator.automator.editor .rail :is(.block, .ep, .modhead) {
+  border-radius: var(--radius-md);
+}
+:root .automator.automator.editor .rail :is(.block, .ep, .modhead):hover {
+  background: var(--bg-subtle);
+}
+:root .automator.automator.editor .rail .block strong {
+  font-weight: var(--weight-semibold);
+}
+:root .automator.automator.editor .rail .block em {
+  color: var(--text-muted);
+}
+:root .automator.automator.editor .rail .count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .automator.automator.editor .rail .verb {
+  border-radius: 5px;
+  font-family: var(--font-mono);
+}
+:root .automator.automator.editor section.trace {
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .automator.automator.editor section.trace h3 {
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Run detail (no mockup): the started date mono beside the workflow name, chips and the
+   trigger chip in the meta row, duration mono, the run error in down ink; the back link quiet. */
+:root .automator.automator .page-header .actions .back {
+  gap: var(--space-1);
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .automator.automator .page-header .actions .back:hover {
+  color: var(--text-link);
+}
+:root .automator.automator .page-header > .meta {
+  grid-column: 1;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .automator.automator .page-header > .meta .mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .automator.automator .page-header > .err {
+  grid-column: 1 / -1;
+  color: var(--down);
+  font-size: var(--text-13);
+}
+
+/* Run trace (run detail and the editor's test trace): one white widget, steps on subtle
+   dividers, a 3px edge in the result tone, payloads on the sunken ground in mono. */
+:root .automator.automator ol.trace {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: hidden;
+}
+:root .automator.automator ol.trace > .step + .step {
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .automator.automator ol.trace > .step:is(.ok, .failed, .simulated) {
+  border-left: none;
+}
+:root .automator.automator ol.trace > .step.ok .row {
+  box-shadow: inset 3px 0 0 var(--up);
+}
+:root .automator.automator ol.trace > .step.failed .row {
+  box-shadow: inset 3px 0 0 var(--down);
+}
+:root .automator.automator ol.trace > .step.simulated .row {
+  box-shadow: inset 3px 0 0 var(--channel-2);
+}
+:root .automator.automator ol.trace .row {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  color: var(--text-primary);
+}
+:root .automator.automator ol.trace .row:hover {
+  background: var(--bg-subtle);
+}
+:root .automator.automator ol.trace .row:focus-visible {
+  background: var(--focus-bg);
+  scale: none;
+}
+:root .automator.automator ol.trace .name {
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .automator.automator ol.trace .ms {
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .automator.automator ol.trace .err {
+  color: var(--down);
+  font-size: var(--text-12);
+}
+:root .automator.automator ol.trace .lbl {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .automator.automator ol.trace pre {
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+}
+:root .automator.automator ol.trace .blob {
+  color: var(--text-link);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .automator :is(button, a):focus-visible {
+    scale: none;
+  }
+}
+
+/* Below the desktop width the tables turn into one record per row (the pages' own layout):
+   each record is the white widget, the list itself has no frame (no card in a card). */
+@media (max-width: 1099px) {
+  :root .automator.automator .tablewrap {
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  :root .automator.automator .tablewrap tbody tr {
+    border: none;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    box-shadow: var(--ring-surface);
+    padding: var(--space-3) var(--space-3) var(--space-2) var(--space-4);
+  }
+  :root .automator.automator .tablewrap table.tbl td,
+  :root .automator.automator .tablewrap table.tbl tbody tr:hover td {
+    height: auto;
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  :root .automator.automator .tablewrap table.tbl :is(th, td):first-child {
+    padding-left: 0;
+  }
+  :root .automator.automator .tablewrap td.actions {
+    width: 100%;
+  }
+  :root .automator.automator .tablewrap td[data-label]::before {
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+  }
+  :root .automator.automator .tablewrap .sort {
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    box-shadow: var(--ring-surface);
+  }
+}
+
+/* Phone: actions under the title, full width. */
+@media (max-width: 767px) {
+  :root .automator.automator {
+    padding: var(--space-3) var(--space-3) 80px;
+  }
+  :root .automator.automator .page-header {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+  :root .automator.automator .page-header .actions {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: flex-start;
+  }
+  :root .automator :is(button.icon, a.icon) {
+    width: auto;
+    height: auto;
+  }
+}

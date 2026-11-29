@@ -1,0 +1,998 @@
+/* Community docs, design V2 shared pieces (DOCS.md §2). Every rule sits under
+   :root .docs-module.
+   Tokens only; numbers mono tabular; focus is a fill plus a slight scale, never an outline.
+   Doubled module class where the page's scoped rule has the same weight otherwise. */
+
+/* ── Module frame: favorites sidebar and the browser, 12px apart. */
+:root .docs-module.docs-module {
+  padding: var(--space-3);
+  color: var(--text-primary);
+}
+:root .docs-module .layout {
+  gap: var(--space-3);
+}
+
+/* ── Fields: one framed block on the surface (search icon, borderless input inside), focus C
+   (the warm mint fill, teal icon and caret, slight scale). */
+:root .docs-module.docs-module .docs-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: 0;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  cursor: text;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .docs-module.docs-module .docs-field:focus-within {
+  background: var(--field-bg-focus);
+  box-shadow: none;
+  color: var(--field-accent);
+  scale: var(--focus-scale);
+}
+:root .docs-module .docs-field > svg {
+  flex: none;
+}
+:root .docs-module.docs-module .docs-field .search {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  caret-color: var(--field-accent);
+  font-size: var(--text-13);
+}
+:root .docs-module .docs-field .search::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── Favorites sidebar: 248px, the search with the sync tile above one floating surface
+   (Favorites title and count, collapsible category groups, doc rows, the open doc in frost). */
+:root .docs-module.docs-module .fav-pane {
+  width: 248px;
+  flex: 0 0 248px;
+  align-self: flex-start;
+  max-height: 100%;
+  gap: var(--space-2);
+  padding: 0;
+  border: none;
+}
+:root .docs-module .fav-head {
+  gap: 6px;
+}
+:root .docs-module .fav-field {
+  flex: 1;
+  height: 36px;
+}
+:root .docs-module.docs-module .icon-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+}
+:root .docs-module.docs-module .icon-btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .docs-module .icon-btn .spin {
+  display: inline-flex;
+}
+:root .docs-module.docs-module .fav-list {
+  gap: 1px;
+  padding: var(--space-2);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+}
+:root .docs-module .fav-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-1) 6px 6px 10px;
+  color: var(--text-link);
+}
+:root .docs-module .fav-title svg {
+  fill: currentColor;
+}
+:root .docs-module .fav-title > span:first-of-type {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+}
+:root .docs-module .fav-title-count {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .docs-module.docs-module .fav-group {
+  gap: 1px;
+  margin-bottom: 0;
+}
+:root .docs-module.docs-module .fav-cat-row {
+  gap: var(--space-2);
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font: inherit;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .docs-module.docs-module .fav-cat-row:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .docs-module.docs-module .fav-cat-name {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .docs-module.docs-module .fav-cat-count {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .docs-module .chev {
+  display: inline-flex;
+  color: var(--text-secondary);
+}
+:root .docs-module.docs-module .fav {
+  min-height: 32px;
+  padding: var(--space-1) 10px var(--space-1) 28px;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .docs-module.docs-module .fav:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+/* The open doc: the frost tint in light, the deep teal tint in dark (channel 1 pair). */
+:root .docs-module.docs-module .fav.active {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Top bar: title, the docs search (focus C) and the grid / list segmented icons. */
+:root .docs-module.docs-module .browse-head {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: -2px;
+}
+:root .docs-module .docs-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+}
+:root .docs-module .browse-field {
+  flex: 1 1 360px;
+  max-width: 560px;
+  height: 38px;
+  margin-left: var(--space-3);
+}
+:root .docs-module.docs-module .browse-field .search {
+  font-size: var(--text-14);
+}
+/* Segmented icons on the sunken track, the active one raised on the surface. */
+:root .docs-module.docs-module .seg {
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .docs-module.docs-module .seg button {
+  width: 34px;
+  height: 26px;
+  padding: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .docs-module.docs-module .seg button:hover {
+  color: var(--text-primary);
+}
+:root .docs-module.docs-module .seg button.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+}
+/* Name sort: ring button beside the toggle (as on Resources), tinted once a sort is on. */
+:root .docs-module.docs-module .browse-head .sort {
+  height: 34px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .docs-module.docs-module .browse-head .sort:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .docs-module.docs-module .browse-head .sort.on {
+  color: var(--text-link);
+}
+
+/* ── Categories (DOCS.md §3): section title, 3-column tiles (name, mono count, arrow, up to
+   three doc links split by hairlines, "+n more" in teal), hover = a slightly stronger shadow;
+   the list display as one surface of rows with the same tokens. */
+:root .docs-module .docs-section {
+  margin: 0 2px calc(var(--space-2) - var(--space-4));
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+/* Three columns, fewer once a tile would drop under 240px. */
+:root .docs-module.docs-module .cat-grid {
+  grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 2 * var(--space-3)) / 3)), 1fr));
+  gap: var(--space-3);
+}
+:root .docs-module .cat-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-4) 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  transition: box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .docs-module .cat-tile:hover {
+  box-shadow: var(--ring-surface), var(--shadow-hover);
+}
+/* Keyboard focus on the head: the whole tile takes the focus fill and the slight scale. */
+:root .docs-module .cat-tile:has(.cat-tile-head:focus-visible) {
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .docs-module .cat-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+:root .docs-module .cat-tile-head:focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+}
+/* The head stretches over the tile: a click anywhere outside a doc link opens the category. */
+:root .docs-module .cat-tile-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+:root .docs-module .cat-tile-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+:root .docs-module .cat-tile .cat-name {
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+:root .docs-module .cat-tile-count {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .docs-module .cat-tile-count .num,
+:root .docs-module.docs-module .cat-row .cat-foot em {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .docs-module.docs-module .cat-go {
+  margin-left: auto;
+  color: color-mix(in srgb, var(--text-muted) 60%, transparent);
+}
+:root .docs-module.docs-module :is(.cat-tile:hover, .cat-row:hover) .cat-go {
+  color: var(--text-link);
+  transform: translateX(2px);
+}
+:root .docs-module .cat-links {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: var(--space-3);
+}
+:root .docs-module .cat-link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 5px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+:root .docs-module .cat-link:hover {
+  color: var(--text-link);
+}
+:root .docs-module .cat-link:focus-visible,
+:root .docs-module .cat-more-link:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  color: var(--text-link);
+}
+:root .docs-module .cat-more-link {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin: 6px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-link);
+  font: inherit;
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+:root .docs-module .cat-more-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* List display: one surface, 52px rows split by hairlines, no coloured rule. */
+:root .docs-module.docs-module .cat-list {
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .docs-module.docs-module .cat-row {
+  align-items: center;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) ease;
+}
+:root .docs-module.docs-module .cat-list li:last-child .cat-row {
+  box-shadow: none;
+}
+:root .docs-module.docs-module .cat-row:hover {
+  background: var(--bg-subtle);
+}
+:root .docs-module.docs-module .cat-row:focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+}
+:root .docs-module.docs-module .cat-row .row-main {
+  align-items: baseline;
+  gap: 10px;
+}
+:root .docs-module.docs-module .cat-row .cat-name {
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .docs-module.docs-module .cat-row .cat-doc {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .docs-module.docs-module .cat-row .cat-foot {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .docs-module.docs-module .cat-row .cat-foot em {
+  color: var(--text-primary);
+  font-size: var(--text-12);
+}
+@media (max-width: 767px) {
+  :root .docs-module.docs-module .cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .docs-module .cat-link,
+  :root .docs-module .cat-more-link {
+    min-height: 44px;
+  }
+  :root .docs-module .cat-link {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .docs-module .cat-tile:has(.cat-tile-head:focus-visible),
+  :root .docs-module.docs-module :is(.doc-card, .doc-row):focus-visible {
+    scale: none;
+  }
+}
+/* ── Category (DOCS.md §3): Back to Categories as a ring button, name 19/600 with a mono
+   count chip; doc cards in three columns (title 14.5/600, excerpt clamped to 3 lines, sentence
+   case sunken category tags and the mono date); the list display as one surface of rows with
+   the same tokens. Search results reuse the same doc cards and rows. */
+:root .docs-module.docs-module .center-top {
+  align-items: center;
+  gap: 10px;
+  margin: 0 2px calc(var(--space-3) - var(--space-4));
+}
+:root .docs-module.docs-module .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .docs-module.docs-module .back:hover {
+  background: var(--bg-subtle);
+}
+:root .docs-module.docs-module .cat-heading {
+  margin-left: var(--space-1);
+  color: var(--text-primary);
+  font-size: 19px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+}
+:root .docs-module.docs-module .cat-heading-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 19px;
+  text-transform: none;
+  white-space: nowrap;
+}
+/* Three columns, fewer once a card would drop under 240px. */
+:root .docs-module.docs-module .doc-grid {
+  grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 2 * var(--space-3)) / 3)), 1fr));
+  gap: var(--space-3);
+}
+:root .docs-module.docs-module .doc-card {
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-4) 18px 14px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  transition: box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .docs-module.docs-module .doc-card:hover {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-hover);
+}
+:root .docs-module.docs-module :is(.doc-card, .doc-row):focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .docs-module.docs-module .doc-card .doc-title {
+  font-size: 14.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+:root .docs-module.docs-module .doc-star {
+  color: var(--text-link);
+}
+:root .docs-module.docs-module .doc-card .doc-summary {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+:root .docs-module.docs-module .doc-card .doc-foot {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 14px;
+  border: none;
+}
+:root .docs-module .doc-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+:root .docs-module .doc-tag {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 20px;
+  white-space: nowrap;
+}
+:root .docs-module.docs-module .doc-date {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-variant-numeric: tabular-nums;
+}
+/* List display: one surface, rows of at least 52px split by hairlines, no coloured rule. */
+:root .docs-module.docs-module .doc-list {
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .docs-module.docs-module .doc-row {
+  align-items: center;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .docs-module.docs-module .doc-list li:last-child .doc-row {
+  box-shadow: none;
+}
+:root .docs-module.docs-module .doc-row:hover {
+  background: var(--bg-subtle);
+}
+:root .docs-module.docs-module .doc-row .row-main {
+  align-items: baseline;
+  gap: 10px;
+}
+:root .docs-module.docs-module .doc-row .doc-title {
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .docs-module.docs-module .doc-row .doc-summary {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .docs-module.docs-module .doc-row .row-meta {
+  align-items: center;
+  gap: var(--space-2);
+}
+:root .docs-module.docs-module .doc-row .doc-tags {
+  flex-wrap: nowrap;
+}
+/* Search result groups: the category in sentence case with a mono count. */
+:root .docs-module.docs-module .group-title {
+  margin: 0 2px;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+:root .docs-module.docs-module .group-title em {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+@media (max-width: 767px) {
+  :root .docs-module.docs-module .doc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .docs-module.docs-module .back {
+    height: 44px;
+  }
+  :root .docs-module.docs-module .doc-row .doc-tags {
+    flex-wrap: wrap;
+  }
+  /* The phone layout lets long text wrap; the card excerpt keeps its 3-line clamp. */
+  :root .docs-module.docs-module .doc-card .doc-summary {
+    overflow: hidden;
+  }
+}
+
+/* ── Article reader (DOCS.md §3): Back as the ring button, one surface holding the reading
+   column (max 760px): category chips, the Favorite toggle, title 30px, lede 16px, meta row
+   (sync icon, mono date, Source with its icon) over a hairline, body 15/1.7 with 17/600 h2s and
+   teal underlined links. Content blocks (lists, code, tables, figures, quotes) on tokens. */
+:root .docs-module.docs-module .article {
+  max-width: none;
+  box-sizing: border-box;
+  padding: 32px 40px 40px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .docs-module.docs-module .article > * {
+  max-width: 760px;
+}
+:root .docs-module.docs-module .article-head {
+  margin-bottom: var(--space-6);
+  padding-bottom: 20px;
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .docs-module.docs-module .article-head-row {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+:root .docs-module.docs-module .article .tag {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  line-height: 20px;
+}
+:root .docs-module.docs-module .star {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .docs-module.docs-module .star:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .docs-module.docs-module .star.on {
+  border: none;
+  color: var(--text-link);
+}
+:root .docs-module.docs-module .star:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+:root .docs-module.docs-module .article-head h1 {
+  margin: 14px 0 6px;
+  color: var(--text-primary);
+  font-size: 30px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+:root .docs-module.docs-module .lead {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-16);
+  line-height: 1.45;
+}
+:root .docs-module.docs-module .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .docs-module .meta-date {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .docs-module .meta-sep {
+  color: color-mix(in srgb, var(--text-muted) 60%, transparent);
+}
+:root .docs-module.docs-module .meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-sm);
+  color: var(--text-link);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+:root .docs-module.docs-module .meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root .docs-module.docs-module .meta a:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+/* Body */
+:root .docs-module.docs-module .content {
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+:root .docs-module.docs-module .content > p:first-child {
+  font-size: var(--text-16);
+}
+:root .docs-module.docs-module .content :is(h2, h3) {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+:root .docs-module.docs-module .content h2 {
+  margin: 30px 0 var(--space-2);
+  font-size: 17px;
+}
+:root .docs-module.docs-module .content h3 {
+  margin: 22px 0 6px;
+  font-size: 15px;
+}
+:root .docs-module.docs-module .content p {
+  margin: 0 0 var(--space-3);
+}
+:root .docs-module.docs-module .content :is(ul, ol) {
+  margin: 0 0 var(--space-3);
+  padding-left: 20px;
+}
+:root .docs-module.docs-module .content li {
+  margin: var(--space-1) 0;
+}
+:root .docs-module.docs-module .content strong {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .docs-module.docs-module .content a {
+  border-radius: var(--radius-sm);
+  color: var(--text-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--text-link) 45%, transparent);
+  text-underline-offset: 3px;
+}
+:root .docs-module.docs-module .content a:hover {
+  text-decoration-color: currentColor;
+}
+:root .docs-module.docs-module .content a:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+:root .docs-module.docs-module .content :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+:root .docs-module.docs-module .content pre {
+  margin: 0 0 14px;
+  padding: var(--space-3) 14px;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+:root .docs-module.docs-module .content pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+:root .docs-module.docs-module .content blockquote {
+  margin: 0 0 var(--space-3);
+  padding: 2px 0 2px 14px;
+  box-shadow: inset 2px 0 0 var(--border-subtle);
+  color: var(--text-secondary);
+}
+/* Tables: header muted 11.5/500, rows split by hairlines, no cell frames, tabular figures. */
+:root .docs-module.docs-module .content table {
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: var(--text-13);
+  font-variant-numeric: tabular-nums;
+}
+:root .docs-module.docs-module .content :is(th, td) {
+  padding: 7px var(--space-3);
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .docs-module.docs-module .content th {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+}
+:root .docs-module.docs-module .content :is(th, td):first-child {
+  padding-left: 0;
+}
+:root .docs-module.docs-module .content tr:last-child td {
+  box-shadow: none;
+}
+:root .docs-module.docs-module .content img {
+  border-radius: var(--radius-md);
+}
+:root .docs-module.docs-module .content figure {
+  margin: 18px 0;
+}
+:root .docs-module.docs-module .content figcaption {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+@media (max-width: 767px) {
+  :root .docs-module.docs-module .article {
+    padding: 20px var(--space-4) var(--space-6);
+  }
+  :root .docs-module.docs-module .article-head h1 {
+    font-size: 24px;
+  }
+  :root .docs-module.docs-module .star {
+    height: 44px;
+  }
+}
+
+/* ── States (step 4, shared components only): EmptyState on a surface card with the frost
+   icon tile (compact and bare inside the favorites surface), skeletons in the shape of the
+   page and of the reader, the sync error as a tinted block under the search. */
+:root .docs-module .center > .ui-empty {
+  gap: 0;
+  padding: 40px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .docs-module .ui-empty .icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-3);
+  border: none;
+  border-radius: 12px;
+  background: var(--otw-frost);
+  color: var(--text-link);
+}
+:root:root[data-theme='dark'] .docs-module .ui-empty .icon {
+  background: var(--bg-selected);
+}
+:root .docs-module .ui-empty .title {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .docs-module .ui-empty .desc {
+  max-width: 420px;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .docs-module .fav-list > .ui-empty {
+  padding: var(--space-4) var(--space-2) var(--space-3);
+}
+:root .docs-module .fav-list > .ui-empty .icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: var(--space-2);
+  border-radius: 10px;
+}
+:root .docs-module .fav-list > .ui-empty .desc {
+  font-size: 12.5px;
+}
+/* Skeletons: the page frame (sidebar, top bar, tiles) and the reader surface. */
+:root .docs-module .docs-sk .fav-list {
+  padding: var(--space-3);
+}
+:root .docs-module .docs-sk .cat-tile {
+  gap: var(--space-4);
+  min-height: 150px;
+}
+:root .docs-module .docs-sk .cat-tile:hover {
+  box-shadow: var(--ring-surface);
+}
+:root .docs-module .docs-sk-article .article-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+/* Sync error: a tinted block under the search, the message kept in the error ink. */
+:root .docs-module .fav-pane > .ui-error {
+  padding: var(--space-2) 10px;
+  border-radius: var(--radius-md);
+  background: var(--down-bg);
+  font-size: 12.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .docs-module.docs-module .docs-field:focus-within {
+    scale: none;
+  }
+}
+@media (max-width: 767px) {
+  :root .docs-module.docs-module .fav-pane {
+    width: 100%;
+    flex: none;
+    max-height: none;
+    padding: 0;
+    border: none;
+  }
+  :root .docs-module .fav-field,
+  :root .docs-module.docs-module .icon-btn {
+    height: 44px;
+  }
+  :root .docs-module.docs-module .icon-btn {
+    width: 44px;
+  }
+  :root .docs-module .browse-field {
+    flex: 1 1 100%;
+    max-width: none;
+    height: 44px;
+    margin-left: 0;
+  }
+  :root .docs-module.docs-module .seg button {
+    width: 44px;
+    height: 40px;
+    min-height: 0;
+  }
+}

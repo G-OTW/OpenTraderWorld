@@ -1,0 +1,233 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+ * Base tokens and global element polish.
+ *
+ * The palette, fonts, radii and spacing come from otw-tokens.css, and the legacy token
+ * names module code reads are mapped onto them in otw-bridge.css. This file keeps only
+ * the tokens neither of them defines (spec type scale, paddings, layout, weights, line
+ * heights, z-index, the two raised shadows) and the global element rules below.
+ *
+ * The shell stamps `data-theme` on <html> from the user's choice (Light / Dark / System);
+ * `system` resolves via `prefers-color-scheme`.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Fonts (self-hosted, /static/fonts) ─────────────────────────────────────── */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* ── Light (default) ───────────────────────────────────────────────────────── */
+:root,
+[data-theme='light'],
+:root .otw-scope-light {
+  color-scheme: light;
+
+  /* Reserved elevation: used only for raised controls, menus and modals. */
+  --shadow-2: 0 12px 32px rgba(24, 28, 33, 0.1);
+  --shadow-3: 0 20px 48px rgba(24, 28, 33, 0.14);
+
+  /* No ambient glow. */
+  --glow: transparent;
+
+  /* ── Borders ─────────────────────────────────────────────────────────────── */
+  --hairline: 0.5px;
+  --active-rule: 1.5px;
+
+  /* ── Spec type scale ───────────────────────────────────────────────────────
+     Semantic, exact-px sizes from the design spec. Kept alongside the general
+     --text-* ramp (below): components that must match the spec pixel-for-pixel
+     reference these; the ramp remains for existing generic body/table text. */
+  --fs-page-title: 22px; /* page titles — weight 500 */
+  --fs-item-title: 13.5px; /* item titles — weight 500, ls 0.02em */
+  --fs-body: 12px; /* nav, controls */
+  --fs-desc: 11.5px; /* descriptions — color var(--dim) */
+  --fs-metric-label: 10px; /* UPPERCASE, ls 0.06em, color var(--dim) */
+  --fs-metric-value: 15px; /* monospace */
+  --fs-brand: 12.5px; /* UPPERCASE, ls 0.14em */
+  --fs-section: 9.5px; /* sidebar section titles — mono, UPPER, ls 0.12em */
+  --fs-axis: 10px; /* chart axes — mono, color var(--dim) */
+
+  /* ── Spec spacing (paddings) ───────────────────────────────────────────────── */
+  --pad-tile: 16px 18px; /* module grid cells */
+  --pad-metric: 14px 16px; /* metric cells */
+  --pad-nav: 8px 12px; /* sidebar items */
+  --pad-header: 12px 20px;
+
+  /* Layout */
+  --rail-width: 214px;
+  --topbar-height: 58px;
+
+  /* ── Type scale ──────────────────────────────────────────────────────────── */
+  --text-xs: 0.75rem; /* 12px — table labels, meta, timestamps */
+  --text-sm: 0.8125rem; /* 13px — dense body, table cells */
+  --text-base: 0.875rem; /* 14px — app body default */
+  --text-md: 1rem; /* 16px — section subtitles */
+  --text-lg: 1.375rem; /* 22px — page titles */
+  --text-xl: 1.75rem; /* 28px — key figures (mono) */
+
+  /* Weights: two only — 400 and 500. NEVER 600/700. --fw-semibold aliases 500
+     so any legacy reference stays on-system. */
+  --fw-normal: 400;
+  --fw-medium: 500;
+  /* Spec token names (two weights only). --w-regular = 400, --w-medium = 500. */
+  --w-regular: var(--fw-normal);
+  --w-medium: var(--fw-medium);
+
+  /* Line heights */
+  --lh-tight: 1.25;
+  --lh-base: 1.5;
+
+  /* ── Density ─────────────────────────────────────────────────────────────── */
+  --row-h-lg: 44px;
+
+  /* ── Motion ──────────────────────────────────────────────────────────────── */
+  --ease: ease-out;
+
+  /* ── Z-index scale ───────────────────────────────────────────────────────── */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}
+
+/* ── Dark — EXACT prompt palette ────────────────────────────────────────────── */
+[data-theme='dark'],
+:root .otw-scope-dark {
+  color-scheme: dark;
+
+  --shadow-2: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --shadow-3: 0 20px 48px rgba(0, 0, 0, 0.38);
+  --glow: transparent;
+}
+
+/* System preference: when no explicit choice is stamped, follow the OS — aligned
+   with the dark block above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --shadow-2: 0 12px 32px rgba(0, 0, 0, 0.28);
+    --shadow-3: 0 20px 48px rgba(0, 0, 0, 0.38);
+    --glow: transparent;
+  }
+}
+
+/* ── Global element polish (theme-scoped quality layer) ─────────────────────── */
+
+/* Monospace utility: opt any element into the figure font + tabular alignment. */
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Discreet selection — no bright accent wash. */
+::selection {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* Thin, recessive scrollbars that match the surfaces. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Keyboard focus: a single hairline of accent, no offset. Never a bare
+   `outline: none`. */
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 82%, transparent);
+  outline-offset: 2px;
+}
+
+/* Form controls inherit the app font (browsers default them to system UI). */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Micro-transitions on interactive elements — snappy, never sluggish. */
+button,
+a {
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+
+/* Respect the OS setting globally: any component animation collapses to instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Figures align in every data table. `.num` opts any element outside a table
+   into the same alignment. */
+table,
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Elevation discipline ───────────────────────────────────────────────────
+ * 1 — content sitting on the page: a quiet border and restrained lift.
+ * 2 — menus/modals: a little more lift without blur or glow. */
+.elev-1 {
+  background: var(--surface-raised);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+.elev-2 {
+  background: var(--surface-raised);
+  border: var(--hairline) solid var(--border-control);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+}
+
+/* Click-to-copy log/error feedback (see $lib/ui/copyLog.js). */
+[data-copied] {
+  color: var(--green) !important;
+}
+[data-copied]::after {
+  content: ' ✓ copied';
+  color: var(--green);
+  font-size: 0.85em;
+}

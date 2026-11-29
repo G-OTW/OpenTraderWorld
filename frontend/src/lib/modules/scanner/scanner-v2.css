@@ -1,0 +1,743 @@
+/* Scanner, design V2. Same finish as the Options, Backtest and Trading Journal screens: widgets
+   on the surface with the ring (radius 14, no hairline), filled fields with the focus fill and
+   a slight scale, segmented controls, mono tabular numbers, tinted chips, frost icon tiles.
+   Every rule sits under :root .scanner-module. Layout and behaviour are untouched; sizes that the phone rules of
+   the components raise to 44px are set for wide screens only. */
+
+/* ── Page rhythm: 12px between the header, the tabs and the blocks. */
+:root .scanner-module {
+  gap: var(--space-3);
+}
+:root .scanner-module > .page-header {
+  margin-bottom: 0;
+}
+:root .scanner-module .tabsrow {
+  margin-top: var(--space-3);
+}
+
+/* ── Header shortcuts (Connectors, Channels): the Watchlists header buttons, surface tile
+   with the ring, 32px. */
+:root .scanner-module > .page-header .actions {
+  gap: 6px;
+}
+:root .scanner-module.scanner-module > .page-header .actions :is(.cbtn, .nbtn) {
+  height: 32px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .scanner-module.scanner-module > .page-header .actions :is(.cbtn, .nbtn):hover {
+  background: var(--bg-subtle);
+}
+
+/* ── Widgets: the toolbar band, board views, hive cards, lists and tables standing on the
+   page ground. */
+:root .scanner-module .wrap > .filter-bar,
+:root .scanner-module .card:not(.modal *),
+:root .scanner-module .wrap > .card-list,
+:root .scanner-module .wrap > .scroll {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .scanner-module .wrap > .filter-bar {
+  gap: 6px;
+  padding: 10px var(--space-3);
+}
+:root .scanner-module .wrap > .scroll {
+  overflow-x: auto;
+}
+:root .scanner-module .card :is(h2, h3) {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+/* ── Helper lines and notes: muted 12px. */
+:root .scanner-module :is(.hint, .note, .cap, .sel, .meta, .sum, .lbl, .more):not(.dd *) {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* ── Buttons: 32px surface with the ring, primary keeps its fill, danger the soft down tint,
+   disabled on the sunken ground. */
+:root .scanner-module .btn:not(.primary, .ghost, .danger, .pill, .solid) {
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .scanner-module .btn:not(.primary, .ghost, .danger, .pill, .solid):hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .scanner-module .btn.primary {
+  border: none;
+  border-radius: 9px;
+  font-weight: var(--weight-medium);
+}
+:root .scanner-module .btn.danger {
+  border: none;
+  border-radius: 9px;
+  background: var(--down-bg);
+  box-shadow: none;
+  color: var(--down);
+}
+:root .scanner-module .btn.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--down-bg) 70%, var(--down));
+}
+:root .scanner-module .btn.sm {
+  border-radius: 8px;
+}
+:root .scanner-module .btn:disabled {
+  opacity: 1;
+  background: var(--bg-sunken);
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+/* ── Icon actions: tiles that fill on hover, delete in the down colour. */
+:root .scanner-module button.icon {
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .scanner-module button.icon:hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .scanner-module button.icon.del,
+:root .scanner-module button.icon.del:hover:not(:disabled) {
+  color: var(--down);
+}
+:root .scanner-module button.icon:disabled {
+  opacity: 0.35;
+}
+
+/* ── Fields: one filled block, no frame; focus is the fill plus a slight scale. The chart
+   instrument picker inside Add items keeps its own look. */
+:root .scanner-module
+  :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea):not(:where(div.pick *)) {
+  border-color: transparent;
+  border-radius: 9px;
+  background-color: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  caret-color: var(--field-accent);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .scanner-module
+  :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea):not(:where(div.pick *)):focus {
+  border-color: transparent !important;
+  background-color: var(--field-bg-focus) !important;
+  scale: var(--focus-scale);
+}
+:root .scanner-module :where(input[type='number'], input[type='time']):not(:where(div.pick *)) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .scanner-module input::placeholder {
+  color: var(--text-muted);
+}
+:root .scanner-module :is(.dd .trigger, .ms-toggle):not(:where(div.pick *)) {
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .scanner-module :is(.dd .trigger, .ms-toggle):not(:where(div.pick *)):hover {
+  background: var(--field-bg);
+}
+:root .scanner-module :is(.dd .trigger, .ms-toggle):not(:where(div.pick *)):is([aria-expanded='true'], :focus-visible) {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+/* Field labels: 11.5px sentence case above the control. A dialog keeps the shared label
+   (12/500, components.css). */
+:root .scanner-module .field:not(.modal-body *) > :is(span:first-child, label) {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ── Chips: sunken toggles, the active one mint (boards, signal filters, days, channels). */
+:root .scanner-module .chip {
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .scanner-module .chip:hover {
+  background: var(--field-bg-focus);
+  color: var(--text-primary);
+}
+:root .scanner-module .chip.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Badges: mono 11/500 chips, radius 5, neutral tint. */
+:root .scanner-module .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+  text-transform: none;
+}
+
+/* ── Tables: sentence-case 11.5 headers, 44px rows on the subtle line, mono numbers, the
+   ticker in mono semibold, the timeframe as a small chip. */
+:root .scanner-module table.tbl {
+  font-size: var(--text-13);
+}
+:root .scanner-module table.tbl th {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .scanner-module table.tbl td {
+  padding: 0 var(--space-4);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+:root .scanner-module table.tbl tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .scanner-module table.tbl tbody tr:hover {
+  background: var(--bg-subtle);
+}
+:root .scanner-module table.tbl td.num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .scanner-module table.tbl td.num.pos {
+  color: var(--up);
+}
+:root .scanner-module table.tbl td.num.neg {
+  color: var(--down);
+}
+:root .scanner-module table.tbl .sorter {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+}
+:root .scanner-module table.tbl .sorter:hover {
+  color: var(--text-primary);
+}
+:root .scanner-module table.tbl .sorter.on {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+:root .scanner-module .sym {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+:root .scanner-module a.sym:hover {
+  color: var(--text-link);
+  text-decoration: none;
+}
+:root .scanner-module span.tf {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 18px;
+  vertical-align: 1px;
+}
+:root .scanner-module td.tf,
+:root .scanner-module td.dim {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+/* Checkboxes (row picks, members, alert enabled): the Backtest checkbox. */
+:root .scanner-module input[type='checkbox']:not(.switch *, div.pick *) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: none;
+  border-radius: 5px;
+  background: var(--field-bg);
+  box-shadow: inset 0 0 0 1.5px var(--data-6);
+  cursor: pointer;
+  vertical-align: middle;
+}
+:root .scanner-module input[type='checkbox']:not(.switch *, div.pick *):checked {
+  background: var(--field-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 12px no-repeat;
+  box-shadow: none;
+}
+:root .scanner-module td.hv {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+}
+/* Signal lights: unlit is a sunken disc, lit takes the signal colour. */
+:root .scanner-module .lit {
+  border: none;
+  background: var(--bg-sunken);
+  box-shadow: inset 0 0 0 1.5px var(--data-6);
+}
+:root .scanner-module .lit.on {
+  background: var(--c);
+  box-shadow: none;
+}
+/* Item and live dots. */
+:root .scanner-module .live {
+  background: var(--up);
+}
+/* Hit log: the chart link as a ghost text action; a held row in Run now is marked mint. */
+:root .scanner-module td.go a {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  color: var(--text-link);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+:root .scanner-module td.go a:hover {
+  background: var(--bg-sunken);
+}
+:root .scanner-module td.go {
+  text-align: right;
+}
+:root .scanner-module tr.hit td:first-child {
+  box-shadow: inset 2px 0 0 var(--accent), inset 0 -1px 0 var(--border-subtle);
+}
+
+/* ── Errors on a row: down colour; an alert's error line as a filled down note. */
+:root .scanner-module :is(.err, .errc, .bad, .count.over) {
+  color: var(--down);
+}
+:root .scanner-module .main > .err {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--down-bg);
+}
+
+/* ── Board: board chips and their tools, the live note as a mint chip. */
+:root .scanner-module .boards {
+  gap: 4px;
+}
+:root .scanner-module .note.live {
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 20px;
+}
+:root .scanner-module .pip {
+  background: var(--up);
+}
+/* Board view widget: header on the subtle line, the kind icon in a frost tile. */
+:root .scanner-module .view > header {
+  gap: var(--space-2);
+  padding: 10px 14px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-muted);
+}
+:root .scanner-module .view > header > svg:first-child {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 8px;
+  background: var(--otw-frost);
+  color: var(--text-link);
+}
+:root:root[data-theme='dark'] .scanner-module .view > header > svg:first-child {
+  background: var(--bg-selected);
+}
+:root .scanner-module .view .hv {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .scanner-module .view .tools {
+  gap: 4px;
+}
+/* The view no longer clips (its Display menu opens past it): the table keeps the corners. */
+:root .scanner-module .view > .scroll {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+/* Honeycomb: mono legend, tooltip as a floating surface. */
+:root .scanner-module .hc {
+  padding: var(--space-3) 14px;
+}
+:root .scanner-module .hc .legend {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-variant-numeric: tabular-nums;
+}
+:root .scanner-module .hc .legend .bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+}
+:root .scanner-module .hc .legend .sw {
+  border-radius: 3px;
+}
+:root .scanner-module .hc .tip {
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-pop);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+:root .scanner-module .hc .tip .tt {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .scanner-module .hc .tip .tt span {
+  color: var(--text-muted);
+  font-weight: var(--weight-regular);
+}
+
+/* ── Hives: widget cards without the coloured edge, the colour as a swatch, the count as a
+   mono chip, members as mono chips, actions under a hairline. */
+:root .scanner-module .card.hive {
+  gap: 14px;
+  padding: var(--space-4);
+  border-left: none;
+}
+:root .scanner-module .hive .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+:root .scanner-module .hive .count {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .scanner-module .hive .count.over {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .scanner-module .hive .chips {
+  gap: 4px;
+}
+:root .scanner-module .hive .chips .tk {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  line-height: 22px;
+}
+:root .scanner-module .hive footer {
+  margin: auto calc(-1 * var(--space-4)) 0;
+  padding: var(--space-3) var(--space-4) 0;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+
+/* ── Signal and alert lists: rows on the subtle line, hover fill, name 13/600. */
+:root .scanner-module .wrap > .card-list {
+  overflow: hidden;
+}
+:root .scanner-module .wrap > .card-list li {
+  min-height: 52px;
+  padding: 10px var(--space-4);
+  border-bottom: none;
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  transition: background-color var(--dur-fast) ease;
+}
+:root .scanner-module .wrap > .card-list li:last-child {
+  box-shadow: none;
+}
+:root .scanner-module .wrap > .card-list li:hover {
+  background: var(--bg-subtle);
+}
+:root .scanner-module .wrap > .card-list li.focus {
+  background: var(--otw-frost);
+}
+:root:root[data-theme='dark'] .scanner-module .wrap > .card-list li.focus {
+  background: var(--bg-selected);
+}
+:root .scanner-module .card-list .name {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .scanner-module .card-list .name:hover {
+  color: var(--text-link);
+  text-decoration: none;
+}
+/* Alert signals: each a sunken chip with its colour dot, "and" muted between them. */
+:root .scanner-module .sigs .sig {
+  gap: 6px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-size: var(--text-12);
+  line-height: 20px;
+}
+:root .scanner-module .sigs .and {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  text-transform: none;
+}
+
+/* ── Alert on / off: the switch of the Backtest settings. */
+:root .scanner-module .switch input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  background: var(--data-6);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease;
+}
+:root .scanner-module .switch input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-on-band);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: left var(--dur-fast) ease;
+}
+:root .scanner-module .switch input[type='checkbox']:checked {
+  background: var(--field-accent);
+}
+:root .scanner-module .switch input[type='checkbox']:checked::after {
+  left: 16px;
+}
+
+/* ── Empty states: a widget with the frost icon tile, title 15/600, text kept. */
+:root .scanner-module .wrap > .ui-empty {
+  gap: 0;
+  padding: 40px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .scanner-module .ui-empty .icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-3);
+  border: none;
+  border-radius: 12px;
+  background: var(--otw-frost);
+  color: var(--text-link);
+}
+:root:root[data-theme='dark'] .scanner-module .ui-empty .icon {
+  background: var(--bg-selected);
+}
+:root .scanner-module .ui-empty .title {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+}
+:root .scanner-module .ui-empty .desc {
+  max-width: 420px;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .scanner-module .ui-empty .action {
+  margin-top: var(--space-3);
+}
+
+/* ── Dialogs: the shared Modal draws the shell, the footer and the 40px fields. What is left
+   here is the scanner's own content: the test strip and the result on the subtle ground,
+   colour swatches ringed without a frame, refused rows mono, the member list as a picker
+   box, and Cancel / Close in the footer as the ghost button. */
+:root .scanner-module .modal-foot .btn:not(.primary, .danger, .ghost) {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+:root .scanner-module .modal-foot .btn:not(.primary, .danger, .ghost):hover:not(:disabled) {
+  background: var(--bg-kbd);
+  color: var(--text-primary);
+}
+/* A disabled footer action keeps the module's muted look over the dialog's primary fill,
+   one step darker than the sunken footer it stands on. */
+:root .scanner-module .modal .modal-foot .btn.btn:disabled {
+  background: var(--bg-kbd);
+  color: var(--text-muted);
+}
+:root .scanner-module .modal .test {
+  padding-top: var(--space-3);
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .scanner-module .modal .result {
+  padding: var(--space-3) 14px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .scanner-module .modal .result a {
+  color: var(--text-link);
+}
+:root .scanner-module .modal :is(.ok) {
+  color: var(--up);
+  font-size: var(--text-12);
+}
+:root .scanner-module .modal .refused {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+}
+:root .scanner-module .modal ul.pick {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+:root .scanner-module .modal ul.pick li {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .scanner-module .modal ul.pick li:last-child {
+  box-shadow: none;
+}
+:root .scanner-module .modal ul.pick li:hover {
+  background: var(--bg-subtle);
+}
+:root .scanner-module .modal .pick .tk {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+:root .scanner-module .sw .dot {
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--border-subtle);
+}
+:root .scanner-module .sw .dot.on {
+  box-shadow: 0 0 0 2px var(--text-primary);
+}
+:root .scanner-module .sw .dot:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--text-link);
+  scale: var(--focus-scale-btn);
+}
+:root .scanner-module .modal-body > .hint {
+  margin-bottom: var(--space-2);
+}
+
+/* ── Sizes, wide screens only: the phone keeps its 44px touch targets. */
+@media (min-width: 768px) {
+  :root .scanner-module .btn:not(.sm, .pill, .solid) {
+    height: 32px;
+  }
+  :root .scanner-module .btn.sm {
+    height: 28px;
+  }
+  :root .scanner-module button.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+  }
+  :root .scanner-module .wrap > .filter-bar :is(.chip, button.icon, .btn) {
+    height: 32px;
+  }
+  :root .scanner-module .wrap > .filter-bar button.icon {
+    width: 32px;
+  }
+  :root .scanner-module .wrap > .filter-bar :is(.dd .trigger, input) {
+    height: 34px;
+  }
+  :root .scanner-module .view .tools :is(.flags, .dd .trigger) {
+    height: 28px;
+  }
+  :root .scanner-module table.tbl td {
+    height: 44px;
+  }
+  /* One line per row: the ticker, its dot and timeframe, dates and ages never wrap. */
+  :root .scanner-module table.tbl td:not(.vals, .st, .hv, .errc) {
+    white-space: nowrap;
+  }
+  :root .scanner-module .modal .chip {
+    height: 28px;
+    padding: 0 10px;
+  }
+}
+
+/* Phone: the list and table widgets keep their cards; a card row's divider is the subtle line. */
+@media (max-width: 767px) {
+  :root .scanner-module .wrap > .scroll {
+    padding: 0 var(--space-3);
+  }
+  :root .scanner-module .wrap > .scroll tbody tr {
+    border-bottom-color: var(--border-subtle);
+  }
+  :root .scanner-module .wrap > .scroll .tbl td {
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,623 @@
+/* Calendar, design V2 (calendar-month.html). Every rule sits under :root .cal-page.
+   Tokens only; numbers mono tabular; focus is a fill
+   plus a slight scale (global V2 rule), never an outline, a border or a halo. */
+
+/* ── Page frame: one step off the rail and the window edges. */
+:root .cal-page.cal-page {
+  padding: var(--space-3);
+  gap: var(--space-3);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* ── Header: 22/600 title, the source toggles, Add event 36px primary on the right. */
+:root .cal-page .head {
+  gap: 10px;
+  min-height: 36px;
+  flex-wrap: wrap;
+}
+:root .cal-page .head h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+}
+:root .cal-page .overlay-toggles {
+  margin-left: var(--space-2);
+  gap: 6px;
+}
+/* Source toggle: a surface pill with the ring and a colour square. Off: muted text, the
+   square outlined in its colour. */
+:root .cal-page .head .ov {
+  --c: var(--text-muted);
+  height: 32px;
+  gap: 7px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .cal-page .head .ov.reminder {
+  --c: var(--otw-amber);
+}
+:root .cal-page .head .ov.todo {
+  --c: var(--data-2);
+}
+:root .cal-page .head .ov.goal {
+  --c: var(--otw-mint);
+}
+:root .cal-page .head .ov .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--c);
+  opacity: 1;
+}
+:root .cal-page .head .ov:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .cal-page .head .ov.on {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+:root .cal-page .head .ov.on:hover {
+  background: var(--bg-subtle);
+}
+:root .cal-page .head .ov.on .dot {
+  background: var(--c);
+  box-shadow: none;
+}
+:root .cal-page .head > button.primary {
+  margin-left: auto;
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  box-shadow: none;
+}
+/* Light theme: the primary's icon in mint, as the shared primary pill. */
+:root:root:not([data-theme='dark']) .cal-page .head > button.primary :where(svg) {
+  color: var(--accent);
+}
+
+/* ── Navigation row: previous / Today / next as 36px ring tiles, the view title 18/600 with
+   mono numbers; on the right zoom - / + around the sunken Year / Month / Week / Day track. */
+:root .cal-page .cal-wrap {
+  gap: var(--space-3);
+}
+:root .cal-page .cal-wrap .toolbar {
+  gap: var(--space-2);
+}
+:root .cal-page .cal-wrap .toolbar .nav {
+  gap: var(--space-2);
+}
+:root .cal-page .cal-wrap .toolbar .zoom {
+  gap: 6px;
+}
+:root .cal-page .cal-wrap .toolbar .seg {
+  gap: var(--space-2);
+  border: none;
+}
+:root .cal-page .cal-wrap .toolbar .btn {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .cal-page .cal-wrap .toolbar :is(.btn.arrow, .btn.round) {
+  width: 36px;
+  padding: 0;
+  border-radius: 10px;
+  color: var(--text-secondary);
+}
+:root .cal-page .cal-wrap .toolbar .seg .btn + .btn {
+  border-left: none;
+}
+:root .cal-page .cal-wrap .toolbar .btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .cal-page .cal-wrap .toolbar .btn:disabled {
+  opacity: 0.4;
+}
+:root .cal-page .cal-wrap .toolbar .title {
+  margin-left: 6px;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .cal-page .cal-wrap .toolbar .title .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-medium);
+}
+:root .cal-page .cal-wrap .toolbar .views {
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .cal-page .cal-wrap .toolbar .views .chip {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .cal-page .cal-wrap .toolbar .views .chip + .chip {
+  border-left: none;
+}
+:root .cal-page .cal-wrap .toolbar .views .chip:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+:root .cal-page .cal-wrap .toolbar .views .chip.active {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Phone: the 44px targets stay. */
+@media (max-width: 767px) {
+  :root .cal-page .head > button.primary {
+    margin-left: 0;
+    min-height: 44px;
+  }
+  :root .cal-page .overlay-toggles {
+    margin-left: 0;
+  }
+  :root .cal-page .head .ov {
+    height: auto;
+    min-height: 44px;
+  }
+  :root .cal-page .cal-wrap .toolbar .btn {
+    height: 44px;
+    min-width: 44px;
+  }
+  :root .cal-page .cal-wrap .toolbar :is(.btn.arrow, .btn.round) {
+    width: 44px;
+  }
+  :root .cal-page .cal-wrap .toolbar .views .chip {
+    height: auto;
+    min-height: 40px;
+  }
+}
+
+/* ── Calendar surface: one surface with the ring, radius 14, hairlines between the cells
+   and nothing around them (no frame inside the frame). FullCalendar paints event colours
+   inline, so the event colours below need !important. The `--fc-classic-*` variables feed
+   the classic theme; `--fc-today-bg-color` and `--fc-event-text-color` are read here.
+   FullCalendar mounts the "+n more" popover in <body>: `.otw-cal-popover` brings it the same
+   variables and rules. */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) {
+  --fc-today-bg-color: color-mix(in srgb, var(--otw-mint) 14%, transparent);
+  --fc-event-text-color: var(--otw-abyss);
+  --fc-classic-border: var(--border-subtle);
+  --fc-classic-background: var(--bg-surface);
+  --fc-classic-muted: var(--bg-subtle);
+  --fc-classic-foreground: var(--text-primary);
+  --fc-classic-muted-foreground: var(--text-muted);
+  --fc-classic-today: var(--fc-today-bg-color);
+  --fc-classic-highlight: color-mix(in srgb, var(--otw-mint) 22%, transparent);
+  --fc-classic-primary: var(--otw-mint);
+  --fc-classic-primary-foreground: var(--otw-abyss);
+  --fc-classic-event: var(--otw-mint);
+  --fc-classic-event-contrast: var(--otw-abyss);
+  --fc-classic-now: var(--down);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) :is(.fc-col-header-cell, .fc-daygrid-day):first-child {
+  border-left: none;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) :is(.fc-col-header-cell, .fc-daygrid-day):last-child {
+  border-right: none;
+}
+
+/* Weekday header: small caps, left, a hairline under it. */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-col-header-cell {
+  padding: 0;
+  border-top: none;
+  border-bottom-color: var(--border-subtle);
+  text-align: left;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-col-header-cell-cushion {
+  display: block;
+  padding: 10px var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-11);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Day cell: 8px padding, the number mono 12 in a 24px circle. */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-day-frame {
+  padding: var(--space-2) var(--space-2) 6px;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-day-top {
+  flex-direction: row;
+  justify-content: flex-start;
+  margin-bottom: var(--space-1);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-day-number {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-day-other .fc-daygrid-day-number {
+  color: var(--text-muted);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-day:hover {
+  background: color-mix(in srgb, var(--text-primary) 2%, transparent);
+}
+/* Today: the mint tint on the cell, the number white on a teal circle. */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-day-today {
+  background: var(--fc-today-bg-color) !important;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-day-today .fc-daygrid-day-number {
+  background: var(--data-2);
+  color: var(--text-on-active);
+  font-weight: var(--weight-medium);
+}
+
+/* ── Events: 24px rows, radius 7, 12/500, ellipsis; the time mono 11 muted. The colours keep
+   the solid-fill pattern (the tinted chip with a left edge is a proposal, not approved):
+   reminders amber, ToDos teal, goals mint, personal events their own colour or mint. */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-event {
+  min-height: 24px;
+  margin: 0 var(--space-2);
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 7px;
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-event .fc-event-main {
+  min-width: 0;
+  color: var(--fc-event-text-color);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-event-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: var(--weight-medium);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-event-time {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+/* Timed events in a day cell: the source dot, the time muted, the name in ink. */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-dot-event {
+  color: var(--text-primary);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-dot-event:hover {
+  background: var(--bg-subtle);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-dot-event .fc-event-time {
+  color: var(--text-muted);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-dot-event .fc-event-title {
+  color: var(--text-primary);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-event-dot {
+  margin: 0;
+  border-width: 4px;
+  border-radius: var(--radius-pill);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-event:focus-visible {
+  scale: var(--focus-scale-btn);
+}
+/* Source colours (the toggles' squares). */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-event.otw-src-reminder {
+  --fc-event-text-color: var(--otw-ink);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-event.otw-src-reminder:not(.fc-daygrid-dot-event) {
+  background-color: var(--otw-amber) !important;
+  border-color: var(--otw-amber) !important;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .otw-src-reminder .fc-daygrid-event-dot {
+  border-color: var(--otw-amber) !important;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-event.otw-src-todo {
+  --fc-event-text-color: var(--otw-frost);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-event.otw-src-todo:not(.fc-daygrid-dot-event) {
+  background-color: var(--otw-teal) !important;
+  border-color: var(--otw-teal) !important;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .otw-src-todo .fc-daygrid-event-dot {
+  border-color: var(--data-2) !important;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-event.otw-src-goal {
+  --fc-event-text-color: var(--otw-abyss);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-event.otw-src-goal:not(.fc-daygrid-dot-event) {
+  background-color: var(--otw-mint) !important;
+  border-color: var(--otw-mint) !important;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .otw-src-goal .fc-daygrid-event-dot {
+  border-color: var(--otw-mint) !important;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-block-event:hover {
+  opacity: 0.88;
+}
+/* "+n more": muted, mono count. */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-more-link {
+  margin: 0;
+  padding: 0 7px;
+  border-radius: 7px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-more-link:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+/* Day popover ("+n more"): a raised surface. */
+:root .fc-popover.otw-cal-popover {
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-pop);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-popover-header {
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-surface);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-popover-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+}
+/* Selection while dragging across days. */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-highlight {
+  background: color-mix(in srgb, var(--otw-mint) 22%, transparent);
+}
+
+/* ── Year view (multi-month): month blocks without a frame of their own, the title 14/600
+   on the left, the same hairlines, smaller numbers and a quiet "+n more". */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multiMonthYear-view {
+  border: none;
+  background: transparent;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multimonth-month {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multimonth-title {
+  align-items: flex-start;
+  padding: 0 0 var(--space-2);
+  color: var(--text-primary);
+  text-align: left;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multimonth-title-text {
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multiMonthYear-view .fc-scrollgrid {
+  border: none;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multiMonthYear-view .fc-day-disabled {
+  background: transparent;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multiMonthYear-view .fc-col-header-cell {
+  text-align: center;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multiMonthYear-view .fc-col-header-cell-cushion {
+  padding: 6px 2px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multiMonthYear-view .fc-daygrid-day-frame {
+  padding: var(--space-1);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multiMonthYear-view .fc-daygrid-day-top {
+  justify-content: center;
+  margin: 0;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multiMonthYear-view .fc-daygrid-day-number {
+  width: 20px;
+  height: 20px;
+  font-size: var(--text-11);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multiMonthYear-view .fc-daygrid-event {
+  margin: 0 2px;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-multiMonthYear-view .fc-daygrid-more-link {
+  display: block;
+  padding: 0 2px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-11);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* ── Week and Day (time grid): mono 24-hour axis, hairline under the all-day row, a lighter
+   today column, events with the same radius and type, the now line in the down colour. */
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) :is(.fc-timegrid-slot-label-cushion, .fc-timegrid-axis-cushion) {
+  color: var(--text-muted);
+  font-size: var(--text-11);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-timegrid-slot-label-cushion {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-timegrid-divider {
+  padding: 0 0 1px;
+  border-bottom: none;
+  background: var(--border-subtle);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) :is(.fc-timegrid-axis, .fc-timegrid-slot-label):first-child {
+  border-left: none;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-timegrid-col:last-child {
+  border-right: none;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) :is(.fc-timeGridWeek-view, .fc-timeGridDay-view) .fc-day-today {
+  background: color-mix(in srgb, var(--otw-mint) 7%, transparent) !important;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-timegrid-col:hover {
+  background: color-mix(in srgb, var(--text-primary) 2%, transparent);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-timegrid-event {
+  border: none;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--bg-surface);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-timegrid-event .fc-event-main {
+  padding: 2px 6px;
+  color: var(--fc-event-text-color);
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-timegrid-event .fc-event-time {
+  opacity: 0.8;
+}
+:root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) :is(.fc-timegrid-now-indicator-line, .fc-timegrid-now-indicator-arrow) {
+  border-color: var(--down);
+}
+
+/* ── Event dialog (Modal, portaled out of the page): the reminder row a filled warn band,
+   radius 9, no frame; colour swatches radius 6 with the ring, the chosen one marked inside. */
+:root .ev-form .checkrow {
+  font-size: var(--text-13);
+}
+:root .ev-form .checkrow.remind {
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--warn-bg);
+  color: var(--text-primary);
+}
+:root .ev-form .checkrow.remind.exists {
+  border: none;
+  background: var(--bg-selected);
+  color: var(--text-muted);
+}
+:root .ev-form .swatch {
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ring-surface);
+  transition: scale var(--dur-fast) ease;
+}
+:root .ev-form .swatch.none {
+  background: var(--bg-sunken);
+}
+:root .ev-form .swatch.none::after {
+  color: var(--text-muted);
+}
+:root .ev-form .swatch.active {
+  border: none;
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--text-primary), inset 0 0 0 4px var(--bg-surface);
+}
+:root .ev-form .swatch:focus-visible {
+  scale: var(--focus-scale-btn);
+}
+/* The actions row is the dialog's sticky footer (`.modal-actions`): Delete stays on the left
+   as a quiet action in the down ink, no frame. */
+:root .modal .modal-body .ev-form .modal-actions button.danger {
+  border: none;
+  background: transparent;
+  color: var(--down);
+}
+:root .modal .modal-body .ev-form .modal-actions button.danger:hover:not(:disabled) {
+  background: var(--down-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .cal-page :focus-visible,
+  :root .ev-form :focus-visible {
+    scale: none;
+  }
+}
+
+/* ── Phone: tighter cells so the events keep some width. */
+@media (max-width: 767px) {
+  :root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-col-header-cell {
+    text-align: center;
+  }
+  :root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-col-header-cell-cushion {
+    padding: var(--space-2) 2px;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+  :root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-day-frame {
+    padding: var(--space-1) 2px;
+  }
+  :root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) .fc-daygrid-day-top {
+    justify-content: center;
+  }
+  :root :is(.cal-page .content .fc-host.fc, .otw-cal-popover) :is(.fc-daygrid-event, .fc-daygrid-more-link) {
+    margin: 0 2px;
+    padding: 0 var(--space-1);
+  }
+}
