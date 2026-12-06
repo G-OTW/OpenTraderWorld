@@ -1,0 +1,1162 @@
+/* Time tracker, design V2 (TIMETRACKER.md). Every rule sits under :root .time-module
+   (the page root carries the class). Tokens only; numbers mono tabular; focus is a fill plus a slight scale, never an outline, a
+   border or a halo. The doubled module class outranks the page's scoped rules without
+   !important. */
+
+/* ── Step 0: page frame. 12px padding and gaps on the page ground. */
+:root .time-module.time-module {
+  padding: var(--space-3) var(--space-3) var(--space-6);
+  gap: var(--space-3);
+  background: var(--bg-page);
+}
+
+/* ── Step 0: header. Title 22/600, the tabs as one white segmented pill (active on
+   --bg-active); right: Display as one framed control with its label inside, alerts a 36px ring
+   tile, Add project a 36px primary (mint plus on light). */
+:root .time-module.time-module .head {
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+:root .time-module.time-module .head .title {
+  gap: var(--space-4);
+  min-width: 0;
+}
+:root .time-module.time-module .head .title h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+}
+:root .time-module.time-module .tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: none;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .time-module.time-module .tabs button {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .time-module.time-module .tabs button:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .time-module.time-module .tabs button.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .time-module.time-module .tabs button:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+:root .time-module.time-module .tabs button.active:focus-visible {
+  background: color-mix(in srgb, var(--bg-active) 86%, var(--accent));
+  color: var(--text-on-active);
+}
+:root .time-module.time-module .head-right {
+  gap: 6px;
+  margin-left: auto;
+}
+:root .time-module.time-module .cur-select {
+  height: 36px;
+  gap: 0;
+  padding: 0 0 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .time-module.time-module .cur-select:is(:focus-within, :has(.trigger[aria-expanded='true'])) {
+  position: relative;
+  z-index: var(--z-dropdown);
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .time-module.time-module .cur-select > span {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .time-module.time-module .cur-select .dd {
+  min-width: 0;
+}
+:root .time-module.time-module .cur-select .trigger {
+  height: 36px;
+  gap: 6px;
+  padding: 0 10px 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .time-module.time-module .cur-select .trigger:is(:hover, :focus-visible, [aria-expanded='true']) {
+  outline: none;
+  background: transparent;
+  transform: none;
+  filter: none;
+}
+:root .time-module.time-module .head-right > :is(.rem-icon, button.primary),
+:root .time-module.time-module .ui-empty .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .time-module.time-module .head-right > .rem-icon {
+  width: 36px;
+  padding: 0;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+}
+:root .time-module.time-module .head-right > .rem-icon:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .time-module.time-module :is(.head-right > button.primary, .ui-empty .primary) {
+  gap: 7px;
+  padding: 0 14px;
+  box-shadow: none;
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+/* Light theme: the plus takes the mint on the dark primary; on the mint primary (dark theme) it
+   stays the label ink. */
+:root:root:not([data-theme='dark']) .time-module :is(.head-right > button.primary, .ui-empty .primary) :where(svg) {
+  color: var(--text-on-band-accent);
+}
+:root .time-module.time-module :is(.head-right > :is(.rem-icon, button.primary), .ui-empty .primary):focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  scale: var(--focus-scale-btn);
+}
+:root .time-module.time-module .head-right > .rem-icon:focus-visible {
+  background: var(--focus-bg);
+  color: var(--text-primary);
+}
+
+/* ── Step 1: Timers. Grid 12px gap; a card is a 16px-radius surface on the ring with a 3px inset
+   top line in the project colour (`--tt-color` set on the card); title 14.5/600 and category 12
+   muted; the actions button is a 30px icon tile (pinned = teal); elapsed 30px mono; Start a 38px
+   frost button (Stop the same size on the down tint); budget a 5px rounded bar and a mono label;
+   footer on a hairline with the value mono in the up colour. The budget bar keeps its level
+   colours and the due date its text (project-colour bar and past-due colour are not approved). */
+:root .time-module.time-module .cards {
+  gap: var(--space-3);
+}
+:root .time-module.time-module .cards .card {
+  position: relative;
+  gap: 0;
+  padding: var(--space-4) var(--space-4) 14px;
+  border: none;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: inset 0 3px 0 var(--tt-color, var(--accent)), var(--ring-surface);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+:root .time-module.time-module .cards .card:hover {
+  box-shadow: inset 0 3px 0 var(--tt-color, var(--accent)), var(--ring-surface), var(--shadow-hover);
+}
+:root .time-module.time-module .cards .card.selected {
+  background: var(--bg-selected);
+  box-shadow: inset 0 3px 0 var(--tt-color, var(--accent)), 0 0 0 1px var(--otw-teal-soft);
+}
+:root .time-module.time-module .cards .card:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .time-module.time-module .cards .card.drop-target {
+  outline: 1.5px dashed var(--text-link);
+  outline-offset: -1.5px;
+}
+:root .time-module.time-module .card-head {
+  gap: var(--space-2);
+}
+:root .time-module.time-module .names {
+  min-width: 0;
+  gap: 1px;
+}
+:root .time-module.time-module .pname {
+  color: var(--text-primary);
+  font-size: 14.5px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+}
+:root .time-module.time-module .cat {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .time-module.time-module .card-actions {
+  margin: -6px -6px 0 0;
+}
+:root .time-module.time-module .kebab {
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  gap: 2px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease, opacity var(--dur-fast) ease;
+}
+:root .time-module.time-module .kebab:hover,
+:root .time-module.time-module .card-actions.open .kebab {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .time-module.time-module .kebab.on {
+  background: transparent;
+  color: var(--text-link);
+}
+:root .time-module.time-module .kebab.on:hover,
+:root .time-module.time-module .card-actions.open .kebab.on {
+  background: var(--bg-sunken);
+  color: var(--text-link);
+}
+:root .time-module.time-module .kebab:focus-visible {
+  opacity: 1;
+  outline: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+:root .time-module.time-module .card:focus-within .card-actions .kebab {
+  opacity: 1;
+}
+:root .time-module.time-module .elapsed {
+  margin-top: var(--space-3);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+:root .time-module.time-module .elapsed.running {
+  color: var(--up);
+}
+:root .time-module.time-module .toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  margin-top: var(--space-3);
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 10px;
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .time-module.time-module .toggle.play {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+:root .time-module.time-module .toggle.play :where(svg) {
+  color: var(--text-link);
+}
+:root .time-module.time-module .toggle.play:hover {
+  background: color-mix(in srgb, var(--channel-1-bg) 88%, var(--channel-1));
+}
+:root .time-module.time-module .toggle.stop {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .time-module.time-module .toggle.stop:hover {
+  background: color-mix(in srgb, var(--down-bg) 88%, var(--down));
+}
+:root .time-module.time-module .toggle:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+:root .time-module.time-module .budget {
+  gap: 5px;
+  margin-top: 14px;
+}
+:root .time-module.time-module .budget .bar {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--border-subtle);
+}
+:root .time-module.time-module .budget .fill {
+  border-radius: 3px;
+  background: var(--text-muted);
+}
+:root .time-module.time-module .budget.warn .fill {
+  background: var(--channel-2);
+}
+:root .time-module.time-module :is(.budget.high, .budget.over) .fill {
+  background: var(--down);
+}
+:root .time-module.time-module .budget-label {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .time-module.time-module .budget.warn .budget-label {
+  color: var(--warn);
+}
+:root .time-module.time-module :is(.budget.high, .budget.over) .budget-label {
+  color: var(--down);
+}
+:root .time-module.time-module .meta {
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 10px;
+  padding-top: 10px;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .time-module.time-module .meta:empty {
+  display: none;
+}
+:root .time-module.time-module .meta .rate {
+  color: var(--up);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .time-module.time-module .meta .due {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+/* Card actions menu: a raised surface on the ring with the pop shadow, 32px items, hover tint,
+   Delete in the down colour. */
+:root .time-module.time-module .card-menu {
+  top: calc(100% + 4px);
+  min-width: 200px;
+  padding: var(--space-1);
+  gap: 1px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-pop);
+}
+:root .time-module.time-module .card-menu button {
+  justify-content: flex-start;
+  height: 32px;
+  border: none;
+  background: transparent;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .time-module.time-module .card-menu button svg {
+  color: var(--text-muted);
+}
+:root .time-module.time-module .card-menu button:hover {
+  background: var(--bg-subtle);
+}
+:root .time-module.time-module .card-menu button.on svg {
+  color: var(--text-link);
+}
+:root .time-module.time-module .card-menu button.danger,
+:root .time-module.time-module .card-menu button.danger svg {
+  color: var(--down);
+}
+:root .time-module.time-module .card-menu button.danger:hover {
+  background: var(--down-bg);
+}
+:root .time-module.time-module .card-menu button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  transform: none;
+  filter: none;
+}
+@media (max-width: 1099px), (hover: none) {
+  :root .time-module.time-module .card-move {
+    margin-top: var(--space-3);
+  }
+  :root .time-module.time-module .card-move button {
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    box-shadow: var(--ring-surface);
+    color: var(--text-primary);
+    font-size: var(--text-13);
+  }
+  :root .time-module.time-module .card-move button:focus-visible {
+    outline: none;
+    background: var(--focus-bg);
+    scale: var(--focus-scale-btn);
+    transform: none;
+  }
+}
+
+/* ── Step 2: Breakdown. Filters as 36px surfaces on the ring (date fields with the label
+   inside and a mono value); chart and By timer cards on the surface ring, radius 14, header
+   14/600 with the toggles on the sunken track (picked part raised); totals as two surface
+   tiles (the dark band is not approved); table head 11.5 muted, 48px rows, mono figures,
+   colour square, 5px share bar in the project colour (no share %, not approved). */
+:root .time-module.time-module .filters {
+  gap: var(--space-2);
+}
+:root .time-module.time-module .filters .dd .trigger {
+  height: 36px;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .time-module.time-module .filters .dd .trigger:hover {
+  background: var(--bg-subtle);
+}
+:root .time-module.time-module .filters .dd .trigger:is(:focus-visible, [aria-expanded='true']) {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+  transform: none;
+  filter: none;
+}
+:root .time-module.time-module .filters .date {
+  height: 36px;
+  gap: var(--space-2);
+  padding: 0 6px 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .time-module.time-module .filters .date:focus-within {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .time-module.time-module .filters .date input {
+  height: 34px;
+  padding: 0 var(--space-1);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .time-module.time-module .filters .date input:focus {
+  outline: none;
+  background: transparent;
+  transform: none;
+}
+:root .time-module.time-module .bd {
+  gap: var(--space-3);
+}
+:root .time-module.time-module .bd > .card {
+  padding: 0 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: hidden;
+}
+:root .time-module.time-module .bd > .chart-card {
+  padding: 0 14px 14px;
+}
+:root .time-module.time-module .bd .chart-head {
+  min-height: 46px;
+  margin: 0;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+:root .time-module.time-module .bd > .chart-card .chart-head {
+  padding: 0 2px;
+}
+:root .time-module.time-module .bd > .rank-card .chart-head {
+  padding: 0 var(--space-4);
+}
+:root .time-module.time-module .bd .chart-head h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .time-module.time-module .bd .chart-head h3 .cur {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+:root .time-module.time-module .chart-toggles {
+  gap: 6px;
+}
+:root .time-module.time-module .seg {
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  overflow: visible;
+}
+:root .time-module.time-module .seg button {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-regular);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .time-module.time-module .seg button:hover {
+  color: var(--text-primary);
+}
+:root .time-module.time-module .seg button.active {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .time-module.time-module .seg button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+/* Totals beside the chart: two surface tiles, label 12, value mono 22. */
+:root .time-module.time-module .bd > .rail {
+  gap: var(--space-3);
+}
+:root .time-module.time-module .stat {
+  gap: 2px;
+  padding: 14px var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .time-module.time-module .stat .lbl {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .time-module.time-module .stat strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+/* Chart: the uPlot bars draw themselves (BucketChart, V2 branch); the tooltip is a light
+   surface on the ring (the dark tooltip is not approved), the empty note sunken. */
+:root .time-module.time-module .chart-card .tip {
+  gap: 2px;
+  padding: var(--space-2) 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-pop);
+}
+:root .time-module.time-module .chart-card .tip :is(.tip-bucket, .tip-alt) {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+:root .time-module.time-module .chart-card .tip .tip-val {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .time-module.time-module .chart-card .legend li {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+}
+:root .time-module.time-module .chart-card .legend .swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+:root .time-module.time-module .chart-card .empty,
+:root .time-module.time-module .rank-card > .muted {
+  margin: 0;
+  padding: var(--space-6);
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  text-align: center;
+}
+:root .time-module.time-module .rank-card > .muted {
+  margin: 0 var(--space-4);
+}
+/* By timer table. */
+:root .time-module.time-module table.rank th {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+  border-bottom: none;
+}
+:root .time-module.time-module table.rank th .cur {
+  color: inherit;
+  font-weight: inherit;
+}
+:root .time-module.time-module table.rank > tbody > tr > td {
+  height: 48px;
+  padding: 0 var(--space-3);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .time-module.time-module table.rank > tbody > tr:last-child > td {
+  box-shadow: none;
+}
+:root .time-module.time-module table.rank :is(th, td):first-child {
+  padding-left: 18px;
+}
+:root .time-module.time-module table.rank > thead > tr > th:last-child,
+:root .time-module.time-module table.rank > tbody > tr.rank-row > td:last-child {
+  width: 220px;
+  padding-right: 14px;
+  text-align: left;
+}
+:root .time-module.time-module table.rank > tbody > tr.rank-row > td.num {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .time-module.time-module .rank-row:hover {
+  background: var(--bg-subtle);
+}
+:root .time-module.time-module .rank-row.open {
+  background: var(--bg-selected);
+}
+:root .time-module.time-module .rank-row .name {
+  gap: 10px;
+  min-height: 30px;
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .time-module.time-module .rank-row .name :where(svg) {
+  color: var(--text-muted);
+}
+:root .time-module.time-module .rank-row .name:hover {
+  color: var(--text-link);
+}
+:root .time-module.time-module .rank-row .name:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+:root .time-module.time-module .rank-row .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+:root .time-module.time-module .share {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--border-subtle);
+}
+:root .time-module.time-module .share-fill {
+  border-radius: 3px;
+}
+/* Drill-down runs: a sunken block under the open row, mono figures. */
+:root .time-module.time-module .runs-row > td {
+  padding: var(--space-1) var(--space-4) var(--space-3) 40px;
+  background: var(--bg-selected);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .time-module.time-module table.runs {
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: hidden;
+}
+:root .time-module.time-module table.runs th {
+  font-family: inherit;
+  height: 32px;
+  padding: 0 var(--space-3);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+}
+:root .time-module.time-module table.runs td {
+  height: 36px;
+  padding: 0 var(--space-3);
+  font-size: 12.5px;
+}
+:root .time-module.time-module table.runs td {
+  font-family: inherit;
+}
+:root .time-module.time-module table.runs td.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .time-module.time-module table.runs .note {
+  color: var(--text-secondary);
+}
+:root .time-module.time-module .runs-row .muted {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+
+/* ── Step 3: states not in the mockups (shared tokens only). */
+/* Resume prompt: the warn tint, no frame; Keep running a ring button, Revert the primary. */
+:root .time-module.time-module .resume {
+  padding: 10px 10px 10px var(--space-4);
+  border: none;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: var(--text-13);
+}
+:root .time-module.time-module .resume > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+:root .time-module.time-module .resume-actions {
+  gap: 6px;
+}
+/* Shared button looks for the page's own buttons (resume, ranges form, confirm dialogs). */
+:root .time-module.time-module :is(.resume-actions, .add-range) button:is(.ghost, .primary),
+:root .time-modal.time-modal :is(.actions, .confirm-actions) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .time-module.time-module :is(.resume-actions, .add-range) button.ghost:hover,
+:root .time-modal.time-modal :is(.actions, .confirm-actions) button.ghost:hover {
+  background: var(--bg-subtle);
+}
+:root .time-module.time-module :is(.resume-actions, .add-range) button.primary,
+:root .time-modal.time-modal :is(.actions, .confirm-actions) button.primary {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+}
+:root .time-module.time-module :is(.resume-actions, .add-range) button.primary:hover:not(:disabled),
+:root .time-modal.time-modal :is(.actions, .confirm-actions) button.primary:hover {
+  background: color-mix(in srgb, var(--primary) 88%, var(--primary-fg));
+}
+:root .time-modal.time-modal .confirm-actions button.danger {
+  background: var(--down-bg);
+  box-shadow: none;
+  color: var(--down);
+}
+:root .time-modal.time-modal .confirm-actions button.danger:hover {
+  background: color-mix(in srgb, var(--down-bg) 85%, var(--down));
+}
+:root .time-module.time-module :is(.resume-actions, .add-range) button:is(.ghost, .primary):focus-visible,
+:root .time-modal.time-modal :is(.actions, .confirm-actions) button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+/* Timer ranges (the open card's details): one surface on the ring; the add form is a row of
+   filled fields over a hairline (no frame inside the card); the ranges list reads as rows on
+   hairlines, durations and costs mono. */
+:root .time-module.time-module .details {
+  gap: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: hidden;
+}
+:root .time-module.time-module .details-head {
+  min-height: 46px;
+  padding: 0 var(--space-2) 0 var(--space-4);
+}
+:root .time-module.time-module .details-head h2 {
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .time-module.time-module .details-head .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+:root .time-module.time-module .details-head .close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+:root .time-module.time-module .details-head .close:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .time-module.time-module .details-head .close:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+:root .time-module.time-module .add-range {
+  padding: 2px var(--space-4) 14px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .time-module.time-module .ar-row {
+  gap: 10px;
+}
+:root :is(.time-module.time-module .ar-field, .time-modal.time-modal .field) > span {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .time-module.time-module .ar-field {
+  gap: 5px;
+}
+:root .time-module.time-module .ar-field input,
+:root .time-modal.time-modal .field input:not([type='checkbox']) {
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .time-module.time-module .ar-field input:focus,
+:root .time-modal.time-modal .field input:not([type='checkbox']):focus {
+  outline: none;
+  background: var(--field-bg-focus);
+  box-shadow: none;
+  scale: var(--focus-scale);
+  transform: none;
+}
+:root .time-module.time-module .ar-field input:is([type='number'], [type='datetime-local']),
+:root .time-modal.time-modal .field input:is([type='number'], [type='date']) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root :is(.time-module.time-module .ar-field, .time-modal.time-modal .field) input::placeholder {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+:root .time-module.time-module .ar-mode {
+  gap: 5px;
+}
+:root .time-module.time-module .add-btn {
+  height: 36px;
+}
+:root .time-module.time-module .ar-error {
+  margin-top: var(--space-2);
+  color: var(--down);
+  font-size: var(--text-12);
+}
+:root .time-module.time-module .entries-wrap {
+  border: none;
+  border-radius: 0;
+}
+:root .time-module.time-module .entries-wrap > .muted {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .time-module.time-module table.entries th {
+  height: 34px;
+  padding: 0 var(--space-3);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .time-module.time-module table.entries td {
+  height: 44px;
+  padding: 0 var(--space-3);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .time-module.time-module table.entries tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .time-module.time-module table.entries :is(th, td):first-child {
+  padding-left: var(--space-4);
+}
+:root .time-module.time-module table.entries :is(th, td):last-child {
+  padding-right: var(--space-2);
+}
+:root .time-module.time-module table.entries tbody tr:hover {
+  background: var(--bg-subtle);
+}
+:root .time-module.time-module table.entries td.num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .time-module.time-module table.entries .note {
+  color: var(--text-secondary);
+}
+:root .time-module.time-module table.entries .row-actions .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+}
+:root .time-module.time-module table.entries .row-actions .icon:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .time-module.time-module table.entries .row-actions .icon:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+/* Loading: card-shaped skeletons on the surface ring. */
+:root .time-module.time-module .sk-card {
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: none;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+/* Project form and confirm dialogs (rendered in the shared Modal, outside the page). */
+:root .time-modal.time-modal.proj-form {
+  gap: 14px;
+}
+:root .time-modal.time-modal .field {
+  gap: 5px;
+}
+:root .time-modal.time-modal .field .dd .trigger {
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .time-modal.time-modal .field .dd .trigger:is(:focus-visible, [aria-expanded='true']) {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+  transform: none;
+  filter: none;
+}
+:root .time-modal.time-modal .swatches {
+  gap: var(--space-2);
+}
+:root .time-modal.time-modal .swatch {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 10%, transparent);
+  transition: scale var(--dur-fast) ease;
+}
+:root .time-modal.time-modal .swatch.active {
+  border: none;
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--bg-surface), 0 0 0 1.5px var(--text-primary);
+}
+:root .time-modal.time-modal .swatch:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+:root .time-modal.time-modal .check {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .time-modal.time-modal .actions,
+:root .time-modal.time-modal .confirm-actions {
+  gap: var(--space-2);
+}
+/* The actions rows are the dialog's sticky footer (`.modal-actions`, sized by the Modal):
+   no ring on its buttons. In the two delete confirms the row stays a plain footer (no
+   sunken band, as every confirm) and Delete is the filled destructive action. */
+:root .modal .modal-body .time-modal .modal-actions button {
+  box-shadow: none;
+}
+:root .modal.confirm .modal-body .time-modal .modal-actions.modal-actions {
+  bottom: calc(-1 * var(--space-4));
+  margin-bottom: calc(-1 * var(--space-4));
+  padding-top: var(--space-1);
+  background: transparent;
+  box-shadow: none;
+}
+:root .modal .modal-body .time-modal .modal-actions button.danger {
+  background: var(--down);
+  color: var(--bg-surface);
+}
+:root .modal .modal-body .time-modal .modal-actions button.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--down) 88%, var(--text-primary));
+}
+:root .time-modal.time-modal.confirm p {
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+:root .time-modal.time-modal.confirm p :where(strong, b) {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+@media (max-width: 767px) {
+  :root .time-module.time-module .tabs button {
+    height: 44px;
+  }
+  :root .time-module.time-module .head-right > :is(.rem-icon, button.primary),
+  :root .time-module.time-module .cur-select,
+  :root .time-module.time-module .cur-select .trigger {
+    height: 44px;
+    min-height: 44px;
+  }
+  :root .time-module.time-module .head-right > .rem-icon {
+    width: 44px;
+  }
+  :root .time-module.time-module :is(.resume-actions, .add-range) button:is(.ghost, .primary),
+  :root .time-modal.time-modal :is(.actions, .confirm-actions) button,
+  :root .time-module.time-module :is(.seg button, .details-head .close, table.entries .row-actions .icon, .rank-row .name, .kebab) {
+    min-height: 44px;
+  }
+  :root .time-module.time-module :is(.details-head .close, table.entries .row-actions .icon, .kebab) {
+    min-width: 44px;
+  }
+  :root .time-module.time-module .ar-field input,
+  :root .time-modal.time-modal .field input:not([type='checkbox']),
+  :root .time-modal.time-modal .field .dd .trigger {
+    height: 44px;
+  }
+  :root .time-module.time-module table.entries td {
+    height: auto;
+    box-shadow: none;
+  }
+  :root .time-module.time-module table.entries tbody tr {
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+  :root .time-module.time-module table.entries td[data-label]::before {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .time-module.time-module :is(.tabs button, .cur-select, .head-right > *, .ui-empty .primary) {
+    scale: none;
+    transition: none;
+  }
+}

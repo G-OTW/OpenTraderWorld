@@ -1,0 +1,686 @@
+/* ToDo, design V2 (todo-list.html). Every rule sits under :root .todos.
+   Tokens only; numbers mono tabular;
+   focus is a fill plus a slight scale, never an outline, a border or a halo. */
+
+/* ── Page frame: full width beside the rail, one step off its edges. */
+:root .todos.todos {
+  max-width: none;
+  padding: var(--space-3) var(--space-3) var(--space-8);
+}
+
+/* ── Header: 22/600 title, the open / done summary with mono figures; on the right the
+   timeline toggle and alerts as 36px ring tiles, Add task 36px primary. */
+:root .todos .head {
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  min-height: 36px;
+}
+:root .todos .title {
+  gap: 10px;
+}
+:root .todos h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+}
+:root .todos .sub {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .todos .sub .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .todos .head-actions {
+  gap: 6px;
+}
+:root .todos .head-actions > :is(.tl-toggle, .rem-icon) {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+}
+:root .todos .head-actions > :is(.tl-toggle, .rem-icon):hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+/* Timeline shown: the toggle reads pressed (selected ground, link ink). */
+:root .todos .head-actions > .tl-toggle.on {
+  background: var(--bg-selected);
+  color: var(--text-link);
+}
+:root .todos .head-actions > button.primary {
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  box-shadow: none;
+}
+:root .todos .head-actions > * {
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .todos .head-actions > :focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+:root .todos .head-actions > :is(.tl-toggle, .rem-icon):focus-visible {
+  background: var(--focus-bg);
+  box-shadow: var(--ring-surface);
+}
+:root .todos .head-actions > button.primary:focus-visible {
+  box-shadow: none;
+}
+
+/* ── Filters: status and category tabs on surface tracks, the sort field on the right. */
+:root .todos .td-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+:root .todos .td-tabs {
+  display: inline-flex;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+/* Categories stay on one line and scroll sideways. */
+:root .todos .td-tabs.cat {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:root .todos .td-tabs.cat::-webkit-scrollbar {
+  display: none;
+}
+:root .todos .td-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .todos .td-tab:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .todos .td-tab.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .todos .td-tab:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+}
+:root .todos .td-tab.active:focus-visible {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+}
+:root .todos .td-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  margin-left: auto;
+  padding: 0 var(--space-3) 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .todos .td-sort:hover {
+  background: var(--bg-subtle);
+}
+:root .todos .td-sort:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .todos .td-sort-lab {
+  font-size: 11.5px;
+}
+:root .todos .td-sort-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Task rows (step 1): surface cards (radius 14, ring), the due state as a 3px inset
+   accent on the left, 20px rounded checkbox, title 14/500, meta line with the category
+   chip and the Note disclosure, due text on the right (label + mono date), Edit and
+   Delete as 30px ghost icons. */
+:root .todos .list {
+  gap: var(--space-2);
+}
+:root .todos .item {
+  gap: var(--space-3);
+  padding: 14px 10px 14px var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .todos .item[data-due='overdue'] {
+  box-shadow: inset 3px 0 0 var(--down), var(--ring-surface);
+}
+:root .todos .item[data-due='today'] {
+  box-shadow: inset 3px 0 0 var(--otw-amber), var(--ring-surface);
+}
+:root .todos .item[data-due='soon'] {
+  box-shadow: inset 3px 0 0 var(--accent), var(--ring-surface);
+}
+:root .todos .item .check {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1.5px var(--chart-zero);
+  color: var(--primary-fg);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .todos .item .check:hover {
+  background: var(--bg-selected);
+  box-shadow: inset 0 0 0 1.5px var(--text-link);
+}
+:root .todos .item .check.checked {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+}
+:root .todos .item .check:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .todos .item .check.checked:focus-visible {
+  background: var(--primary);
+}
+:root .todos .row1 {
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+:root .todos .name {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+  line-height: 1.45;
+}
+:root .todos .meta {
+  gap: 10px;
+  margin-top: 6px;
+}
+:root .todos .item .cat-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 0 7px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 20px;
+  text-transform: none;
+}
+:root .todos .meta .cat-tag {
+  margin-top: 0;
+}
+:root .todos .note-hint {
+  gap: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .todos .body.as-button {
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) ease;
+}
+:root .todos .body.as-button:hover .note-hint {
+  color: var(--text-primary);
+}
+:root .todos .body.as-button:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+}
+:root .todos .details {
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.5;
+}
+/* Due state: the word as today (Overdue / Today / Soon), the date and time in mono. */
+:root .todos .due {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+:root .todos .due {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+:root .todos .due b {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+}
+:root .todos .due[data-due='overdue'] {
+  color: var(--down);
+}
+:root .todos .due[data-due='today'] {
+  color: var(--warn);
+}
+:root .todos .due[data-due='soon'] {
+  color: var(--text-link);
+}
+:root .todos .item .actions {
+  gap: 0;
+  margin-top: -5px;
+}
+:root .todos .item .actions button.icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .todos .item .actions button.icon:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .todos .item .actions button.icon.danger-hover:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .todos .item .actions button.icon:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+}
+
+/* ── Done section: a 32px disclosure under the list (count in mono), done rows on the same
+   cards, quieter: struck title in muted ink. */
+:root .todos .done-toggle {
+  gap: 6px;
+  height: 32px;
+  margin-top: 10px;
+  padding: 0 6px 0 2px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .todos .done-toggle:hover {
+  color: var(--text-primary);
+}
+:root .todos .done-toggle .num {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .todos .done-toggle:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .todos .done-list {
+  margin-top: var(--space-1);
+  opacity: 1;
+}
+:root .todos .item.done {
+  background: var(--bg-subtle);
+}
+:root .todos .item.done .name {
+  color: var(--text-muted);
+}
+:root .todos .no-match {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+
+/* ── Timeline panel (step 2): a 260px surface card. Head row on the sunken ground (the
+   breadcrumb, the dated count in mono, zoom out as a 26px ghost icon); one 34px row per
+   bucket (chevron when it opens a finer level, mono label, 5px mint bar with the open
+   share on top, mono count); "n dated" under a hairline. Straight bars, no axis ticks. */
+:root .todos .tl {
+  width: 260px;
+  gap: 0;
+  padding: 14px var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .todos .tl-head {
+  gap: var(--space-2);
+  height: 34px;
+  min-height: 34px;
+  padding: 0 var(--space-1) 0 var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .todos .crumbs {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  overflow: hidden;
+}
+:root .todos .crumb {
+  flex: 0 0 auto;
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .todos .crumb:first-child {
+  margin-left: calc(-1 * var(--space-1));
+}
+:root .todos .crumb:hover:not(:disabled) {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+:root .todos .crumb.last {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .todos .crumb:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .todos .tl .sep {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .todos .tl-total {
+  flex: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+:root .todos .tl .out {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .todos .tl .out:hover:not(:disabled) {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+:root .todos .tl .out:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .todos .tl .rail {
+  gap: 0;
+  margin: var(--space-1) 0 0;
+  border-left: none;
+}
+:root .todos .tl .tick {
+  display: none;
+}
+:root .todos .tl .slot {
+  grid-template-columns: 14px auto minmax(0, 1fr) 22px;
+  gap: 10px;
+  height: 34px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .todos .tl .rail.dense .slot {
+  height: 26px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+:root .todos .tl .slot:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .todos .tl .slot.active {
+  background: var(--bg-selected);
+}
+:root .todos .tl .slot:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .todos .tl .chev {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+}
+:root .todos .tl .lab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+/* The current year, month or day: link ink, semibold (no amber tick). */
+:root .todos .tl .slot.now .lab {
+  color: var(--text-link);
+  font-weight: var(--weight-semibold);
+}
+:root .todos .tl .slot.active .lab {
+  font-weight: var(--weight-semibold);
+}
+:root .todos .tl .slot.empty .lab {
+  color: var(--text-muted);
+  opacity: 1;
+}
+:root .todos .tl .slot.weekend .lab {
+  opacity: 0.7;
+}
+:root .todos .tl .bar-wrap {
+  max-width: none;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--border-subtle);
+}
+:root .todos .tl .bar {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+:root .todos .tl .bar-open {
+  border-radius: 3px;
+  background: var(--accent);
+}
+:root .todos .tl .n {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+:root .todos .tl-empty {
+  margin: var(--space-3) var(--space-1) 0;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .todos .tl-foot {
+  margin-top: 6px;
+  padding-top: var(--space-2);
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .todos .tl-foot .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Timeline under the list on narrow screens, full width. */
+@media (max-width: 900px) {
+  :root .todos .tl {
+    width: 100%;
+  }
+}
+
+/* ── States and form (step 3, shared components; only their placement is skinned here).
+   Loading: one skeleton card per row, at the rows' size (checkbox square + title bone). */
+:root .todos .sk-item {
+  gap: var(--space-3);
+  min-height: 54px;
+  padding: 14px var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .todos .sk-item .bone {
+  background: var(--bg-sunken);
+}
+:root .todos .sk-item .bone.circle {
+  border-radius: 6px;
+}
+/* Add / edit form (modal, portaled out of .todos): the inline "Add reminder" takes the V2
+   default button (32px, radius 9, surface ring, no frame) instead of the square hairline. */
+:root .todo-form .rem-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .todo-form .rem-inline:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .todo-form .rem-inline:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+:root .todo-form .rem-inline:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+/* Time stays disabled without a date: quieter, as every disabled field. */
+:root .todo-form input:disabled {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .todos :focus-visible {
+    scale: none;
+  }
+}
+
+@media (max-width: 767px) {
+  :root .todos {
+    padding: var(--space-3) var(--space-3) 80px;
+  }
+  :root .todos .head-actions > :is(.tl-toggle, .rem-icon) {
+    width: 44px;
+    height: 44px;
+  }
+  :root .todos .head-actions > button.primary {
+    height: 44px;
+  }
+  :root .todos .td-tab,
+  :root .todos .td-sort {
+    min-height: 44px;
+  }
+  :root .todos .td-sort {
+    margin-left: 0;
+  }
+  :root .todos .item {
+    padding: var(--space-3);
+  }
+  :root .todos .item .check {
+    width: 44px;
+    height: 44px;
+    margin-top: 0;
+    background: transparent;
+    box-shadow: none;
+    position: relative;
+  }
+  /* The 44px target keeps the 20px box drawn in its middle. */
+  :root .todos .item .check::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1.5px var(--chart-zero);
+  }
+  :root .todos .item .check.checked::before {
+    background: var(--primary);
+    box-shadow: none;
+  }
+  :root .todos .item .check svg {
+    position: relative;
+  }
+  :root .todos .item .actions {
+    margin-top: 0;
+  }
+  :root .todos .item .actions button.icon {
+    width: 44px;
+    height: 44px;
+  }
+  :root .todos .done-toggle {
+    height: 44px;
+  }
+}

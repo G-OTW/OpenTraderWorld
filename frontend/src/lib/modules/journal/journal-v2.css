@@ -1,0 +1,2080 @@
+/* Trading Journal, design V2 shared pieces (JOURNAL.md §2). Every rule sits under
+   :root .journal-module. Tokens only; numbers mono tabular; focus is a fill
+   plus a slight scale. */
+
+/* ── Module frame: floating sidebar and content, 12px apart. Doubled class: the page's own
+   scoped rule has the same weight otherwise. */
+:root .journal-module.journal-module {
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3);
+  box-sizing: border-box;
+}
+
+/* ── Module sidebar: 232px floating surface, 32px links, active link on --bg-active with
+   a mint icon. */
+:root .journal-module .sidebar {
+  align-self: start;
+  max-height: 100%;
+  box-sizing: border-box;
+  gap: 0;
+  padding: var(--space-2);
+  border: none;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+/* The card ends after its last row: the whole card scrolls and the links stay pinned at
+   its top, so a long category list still never pushes them away. */
+:root .journal-module .views {
+  position: sticky;
+  top: calc(-1 * var(--space-2));
+  z-index: 1;
+  gap: 1px;
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0;
+  padding: var(--space-2) var(--space-2) 0;
+  background: var(--bg-surface);
+}
+:root .journal-module .navitem {
+  gap: 10px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .journal-module .navitem:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .journal-module .navitem .nicon {
+  color: var(--text-muted);
+}
+:root .journal-module .navitem.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .navitem.active .nicon {
+  color: var(--text-on-band-accent);
+}
+/* Routines and Mindset leave the journal: a hairline sets them apart. */
+:root .journal-module .navitem.daily {
+  position: relative;
+  margin-top: 17px;
+}
+:root .journal-module .navitem.daily::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 6px;
+  right: 6px;
+  height: 1px;
+  background: var(--border-subtle);
+}
+:root .journal-module .navitem .badge {
+  min-width: 0;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+}
+
+/* Categories: sentence-case title with a ghost add button, 30px rows, drag handle, 8px
+   colour dot, DEFAULT marker, the selected category in frost. */
+:root .journal-module .cat-section {
+  flex: none;
+  margin-top: var(--space-4);
+  padding-top: 0;
+  border-top: none;
+}
+:root .journal-module .cat-head {
+  margin: 0 10px var(--space-1);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .journal-module .cat-head .add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+:root .journal-module .cat-head .add:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .journal-module .cat-add {
+  padding: 0 var(--space-1) var(--space-1);
+}
+:root .journal-module .cat-add input {
+  height: 32px;
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+}
+:root .journal-module .cat-create {
+  height: 32px;
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+:root .journal-module .cat-create:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 88%, var(--text-on-band));
+}
+:root .journal-module .cat-list {
+  flex: none;
+  gap: 0;
+  min-height: 0;
+  padding-right: 0;
+  overflow: visible;
+}
+:root .journal-module .cat-list li {
+  gap: var(--space-2);
+  min-height: 30px;
+  padding: 0 6px 0 4px;
+  border-left: none;
+  border-radius: 8px;
+  transition: background-color var(--dur-fast) ease;
+}
+:root .journal-module .cat-list li.all-row {
+  padding: 0;
+}
+:root .journal-module .cat-list li:hover {
+  background: var(--bg-sunken);
+}
+:root .journal-module .cat-list li:has(.cat.active) {
+  background: var(--otw-frost);
+}
+:root .journal-module .cat-list li.dragover {
+  background: var(--field-bg-focus);
+}
+:root .journal-module .cat-list .cat {
+  gap: 6px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .journal-module .cat-list li.all-row .cat {
+  padding: 0 10px;
+}
+:root .journal-module .cat-list .cat:hover {
+  background: transparent;
+}
+:root .journal-module .cat-list .cat.active {
+  color: var(--accent-fg);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .cat-list .handle {
+  padding: 0;
+  font-size: var(--text-12);
+}
+:root .journal-module .cat-list .dot {
+  width: 8px;
+  height: 8px;
+}
+:root .journal-module .cat-list .def {
+  margin-left: 6px;
+  color: var(--text-muted);
+  font-size: 9.5px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+}
+:root .journal-module .cat-list .mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 7px;
+  color: var(--text-muted);
+}
+:root .journal-module .cat-list .mini:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+/* Dark: the selected category sits on the teal of the active fill, the frost tint of the
+   light theme has no dark twin. */
+:root:root[data-theme='dark'] .journal-module .cat-list li:has(.cat.active) {
+  background: var(--bg-active);
+}
+:root:root[data-theme='dark'] .journal-module .cat-list .cat.active {
+  color: var(--text-on-active);
+}
+
+/* ── Content column and page header: 22/600 title, "· category" context, 32px actions. */
+:root .journal-module .content-head {
+  flex-shrink: 0;
+  min-height: 34px;
+  margin-bottom: var(--space-3);
+  padding: 0;
+}
+:root .journal-module .content-head h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+:root .journal-module .content-head .scope {
+  margin-left: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+}
+:root .journal-module .head-actions {
+  gap: 6px;
+}
+:root .journal-module .head-actions :is(.btn, .ibtn) {
+  height: 32px;
+  gap: 7px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .journal-module .head-actions :is(.btn, .ibtn):hover {
+  background: var(--bg-subtle);
+}
+:root .journal-module .head-actions .ibtn.off {
+  color: var(--text-muted);
+}
+/* Add a reminder: an icon tile of the same height. */
+:root .journal-module .head-actions .rem-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .head-actions .rem-icon:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+/* Display currency: one framed control, the label inside it, the picker borderless. */
+:root .journal-module .cur-select {
+  height: 32px;
+  gap: 0;
+  padding: 0 0 0 10px;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+/* The focus scale makes the box a stacking context: lift it so its open list stays above
+   the blocks below (market data strip, filter bar). */
+:root .journal-module .cur-select:is(:focus-within, :has(.trigger[aria-expanded='true'])) {
+  position: relative;
+  z-index: var(--z-dropdown);
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .journal-module .cur-select .dd {
+  min-width: 0;
+}
+:root .journal-module .cur-select .dd .trigger {
+  height: 32px;
+  gap: 6px;
+  padding: 0 10px 0 var(--space-2);
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .cur-select .dd .trigger:is(:hover, [aria-expanded='true']) {
+  background: transparent;
+}
+:root .journal-module .content-body {
+  padding: 0 0 var(--space-8);
+}
+
+/* ── Journal filter bar: one surface, 34px filled fields with focus C, Clear as a ghost
+   with a count chip. */
+:root .journal-module .filter-bar {
+  gap: 6px;
+  padding: 10px var(--space-3);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .filter-bar .dd {
+  min-width: 0;
+}
+:root .journal-module .filter-bar .dd .trigger,
+:root .journal-module .filter-bar > input,
+:root .journal-module .filter-bar .date {
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .journal-module .filter-bar .dd .trigger:hover {
+  background: var(--field-bg);
+}
+:root .journal-module .filter-bar .dd .trigger:is([aria-expanded='true'], :focus-visible),
+:root .journal-module .filter-bar > input:focus {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+/* The From / To box holds a floating calendar: a scale on the box would become the
+   calendar's containing block and move it, so the box takes the fill only. */
+:root .journal-module .filter-bar .date:focus-within {
+  outline: none;
+  background: var(--field-bg-focus);
+}
+:root .journal-module .filter-bar > input::placeholder {
+  color: var(--text-muted);
+}
+:root .journal-module .filter-bar .date {
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+:root .journal-module .filter-bar .date input {
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+:root .journal-module .filter-bar .date input:focus {
+  outline: none;
+  background: transparent;
+}
+:root .journal-module .filter-bar .filter-clear .btn {
+  height: 28px;
+  gap: 6px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .journal-module .filter-bar .filter-clear .btn:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .journal-module .jchip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--otw-frost);
+  color: var(--accent-fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 19px;
+}
+:root:root[data-theme='dark'] .journal-module .jchip {
+  background: var(--bg-active);
+  color: var(--text-on-band-accent);
+}
+
+/* ── Market data strip: icon tile, title, explanation, actions at the right. */
+:root .journal-module .mbar.bar {
+  gap: var(--space-2);
+  padding: 10px var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: hidden;
+}
+:root .journal-module .mbar .head {
+  gap: 10px;
+}
+:root .journal-module .mbar .title {
+  gap: 10px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+}
+:root .journal-module .mbar .ticon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--otw-frost);
+  color: var(--text-link);
+}
+:root:root[data-theme='dark'] .journal-module .mbar .ticon,
+:root:root[data-theme='dark'] .journal-module .ui-empty .icon {
+  background: var(--bg-selected);
+}
+:root .journal-module .mbar .summary {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .journal-module .mbar .head .btn {
+  height: 32px;
+  gap: 7px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .journal-module .mbar .head .btn.primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: none;
+}
+:root .journal-module .mbar .head .btn.ghost {
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-secondary);
+}
+:root .journal-module .mbar .head .btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .journal-module .mbar .head .link {
+  height: 28px;
+  gap: 6px;
+  padding: 0 9px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .journal-module .mbar .head .link:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+:root .journal-module .mbar .head .link.warn {
+  color: var(--warn);
+}
+
+/* ── KPI grid: one surface, cells split by hairlines; 12px label, mono value (signed and
+   coloured for a P&L), 12px sub-line. */
+:root .journal-module :is(.grid, .mgrid):has(> .stat) {
+  gap: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module :is(.grid, .mgrid) > .stat {
+  gap: 0;
+  min-width: 0;
+  padding: 14px var(--space-4);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset -1px 0 0 var(--border-subtle), inset 0 -1px 0 var(--border-subtle);
+}
+:root .journal-module :is(.grid, .mgrid) > .stat.stat-empty {
+  box-shadow: none;
+}
+:root .journal-module .stat .stat-label {
+  margin-bottom: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .journal-module .stat .stat-value {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+:root .journal-module .stat .stat-value.pos {
+  color: var(--up);
+}
+:root .journal-module .stat .stat-value.neg {
+  color: var(--down);
+}
+:root .journal-module .stat .stat-value.is-empty {
+  color: var(--text-muted);
+}
+:root .journal-module .stat .stat-sub {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  line-height: 1.45;
+}
+
+/* ── Inline data bar (breakdown tables, Net column): a soft tint proportional to the value,
+   the value right-aligned on top. */
+:root .journal-module td.net .netbar {
+  top: 50%;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--up-bg);
+}
+:root .journal-module td.net .netbar.neg {
+  background: var(--down-bg);
+}
+:root .journal-module td.net .netval {
+  padding-right: 6px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .journal-module td.net .netval.pos {
+  color: var(--up);
+}
+:root .journal-module td.net .netval.neg {
+  color: var(--down);
+}
+
+/* ── Empty state block: subtle ground, frost icon tile, title, explanation (texts kept). */
+:root .journal-module .ui-empty {
+  gap: 0;
+  padding: 30px 20px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+:root .journal-module .ui-empty .icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-3);
+  border: none;
+  border-radius: 12px;
+  background: var(--otw-frost);
+  color: var(--text-link);
+}
+:root .journal-module .ui-empty .title {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .ui-empty .desc {
+  max-width: 420px;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .journal-module .ui-empty .action {
+  margin-top: var(--space-3);
+}
+
+/* ── Phone: the sidebar is the sections drawer again, full width. */
+@media (max-width: 767px) {
+  :root .journal-module.journal-module {
+    gap: 0;
+    padding: 0;
+  }
+  :root .journal-module .sidebar {
+    align-self: stretch;
+    max-height: min(55dvh, 460px);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  :root .journal-module .navitem {
+    min-height: 44px;
+    height: auto;
+  }
+  :root .journal-module .content-head {
+    padding: var(--space-4) var(--space-4) 0;
+  }
+  :root .journal-module .content-body {
+    padding: 0 var(--space-4) calc(var(--space-8) + 64px);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════════════════
+   Base layer for every journal screen (steps 1 to 10): the mockup's widgets, tables, fields,
+   buttons, chips and banners on the existing markup. The layout of each screen is kept;
+   modals keep their own look (`.modal` is left out of the field rules).
+   ════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* Widgets: surface, radius 14, ring instead of a border. */
+:root .journal-module .content-body .card:not(.modal *) {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+/* Widget titles: 14/600, sentence case; their muted context 12px. */
+:root .journal-module .content-body .card > :is(h2, h3, h4):not(.modal *) {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+:root .journal-module .content-body :is(h2, h3, h4) :is(.cur, .sub, .muted) {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+}
+
+/* Warnings: a filled amber banner, radius 14, no hairline. */
+:root .journal-module .content-body div.warn:not(.modal *) {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* Hints and helper lines: muted 12px. */
+:root .journal-module .content-body :is(.hint, .sub):not(.modal *) {
+  color: var(--text-muted);
+}
+
+/* Tables: 44px rows on the subtle line, sentence-case 11.5 headers, mono numbers. */
+:root .journal-module table.tbl {
+  font-size: var(--text-13);
+}
+:root .journal-module table.tbl th {
+  height: auto;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .journal-module table.tbl td {
+  height: 44px;
+  padding: 0 var(--space-4);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+:root .journal-module table.tbl tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .journal-module table.tbl tbody tr:hover {
+  background: var(--bg-subtle);
+}
+:root .journal-module table.tbl .num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .journal-module table.tbl th.num {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+:root .journal-module .content-body .pos:not(.b, .sw) {
+  color: var(--up);
+}
+:root .journal-module .content-body .neg:not(.b, .sw, .btn, button) {
+  color: var(--down);
+}
+
+/* Fields outside modals: one filled block, no frame; focus C is the global fill + scale. */
+:root .journal-module .content-body
+  :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea):not(:where(.modal *)) {
+  border-color: transparent;
+  border-radius: 9px;
+  background-color: var(--field-bg);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .journal-module .content-body
+  :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea):not(:where(.modal *)):focus {
+  border-color: transparent !important;
+  background-color: var(--field-bg-focus) !important;
+  scale: var(--focus-scale);
+}
+:root .journal-module .content-body :where(input[type='date'], input[type='datetime-local'], input[type='number']):not(:where(.modal *)) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .journal-module .content-body .dd .trigger:not(:where(.modal *)) {
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+  box-shadow: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .journal-module .content-body .dd .trigger:not(:where(.modal *)):hover {
+  background: var(--field-bg);
+}
+:root .journal-module .content-body .dd .trigger:not(:where(.modal *)):is([aria-expanded='true'], :focus-visible) {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+/* A field standing on the page ground (not inside a widget) would melt into it with the
+   sunken fill, which is the page colour: it takes the surface with the ring instead. */
+:root .journal-module .content-body
+  :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea):not(:where(.modal, .card, .filter-bar, .table-wrap, .mbar, .details, .pair, .strip, .scroller, .tcard, .insight, .notice, .kpi, .drop, .add-row, .lab .panel > .form, .lab section:has(> h3 > .fold)) *):not(:focus) {
+  background-color: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .content-body :is(.dd, .dp) .trigger:not(:where(.modal, .card, .filter-bar, .table-wrap, .mbar, .details, .pair, .strip, .scroller, .tcard, .insight, .notice, .kpi, .drop, .add-row, .lab .panel > .form, .lab section:has(> h3 > .fold)) *):not([aria-expanded='true'], :focus-visible) {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .content-body :is(.dd, .dp) .trigger:not(:where(.modal, .card, .filter-bar, .table-wrap, .mbar, .details, .pair, .strip, .scroller, .tcard, .insight, .notice, .kpi, .drop, .add-row, .lab .panel > .form, .lab section:has(> h3 > .fold)) *):not([aria-expanded='true'], :focus-visible):hover {
+  background: var(--bg-subtle);
+}
+
+/* Buttons outside modals: 32px surface with the ring; primary keeps its fill; ghost and
+   danger are text actions. */
+:root .journal-module .content-body .btn:not(.modal *, .sm) {
+  height: 32px;
+}
+:root .journal-module .content-body .btn:not(.modal *, .primary, .ghost, .danger, .mint) {
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-weight: var(--weight-medium);
+}
+:root .journal-module .content-body .btn:not(.modal *, .primary, .ghost, .danger, .mint):hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .journal-module .content-body .btn.primary:not(.modal *) {
+  border: none;
+  border-radius: 9px;
+  font-weight: var(--weight-medium);
+}
+:root .journal-module .content-body .btn.sm:not(.modal *) {
+  height: 28px;
+  border-radius: 8px;
+}
+:root .journal-module .content-body .btn.ghost:not(.modal *) {
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+:root .journal-module .content-body .btn.ghost:not(.modal *):hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+/* Danger on a surface: the soft down tint (DESIGN.md §5). */
+:root .journal-module .content-body .btn.danger:not(.modal *) {
+  border: none;
+  border-radius: 9px;
+  background: var(--down-bg);
+  color: var(--down);
+  box-shadow: none;
+}
+:root .journal-module .content-body .btn:disabled:not(.modal *) {
+  opacity: 1;
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+/* Row icon actions: 28px tiles, delete in the down colour. */
+:root .journal-module .content-body :is(button.icon, a.icon) {
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+:root .journal-module .content-body :is(button.icon, a.icon):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .journal-module .content-body button.icon:is(.danger, .danger-hover, .del, .delete) {
+  color: var(--down);
+}
+
+/* Badges: mono 11/500 chips, radius 5, tinted per tone (the tone word stays in the text). */
+:root .journal-module .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+}
+:root .journal-module .badge.green {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .journal-module .badge.red {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .journal-module .badge.amber {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .journal-module .badge.accent {
+  background: var(--otw-frost);
+  color: var(--accent-fg);
+}
+:root:root[data-theme='dark'] .journal-module .badge.accent {
+  background: var(--bg-selected);
+  color: var(--text-on-band-accent);
+}
+/* Filter chips: 28px sunken chips, the active one mint. */
+:root .journal-module .content-body .chip:not(.modal *) {
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+:root .journal-module .content-body .chip:not(.modal *):hover {
+  background: var(--field-bg-focus);
+  color: var(--text-primary);
+}
+:root .journal-module .content-body .chip.active:not(.modal *) {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* Segmented controls drawn by the journal (`.seg` of buttons): sunken track, raised
+   active segment. */
+:root .journal-module .content-body .seg:not(.modal *, .tabs) {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+}
+:root .journal-module .content-body .seg:not(.modal *, .tabs) > button {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1;
+}
+:root .journal-module .content-body .seg:not(.modal *, .tabs) > button:hover {
+  color: var(--text-primary);
+}
+:root .journal-module .content-body .seg:not(.modal *, .tabs) > button:is(.active, .on, [aria-pressed='true']) {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--ring-surface);
+}
+/* Underline tabs that stay (V1 component without the seg variant) and page rhythm. */
+:root .journal-module .content-body .tabs.seg {
+  margin-bottom: 0;
+}
+
+/* Page rhythm: every view stacks its blocks 12px apart, as the mockups do. */
+:root .journal-module .content-body > :is(div, section) {
+  gap: var(--space-3);
+}
+:root .journal-module .content-body .two {
+  gap: var(--space-3);
+}
+
+/* ── Step 1: Breakdown. Details collapsible and equity curve as widgets. */
+:root .journal-module .breakdown .details {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .breakdown .details-bar {
+  padding: var(--space-3) var(--space-4);
+}
+:root .journal-module .breakdown .details-bar:hover {
+  background: var(--bg-subtle);
+}
+:root .journal-module .breakdown .details-title {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .breakdown .chev {
+  color: var(--text-secondary);
+}
+:root .journal-module .breakdown .details-peek {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+/* Equity curve head (Breakdown and every report that draws it): 14/600 title, period and
+   unit as segmented controls, the fit button a ghost tile. */
+:root .journal-module .eq-title {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .journal-module .eq-title .cur {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+:root .journal-module .content-body .ctl .seg > button {
+  font-family: var(--font-sans);
+}
+:root .journal-module .content-body .ctl .seg:last-child > button {
+  font-weight: var(--weight-medium);
+}
+:root .journal-module .content-body .head button.fit {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+:root .journal-module .content-body .head button.fit:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .journal-module .content-body .chart-wrap .tip {
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-pop);
+}
+
+/* ── Step 2: Analytics overview. Mistakes sentence muted, concentration curve on the
+   subtle ground with a dashed equality diagonal. */
+:root .journal-module .analytics .sentence {
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .journal-module .analytics .scale-label {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .journal-module .content-body .wrap > .plot {
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+:root .journal-module .content-body .plot .ref {
+  stroke: var(--text-muted);
+  stroke-dasharray: 4 4;
+}
+:root .journal-module .content-body .plot .line {
+  stroke: var(--text-link);
+}
+:root .journal-module .content-body .plot .fill {
+  fill: color-mix(in srgb, var(--text-link) 10%, transparent);
+}
+:root .journal-module .content-body .wrap .axis {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .journal-module .content-body .wrap .marks .k {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .journal-module .content-body .wrap .marks .v {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+/* ── Step 3: Analytics breakdown tables (sortable headers) and Compare. */
+:root .journal-module table.tbl .sorter {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+:root .journal-module table.tbl .sorter.active {
+  color: var(--text-primary);
+}
+:root .journal-module table.tbl td .name {
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .content-body .more {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  color: var(--text-link);
+  font-size: 12.5px;
+}
+:root .journal-module .content-body .more:hover {
+  background: var(--bg-sunken);
+  text-decoration: none;
+}
+:root .journal-module .compare .pair,
+:root .journal-module .compare .strip {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .compare .strip {
+  padding: var(--space-4);
+}
+:root .journal-module .compare .strip h4 {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+/* The period select sits on the page ground, not in a widget: a surface with the ring, or
+   the sunken field fill would vanish into the page. */
+:root .journal-module .compare .head .dd .trigger {
+  height: 32px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  font-weight: var(--weight-medium);
+}
+:root .journal-module .compare .head .dd .trigger:hover {
+  background: var(--bg-subtle);
+}
+:root .journal-module .compare .reset {
+  color: var(--text-link);
+  font-size: var(--text-12);
+}
+:root .journal-module .compare td.strong {
+  color: var(--text-primary);
+}
+:root .journal-module .compare td.num.dim {
+  color: var(--text-primary);
+}
+/* Change column: signed chips; worse in the down colour, better in the up colour. */
+:root .journal-module .compare .dchip {
+  display: inline-flex;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .journal-module .compare td.pos .dchip {
+  background: var(--up-bg);
+}
+:root .journal-module .compare td.neg .dchip {
+  background: var(--down-bg);
+}
+:root .journal-module .compare td:not(.pos, .neg) .dchip {
+  color: var(--text-muted);
+}
+:root .journal-module .compare .b {
+  border-radius: 3px 3px 0 0;
+}
+:root .journal-module .compare .down .b {
+  border-radius: 0 0 3px 3px;
+}
+:root .journal-module .compare .b.pos {
+  background: var(--text-link);
+}
+:root .journal-module .compare .b.neg {
+  background: var(--down);
+}
+:root .journal-module .compare .mid {
+  border-top: 1px solid var(--border-subtle);
+}
+:root .journal-module .compare .lab {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+:root .journal-module .compare .bcol.current .lab {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .compare .bcol {
+  border-radius: 6px;
+}
+:root .journal-module .compare .bcol:hover {
+  background: var(--bg-subtle);
+}
+
+/* ── Step 4: PnL Calendar. One widget, cells split by hairlines, wins in three mint steps
+   (inline tint from the view), losses soft red, today underlined, week totals column. */
+:root .journal-module .cal {
+  gap: var(--space-3);
+}
+:root .journal-module .cal .navbtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .cal .navbtn:hover {
+  background: var(--bg-subtle);
+}
+:root .journal-module .cal .month {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+:root .journal-module .cal .today {
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-link);
+  font-size: 12.5px;
+}
+:root .journal-module .cal .today:hover {
+  background: var(--bg-sunken);
+  text-decoration: none;
+}
+:root .journal-module .cal .unit {
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+}
+:root .journal-module .cal .unit button {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+}
+:root .journal-module .cal .unit button.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .cal .sum.net {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+}
+:root .journal-module .cal .sum-sub {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .journal-module .cal .grid {
+  gap: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .cal .row {
+  gap: 0;
+  background: transparent;
+}
+:root .journal-module .cal .wd {
+  padding: var(--space-3) 10px var(--space-2);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+:root .journal-module .cal .wd.wt-head {
+  padding-right: var(--space-3);
+  text-align: right;
+}
+:root .journal-module .cal .cellwrap {
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .journal-module .cal .cell {
+  min-height: 98px;
+  padding: 10px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+}
+:root .journal-module .cal .cell.blank {
+  background: var(--bg-subtle);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .journal-module .cal button.cell.has:hover {
+  filter: brightness(0.97);
+}
+:root .journal-module .cal .cell.today {
+  outline: none;
+  box-shadow: inset 0 -3px 0 var(--text-link);
+}
+:root .journal-module .cal .daynum {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+}
+:root .journal-module .cal .cell.today .daynum {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .cal .pnl {
+  margin-top: var(--space-2);
+  font-size: 15px;
+  font-weight: var(--weight-medium);
+}
+:root .journal-module .cal .pnl.pos {
+  color: var(--up);
+}
+:root .journal-module .cal .pnl.neg {
+  color: var(--down);
+}
+:root .journal-module .cal .tcount {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .journal-module .cal .wtotal {
+  min-height: 98px;
+  padding-right: var(--space-3);
+  background: var(--bg-subtle);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .journal-module .cal .wt-label {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .journal-module .cal .wt-val {
+  font-size: var(--text-13);
+}
+:root .journal-module .cal .wtotal.pos .wt-val {
+  color: var(--up);
+}
+:root .journal-module .cal .wtotal.neg .wt-val {
+  color: var(--down);
+}
+:root .journal-module .cal .legend {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+}
+:root .journal-module .cal .sw {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 3px;
+}
+:root .journal-module .cal .sw.neg {
+  background: var(--down-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--down) 45%, transparent);
+}
+:root .journal-module .cal .sw.zero {
+  background: var(--bg-sunken);
+}
+:root .journal-module .cal .sw.pos {
+  background: color-mix(in srgb, var(--up) 22%, var(--up-bg));
+}
+:root .journal-module .cal .legend-hint {
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+/* ── Step 5: Trades. Toolbar actions, table as a widget, side glyph, class chip, signed
+   P&L chip, row actions (delete in the down colour). */
+:root .journal-module .trades .label {
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .journal-module .trades .toolbar .chip {
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .trades .toolbar .chip:hover {
+  background: var(--bg-subtle);
+}
+:root .journal-module .trades .table-wrap {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .trades td.c-ticker {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .trades td.mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .journal-module .content-body td .side {
+  display: inline;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: capitalize;
+}
+:root .journal-module .content-body td .side::before {
+  display: inline-block;
+  margin-right: 3px;
+  font-size: 9px;
+}
+:root .journal-module .content-body td .side.long::before {
+  content: '▲';
+  color: var(--up);
+}
+:root .journal-module .content-body td .side.short::before {
+  content: '▼';
+  color: var(--down);
+}
+:root .journal-module .trades .cls {
+  display: inline-flex;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 19px;
+}
+:root .journal-module .trades td.c-pnl :is(.pos, .neg) {
+  display: inline-flex;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .journal-module .trades td.c-pnl .pos {
+  background: var(--up-bg);
+}
+:root .journal-module .trades td.c-pnl .neg {
+  background: var(--down-bg);
+}
+:root .journal-module .trades td.c-pnl .muted {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .journal-module .trades .row-actions {
+  justify-content: flex-end;
+}
+:root .journal-module .trades .row-actions button.icon:last-child {
+  color: var(--down);
+}
+:root .journal-module .trades .tagdot {
+  border-radius: 50%;
+}
+:root .journal-module .trades .sentinel {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* Tables in their own wrapper sit on a widget (Trades, lab tables, imports). */
+:root .journal-module .content-body .table-wrap:not(.modal *) {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+/* Section titles above a block: 14/600. */
+:root .journal-module .content-body section > h3:not(.modal *) {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .journal-module .content-body section > h3 .sub {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+/* Inline warnings (a line of text, not a banner): the warn ink. */
+:root .journal-module .content-body :is(p, span).warn {
+  color: var(--warn);
+}
+
+/* ── Step 6: What-if lab. Market panel detail table, experiment tabs, mode / metric / Run,
+   selection line, four result cards (real exits on the dark band), curves widget, signals
+   table with compare checkboxes and type chips. */
+:root .journal-module .lab {
+  gap: var(--space-3);
+}
+:root .journal-module .mbar .tbl {
+  margin-top: var(--space-1);
+}
+:root .journal-module .mbar .tbl .sym {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .mbar .tbl .cur {
+  display: inline-flex;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 19px;
+}
+:root .journal-module .mbar .tbl .range {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+:root .journal-module .mbar .msg {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .journal-module .mbar .msg.err {
+  color: var(--down);
+}
+:root .journal-module .mbar .edge-fill {
+  background: var(--text-link);
+}
+:root .journal-module .lab .toolbar .count {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .lab .controls .dd .trigger {
+  height: 32px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .lab .mode-hint {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .journal-module .lab .fold {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .journal-module .lab .fold:hover {
+  background: var(--bg-sunken);
+}
+:root .journal-module .lab .cards {
+  gap: var(--space-3);
+}
+:root .journal-module .lab .cards > .card {
+  gap: 2px;
+  padding: 14px var(--space-4);
+}
+:root .journal-module .lab .cards > .card .k {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .journal-module .lab .cards > .card .name {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .lab .cards > .card .v {
+  margin-top: var(--space-1);
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+}
+:root .journal-module .lab .cards > .card .v.pos {
+  color: var(--up);
+}
+:root .journal-module .lab .cards > .card .v.neg {
+  color: var(--down);
+}
+:root .journal-module .lab .cards > .card .s {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+/* The real exits: the dark band. */
+:root .journal-module .lab .cards > .card:first-child {
+  background: var(--bg-band);
+  box-shadow: var(--shadow-band);
+}
+:root .journal-module .lab .cards > .card:first-child .k {
+  color: var(--text-on-band-accent);
+}
+:root .journal-module .lab .cards > .card:first-child .v {
+  color: var(--text-on-band);
+}
+:root .journal-module .lab .cards > .card:first-child .s {
+  color: var(--text-on-band-muted);
+}
+:root .journal-module .lab section:has(> .curves) {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .lab tr.base td {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .journal-module .lab tr.focus td {
+  background: var(--bg-selected);
+}
+:root .journal-module .lab td .role {
+  display: inline-flex;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+  text-transform: uppercase;
+}
+:root .journal-module .lab td .role.tp {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .journal-module .lab td .role.sl {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .journal-module .lab td .role.exit {
+  background: var(--otw-frost);
+  color: var(--accent-fg);
+}
+:root:root[data-theme='dark'] .journal-module .lab td .role.exit {
+  background: var(--bg-selected);
+  color: var(--text-on-band-accent);
+}
+:root .journal-module .lab .side {
+  letter-spacing: 0;
+}
+:root .journal-module .lab .agent {
+  gap: var(--space-3);
+}
+/* What-if tabs (Size, Filter, Reverse, Fees): fields and weekday segments. */
+:root .journal-module .lab .panel .field {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .journal-module .lab .panel .days {
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+}
+:root .journal-module .lab .panel .day {
+  height: 26px;
+  border: none;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .journal-module .lab .panel .day.on {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .lab .panel .insight {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .lab .panel .insight.good :is(svg) {
+  color: var(--up);
+}
+:root .journal-module .lab .panel .insight.warn {
+  background: var(--warn-bg);
+  box-shadow: none;
+}
+:root .journal-module .content-body .link:not(.modal *) {
+  text-decoration: none;
+}
+
+/* Card lists (strategies, capital movements, tags, fee schedules): 44px rows split by the
+   subtle line, the name in 600. */
+:root .journal-module .content-body .card-list li {
+  min-height: 44px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .journal-module .content-body .card-list li:last-child {
+  box-shadow: none;
+}
+:root .journal-module .content-body .card-list li:hover {
+  background: var(--bg-subtle);
+}
+:root .journal-module .content-body .card-list .strong {
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .content-body .card > .hint {
+  font-size: var(--text-12);
+}
+
+/* ── Step 7: Strategies & capital. Signals in mono, invested capital as a mono figure,
+   movement type chips (badges), dates mono. */
+:root .journal-module .content-body .card .signals {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+:root .journal-module .content-body .cap-head .total {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .journal-module .content-body .cap-head .total strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+}
+:root .journal-module .content-body .card-list .date {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+:root .journal-module .content-body .card-list .num {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+}
+
+/* ── Step 8: Tags (add row on a sunken panel, groups, rows) and Templates (cards). */
+:root .journal-module .tags .add-row {
+  padding: var(--space-2);
+  border-radius: 12px;
+  background: var(--bg-sunken);
+}
+:root .journal-module .tags .add-row :is(input, .dd .trigger) {
+  background: var(--bg-surface);
+}
+:root .journal-module .tags .kind-hint {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+:root .journal-module .tags .main {
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .tags .rename-btn {
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .tags .desc {
+  color: var(--text-muted);
+  font-weight: var(--weight-regular);
+  font-size: var(--text-12);
+}
+:root .journal-module .tags .count {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+:root .journal-module .tags .card-list .dd .trigger {
+  height: 32px;
+  background: var(--bg-sunken);
+}
+:root .journal-module .templates .toolbar .search {
+  border-radius: 9px;
+}
+:root .journal-module .templates .tcard {
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .templates .tname {
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .journal-module .templates .tdesc {
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .journal-module .templates .count {
+  display: inline-flex;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 19px;
+}
+:root .journal-module .templates .tcard-actions button.link {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .templates .tcard-actions button.link.danger {
+  color: var(--down);
+  box-shadow: none;
+}
+:root .journal-module .templates .tcard-actions button.link:hover {
+  background: var(--bg-subtle);
+  text-decoration: none;
+}
+
+/* ── Step 9: Import. "Pull from a broker" on the dark band, drop zone on a widget with a
+   dashed inner frame and a frost icon tile, past imports table. */
+:root .journal-module .pick {
+  gap: var(--space-3);
+}
+:root .journal-module .pick .broker {
+  padding: var(--space-4) var(--space-5);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-band);
+  box-shadow: var(--shadow-band);
+}
+:root .journal-module .pick .broker .btitle {
+  color: var(--text-on-band);
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .pick .broker .bhint {
+  color: var(--text-on-band-muted);
+}
+:root .journal-module .pick .broker .btn {
+  border: none;
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: none;
+}
+:root .journal-module .pick .broker .btn:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text-on-band));
+}
+:root .journal-module .content-body .drop {
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  box-shadow: 0 0 0 8px var(--bg-surface), 0 0 0 9px var(--border-subtle);
+  margin: 9px;
+}
+:root .journal-module .content-body .drop.dragging {
+  border-color: var(--text-link);
+  background: var(--field-bg-focus);
+}
+:root .journal-module .content-body .drop > svg {
+  box-sizing: content-box;
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--otw-frost);
+  color: var(--text-link);
+}
+:root:root[data-theme='dark'] .journal-module .content-body .drop > svg {
+  background: var(--bg-selected);
+}
+:root .journal-module .content-body .drop-title {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+}
+:root .journal-module .content-body .drop-hint {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .journal-module .shelf .scroller {
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .shelf td.strong {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .journal-module .shelf td.mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .journal-module .shelf .row-actions {
+  justify-content: flex-end;
+}
+:root .journal-module .content-body .error {
+  color: var(--down);
+}
+
+/* ── Step 10: screens outside the mockups take the shared pieces above; a few local
+   blocks follow the same widget and chip language. */
+:root .journal-module .pending .chip {
+  height: auto;
+}
+:root .journal-module .content-body .notice {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .content-body .kpi {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .content-body .mtile {
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+
+/* ── Date fields: the app's themed DatePicker (float, so modals and capped lists cannot clip
+   it). In the content its trigger is a filled field like the other pickers; inside the filter
+   bar's From / To box it is borderless. */
+:root .journal-module .content-body .dp .trigger:not(:where(.modal *)) {
+  height: 34px;
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .journal-module .content-body .dp .trigger:not(:where(.modal *)):is([aria-expanded='true'], :focus-visible) {
+  background: var(--field-bg-focus) !important;
+  scale: var(--focus-scale);
+}
+:root .journal-module .content-body .dp .trigger:not(:where(.modal *)) > svg {
+  color: var(--text-muted);
+}
+:root .journal-module .content-body .dp .trigger:not(:where(.modal *))[aria-expanded='true'] > svg {
+  color: var(--field-accent);
+}
+:root .journal-module .content-body .dp .lbl {
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+:root .journal-module .content-body .filter-bar .date .dp {
+  width: 128px;
+}
+:root .journal-module .content-body .filter-bar .date .dp .trigger {
+  height: 34px;
+  padding: 0 0 0 var(--space-1);
+  background: transparent !important;
+  scale: none;
+}
+/* The calendar itself (only the journal opens it as float): a V2 popover, mono days, the
+   picked day on the primary fill, today a teal dot. */
+:root .dp .pop.float {
+  width: 260px;
+  padding: var(--space-3);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-modal);
+}
+:root .dp .pop.float :is(.nav, .title) {
+  height: 28px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+:root .dp .pop.float .title {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .dp .pop.float :is(.nav:hover:not(:disabled), .title:hover, .title.on) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .dp .pop.float .wk span {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  text-transform: none;
+}
+:root .dp .pop.float :is(.day, .yr) {
+  height: 32px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+:root .dp .pop.float .day.dim {
+  color: var(--text-muted);
+}
+:root .dp .pop.float :is(.day.cur, .day:hover:not(:disabled), .yr:hover) {
+  background: var(--bg-sunken);
+}
+:root .dp .pop.float .day.today::after {
+  background: var(--text-link);
+}
+:root .dp .pop.float :is(.day.sel, .yr.on) {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+  font-weight: var(--weight-semibold);
+}
+:root .dp .pop.float .day.sel.today::after {
+  background: var(--primary-fg);
+}
+
+/* What-if: the experiment form and the trades-to-test picker sit on widgets, like every other
+   block; their fields take the sunken fill inside. The picker's table is flat inside it. */
+:root .journal-module .lab .panel > .form {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .lab section:has(> h3 > .fold) {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .lab section:has(> h3 > .fold) > h3 {
+  margin-bottom: 0;
+}
+:root .journal-module .lab section:has(> h3 > .fold) .picker-bar {
+  margin: var(--space-2) 0;
+}
+:root .journal-module .lab section:has(> h3 > .fold) .table-wrap {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ── Day report (calendar day click): the header (ring buttons, round nav tiles, 20/600
+   title). The body is DayReportV2.svelte under the flag. */
+:root .journal-module .day {
+  gap: var(--space-3);
+}
+:root .journal-module .day .head .navbtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+}
+:root .journal-module .day .head .navbtn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .journal-module .day .head .navbtn:disabled {
+  background: var(--bg-sunken);
+  box-shadow: none;
+}
+:root .journal-module .day .head a.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+:root .journal-module .day .head a.btn:hover {
+  background: var(--bg-subtle);
+}
+:root .journal-module .day .title h2 {
+  font-size: 20px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+:root .journal-module .day .title .sub {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+/* Day curve on the V2 page: ink step line, soft up / down areas, dots and per-trade bars in
+   the up / down pair, high and low written in the same colours. */
+:root .journal-module .dv2 svg .line {
+  stroke: var(--text-primary);
+  stroke-width: 1.6;
+}
+:root .journal-module .dv2 svg .fill.up {
+  fill: color-mix(in srgb, var(--up) 9%, transparent);
+}
+:root .journal-module .dv2 svg .fill.dn {
+  fill: color-mix(in srgb, var(--down) 10%, transparent);
+}
+:root .journal-module .dv2 svg .grid {
+  stroke: var(--chart-grid);
+}
+:root .journal-module .dv2 svg .zero {
+  stroke: var(--border);
+}
+:root .journal-module .dv2 svg .axis {
+  fill: var(--text-muted);
+}
+:root .journal-module .dv2 svg .dot.pos .mark,
+:root .journal-module .dv2 svg .bar.pos {
+  fill: var(--up);
+  stroke: var(--up);
+}
+:root .journal-module .dv2 svg .dot.neg .mark,
+:root .journal-module .dv2 svg .bar.neg {
+  fill: var(--down);
+  stroke: var(--down);
+}
+:root .journal-module .dv2 svg .mk.up {
+  fill: var(--up);
+}
+:root .journal-module .dv2 svg .mk.dn {
+  fill: var(--down);
+}
+:root .journal-module .dv2 .tip {
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-modal);
+}

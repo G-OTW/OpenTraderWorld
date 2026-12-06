@@ -1,0 +1,671 @@
+/* Managers' Portfolios, design V2 shared pieces (MANAGERS.md §2). Every rule sits under
+   :root .mportfolios-module. Tokens only; numbers mono tabular; focus is a fill plus a slight scale (the field
+   fill comes from the global .solo-field). Doubled module class where a scoped rule of the page
+   has the same weight otherwise. */
+
+/* ── Module frame: 12px around and between the header, the toolbar and the list. */
+:root .mportfolios-module.mportfolios-module {
+  padding: var(--space-3);
+  gap: var(--space-3);
+  color: var(--text-primary);
+}
+
+/* ── Page header: 22/600 title, segmented Portfolios / Snapshots (global .tabs.seg, camera
+   icon and mono count on Snapshots), Refresh as a ring button on the right. */
+:root .mportfolios-module > header {
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+:root .mportfolios-module > header h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .mportfolios-module > header .tabs.seg {
+  align-self: center;
+  margin-left: 6px;
+}
+:root .mportfolios-module.mportfolios-module .reload {
+  height: 36px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mportfolios-module.mportfolios-module .reload:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+/* ── Toolbar surface: search field, ticker filter (mono, tag icon), Name sort toggle. */
+:root .mportfolios-module.mportfolios-module .filters {
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .mportfolios-module.mportfolios-module .fld.solo-field {
+  box-sizing: border-box;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: var(--text-13);
+}
+:root .mportfolios-module .search-fld {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+:root .mportfolios-module .ticker-fld {
+  flex: 0 1 260px;
+  min-width: 0;
+}
+:root .mportfolios-module.mportfolios-module .fld input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  font-size: var(--text-13);
+}
+:root .mportfolios-module.mportfolios-module .fld input::placeholder {
+  color: var(--text-muted);
+}
+:root .mportfolios-module.mportfolios-module .fld input.ticker {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+/* Ticker placeholder stays in the UI font (the typed ticker is mono). */
+:root .mportfolios-module.mportfolios-module .fld input.ticker::placeholder {
+  font-family: var(--font-sans);
+  font-size: var(--text-13);
+}
+:root .mportfolios-module.mportfolios-module .alpha {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mportfolios-module.mportfolios-module .alpha:hover {
+  background: var(--bg-subtle);
+}
+/* Mono chip, shared by the page and the detail modal (rendered outside the page frame). */
+:root :is(.mportfolios-module, .mp-head, .mp-detail) .mp-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* An active sort (A–Z / Z–A) lights its chip in the frost tone. */
+:root .mportfolios-module .alpha.on .mp-chip {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+
+/* ── Footer note: info icon, muted 12px, the Dataroma credit in the link colour. */
+:root .mportfolios-module .attribution {
+  padding: 0 var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .mportfolios-module .attribution :where(svg) {
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+:root .mportfolios-module .attribution .muted {
+  color: var(--text-muted);
+}
+:root .mportfolios-module.mportfolios-module .attribution a {
+  color: var(--text-link);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+:root .mportfolios-module.mportfolios-module .attribution a:hover {
+  text-decoration: underline;
+}
+
+/* ── Portfolios list (step 1): one surface card, sentence-case 11.5 header, 50px rows on
+   subtle hairlines, manager 600 over the muted firm, period as a mono chip, value and
+   holdings mono right, 30px snapshot tile. The card keeps its own scroll and sticky header. */
+:root .mportfolios-module.mportfolios-module .table-wrap {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .mportfolios-module.mportfolios-module .table-wrap th {
+  height: auto;
+  padding: var(--space-2) 14px;
+  border-bottom: none;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  z-index: 1;
+}
+:root .mportfolios-module.mportfolios-module .table-wrap td {
+  height: 50px;
+  padding: 0 14px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-variant-numeric: tabular-nums;
+}
+:root .mportfolios-module.mportfolios-module .table-wrap tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .mportfolios-module.mportfolios-module .table-wrap :is(th, td):first-child {
+  padding-left: 18px;
+}
+:root .mportfolios-module.mportfolios-module .table-wrap :is(th, td).per {
+  text-align: left;
+}
+/* Figure headers sit right, over their right-aligned mono columns. */
+:root .mportfolios-module.mportfolios-module .table-wrap th:not(.l, .per) {
+  text-align: right;
+}
+:root .mportfolios-module.mportfolios-module .table-wrap tbody tr {
+  background: transparent;
+}
+:root .mportfolios-module.mportfolios-module .table-wrap tbody tr:hover td {
+  background: var(--bg-subtle);
+}
+:root .mportfolios-module.mportfolios-module .table-wrap td.num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .mportfolios-module .table-wrap td.name {
+  line-height: 1.35;
+}
+:root .mportfolios-module .table-wrap td.name .mgr {
+  display: block;
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .mportfolios-module .table-wrap td.name .firm {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+:root .mportfolios-module .table-wrap td.per .mp-chip {
+  margin-left: 0;
+}
+:root .mportfolios-module.mportfolios-module .snap-cell button.icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mportfolios-module.mportfolios-module .snap-cell button.icon:hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mportfolios-module.mportfolios-module .table-wrap td.empty {
+  height: auto;
+  padding: var(--space-6);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-13);
+}
+
+/* ── Snapshots (step 3): one surface per manager; the head on the subtle ground (chevron, name
+   600, count chip, delete-all tile); snapshot rows with a camera tile, the taken-at time in mono
+   over "Snapshot", period / value / holdings chips, Details as a ring button, delete in red. */
+:root .mportfolios-module .groups {
+  gap: var(--space-3);
+}
+:root .mportfolios-module.mportfolios-module .group {
+  flex: none;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .mportfolios-module.mportfolios-module .group-head {
+  gap: var(--space-2);
+  padding-right: 12px;
+  background: var(--bg-subtle);
+}
+:root .mportfolios-module .group:has(.snap-list) .group-head {
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .mportfolios-module.mportfolios-module .group-toggle {
+  gap: 10px;
+  min-height: 54px;
+  padding: 12px 18px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease;
+}
+:root .mportfolios-module.mportfolios-module .group-toggle:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+:root .mportfolios-module .caret {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+:root .mportfolios-module .group-name {
+  font-weight: var(--weight-semibold);
+}
+:root .mportfolios-module.mportfolios-module .group .count {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .mportfolios-module.mportfolios-module .group .del {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mportfolios-module.mportfolios-module .group .del:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .mportfolios-module.mportfolios-module .snap-list li {
+  gap: 12px;
+  min-height: 62px;
+  padding: 12px 18px;
+  border-top: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-size: var(--text-13);
+}
+:root .mportfolios-module.mportfolios-module .snap-list li:last-child {
+  box-shadow: none;
+}
+:root .mportfolios-module .snap-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+:root .mportfolios-module .snap-when {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+:root .mportfolios-module .snap-ts {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+:root .mportfolios-module .snap-sub {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .mportfolios-module .snap-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+:root .mportfolios-module .snap-chips .mp-chip {
+  margin: 0;
+  text-transform: none;
+}
+:root .mportfolios-module.mportfolios-module .snap-list .details {
+  height: 32px;
+  margin-left: 6px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mportfolios-module.mportfolios-module .snap-list .details:hover {
+  background: var(--bg-subtle);
+}
+:root .mportfolios-module.mportfolios-module .snap-list .del {
+  color: var(--down);
+}
+:root .mportfolios-module .groups > .empty {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+/* Taken-at chip in the snapshot detail header: camera icon beside the time. */
+:root .mp-head .snap-chip {
+  gap: 4px;
+}
+
+/* ── Manager detail modal (step 2): the shared V2 modal shell (radius 18, no frame); header
+   with the name over its period / value / holdings chips, Snapshot and View on Dataroma as
+   ring buttons beside the close; holdings table on subtle hairlines, ticker mono 600, company
+   with ellipsis, activity as toned chips, signed +/-, figures mono tabular right. */
+:root .mp-head {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+/* The close button lines up with the header actions. */
+:root .modal.shell .modal-head:has(.mp-head) > .x {
+  align-self: center;
+}
+:root .mp-head-titles {
+  min-width: 0;
+}
+:root .mp-head h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 19px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+:root .mp-head-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+:root .mp-head .mp-chip {
+  text-transform: none;
+}
+:root .mp-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+:root .mp-head-actions :is(.snap, .src).snap,
+:root .mp-head-actions :is(.snap, .src).src {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  margin: 0;
+  padding: 0 12px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mp-head-actions :is(.snap, .src).snap:hover:not(:disabled),
+:root .mp-head-actions :is(.snap, .src).src:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .mp-head-actions .snap.snap:disabled {
+  opacity: 1;
+  background: var(--bg-sunken);
+  box-shadow: none;
+  color: var(--text-muted);
+}
+:root .mp-head-actions .src.src:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+
+:root .mp-detail.mp-detail th {
+  height: auto;
+  padding: var(--space-2) 12px;
+  border-bottom: none;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  text-transform: none;
+  letter-spacing: 0;
+}
+:root .mp-detail.mp-detail th:not(.l) {
+  text-align: right;
+}
+:root .mp-detail.mp-detail td {
+  height: 50px;
+  padding: 0 12px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .mp-detail.mp-detail tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .mp-detail.mp-detail tbody tr:hover td {
+  background: var(--bg-subtle);
+}
+:root .mp-detail.mp-detail tbody tr:hover {
+  background: transparent;
+}
+:root .mp-detail.mp-detail td:not(.l) {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .mp-detail.mp-detail td.tk {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .mp-detail.mp-detail td.co {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root .mp-detail.mp-detail td.act {
+  color: var(--text-muted);
+}
+:root .mp-detail .act-chip {
+  margin: 0;
+  text-transform: none;
+}
+:root .mp-detail .act-chip.up {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .mp-detail .act-chip.down {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .mp-detail.mp-detail td.up {
+  color: var(--up);
+}
+:root .mp-detail.mp-detail td.down {
+  color: var(--down);
+}
+/* 52-week low and high: kept as two columns (the range track is not approved), muted. */
+:root .mp-detail.mp-detail td:nth-last-child(-n + 2) {
+  color: var(--text-muted);
+}
+
+/* ── States not in the mockups (step 4), shared Skeleton and EmptyState only: the first read
+   as skeleton rows in the list card, a skeleton card on Snapshots and skeleton rows in the
+   detail modals; empty, no-match and no-ticker as the shared empty block (frost icon tile,
+   muted text) in their card. A failed read keeps the shared copyable error line. */
+:root .mportfolios-module.mportfolios-module .table-wrap tbody tr.state-row {
+  cursor: default;
+}
+:root .mportfolios-module.mportfolios-module .table-wrap tbody tr.state-row:is(:hover, *) td {
+  height: auto;
+  box-shadow: none;
+  background: transparent;
+}
+:root .mportfolios-module.mportfolios-module .table-wrap td.loading-cell {
+  padding: var(--space-4) 18px;
+}
+:root .mportfolios-module.mportfolios-module .table-wrap td.empty {
+  padding: var(--space-2);
+}
+:root .mportfolios-module .state-card {
+  flex: none;
+  padding: var(--space-4) 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .mportfolios-module .state-card:has(.ui-empty) {
+  padding: var(--space-2);
+}
+:root .mp-loading {
+  padding: var(--space-2) 0 var(--space-4);
+}
+:root .mportfolios-module .ui-empty {
+  gap: 0;
+  border: none;
+}
+:root .mportfolios-module .ui-empty .icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-3);
+  border: none;
+  border-radius: 12px;
+  background: var(--otw-frost);
+  color: var(--text-link);
+}
+:root:root[data-theme='dark'] .mportfolios-module .ui-empty .icon {
+  background: var(--bg-selected);
+}
+:root .mportfolios-module .ui-empty .desc {
+  max-width: 520px;
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-13);
+}
+
+/* ── Phone: fields full width, 44px targets, tabs on their own line. */
+@media (max-width: 767px) {
+  /* List as cards (layout from the page): no row height, the hairline on the card edge. */
+  :root:root .mportfolios-module.mportfolios-module .table-wrap table.tbl td {
+    height: auto;
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  :root:root .mportfolios-module.mportfolios-module .table-wrap tbody tr {
+    border-bottom: none;
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+  :root:root .mportfolios-module.mportfolios-module .table-wrap tbody tr:last-child {
+    box-shadow: none;
+  }
+  :root:root .mportfolios-module.mportfolios-module .table-wrap table.tbl td[data-label]::before {
+    margin-bottom: 2px;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  :root:root .mportfolios-module.mportfolios-module .table-wrap table.tbl td.empty {
+    padding: var(--space-4);
+  }
+  :root .mportfolios-module.mportfolios-module {
+    padding: var(--space-3) var(--space-3) 80px;
+  }
+  :root .mportfolios-module > header .tabs.seg {
+    order: 3;
+    margin-left: 0;
+  }
+  :root .mportfolios-module :is(.search-fld, .ticker-fld) {
+    flex: 1 1 100%;
+  }
+  :root .mportfolios-module.mportfolios-module .fld.solo-field {
+    height: 44px;
+    min-height: 44px;
+  }
+  :root .mportfolios-module.mportfolios-module :is(.reload, .alpha) {
+    min-height: 44px;
+  }
+  /* The modal is the only frame: no hairline box around the scrolling table. */
+  :root .mp-detail.mp-detail {
+    border: none;
+  }
+  :root .mp-detail.mp-detail td:first-child {
+    background: var(--bg-surface);
+  }
+  :root .mp-detail.mp-detail td.co {
+    max-width: 11rem;
+  }
+  :root .mp-head-actions {
+    margin-left: 0;
+  }
+  /* Tile, time, Details and delete on the first line; the chips under the time. */
+  :root .mportfolios-module.mportfolios-module .snap-list li {
+    gap: var(--space-2);
+    padding: 12px 14px;
+  }
+  :root .mportfolios-module .snap-when {
+    flex: 1 1 0;
+  }
+  :root .mportfolios-module .snap-chips {
+    flex: 1 1 100%;
+    order: 3;
+    margin-left: 38px;
+  }
+  :root .mportfolios-module.mportfolios-module .snap-list .details {
+    min-height: 44px;
+    margin-left: auto;
+  }
+  :root .mportfolios-module.mportfolios-module .group .del {
+    width: 44px;
+    height: 44px;
+  }
+}

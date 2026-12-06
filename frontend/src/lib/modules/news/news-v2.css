@@ -1,0 +1,1451 @@
+/* News, design V2 shared pieces (NEWS.md §2). Every rule sits under
+   :root .news-module. Tokens only; numbers mono tabular; focus is a fill plus a slight scale (the field
+   fill comes from the shared `.solo-field`). The module class is doubled where a scoped rule
+   of the page has the same weight otherwise. */
+
+/* ── Module frame: floating sources panel and the feed column, 12px apart. */
+:root .news-module.news-module {
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: var(--space-3);
+  box-sizing: border-box;
+  padding: var(--space-3);
+  color: var(--text-primary);
+}
+:root .news-module.news-module .workarea {
+  gap: var(--space-3);
+}
+
+/* ── Sources panel: "Sources n" with the primary Add source, group picker, filter field,
+   type track, sort; one block per source. */
+:root .news-module.news-module .sidebar {
+  align-self: start;
+  max-height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+}
+:root .news-module.news-module .side-head {
+  gap: var(--space-2);
+  justify-content: flex-start;
+  padding: var(--space-3) var(--space-3) 10px var(--space-4);
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-13);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .news-module .nw-st {
+  font-weight: var(--weight-semibold);
+}
+:root .news-module .nw-cnt {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .news-module .nw-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  margin-left: auto;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-fg);
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root:root:not([data-theme='dark']) .news-module :is(.nw-add, .apply) :where(svg) {
+  color: var(--accent);
+}
+
+/* Group picker (kept in the panel: removing it is not approved), start / stop polling. */
+:root .news-module.news-module .dash-picker {
+  gap: 6px;
+  padding: 0 var(--space-3) var(--space-2);
+}
+:root .news-module.news-module .dash-current {
+  height: 32px;
+  gap: var(--space-2);
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .news-module.news-module .dash-current:hover {
+  background: var(--field-bg-focus);
+}
+:root .news-module.news-module .play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+:root .news-module.news-module .play:hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .news-module.news-module .play.on {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .news-module.news-module .dash-menu {
+  left: var(--space-3);
+  right: var(--space-3);
+  padding: var(--space-1);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-2), var(--ring-surface);
+}
+:root .news-module.news-module .dash-row {
+  border: none;
+  border-radius: 8px;
+}
+:root .news-module.news-module .dash-row:hover {
+  background: var(--bg-subtle);
+}
+:root .news-module.news-module .dash-row.active {
+  background: var(--bg-sunken);
+}
+:root .news-module.news-module .dash-row.active .dash-name {
+  font-weight: var(--weight-semibold);
+}
+:root .news-module.news-module .dash-pick {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .news-module.news-module .dash-pick .count {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .news-module.news-module .badge {
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 17px;
+}
+:root .news-module.news-module .dash-row-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 7px;
+  color: var(--text-secondary);
+}
+:root .news-module.news-module .dash-row-actions button:hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .news-module.news-module .dash-row-actions button:last-child:hover:not(:disabled) {
+  color: var(--down);
+}
+:root .news-module.news-module .dash-new {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0 0 8px 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .news-module.news-module .dash-new:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+/* Filter field: the shared solo field, 32px. */
+:root .news-module.news-module .feed-search.solo-field {
+  min-height: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  margin: 0 var(--space-3) var(--space-2);
+  padding: 0 var(--space-2) 0 10px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .news-module.news-module .feed-search input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0;
+  font-size: var(--text-13);
+}
+:root .news-module.news-module .clear-feed-q {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--text-muted);
+}
+:root .news-module.news-module .clear-feed-q:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Type track (All / RSS / API), sort field and direction. */
+:root .news-module.news-module .feed-controls {
+  gap: 6px;
+  padding: 0 var(--space-3) 10px;
+}
+:root .news-module .nw-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+}
+:root .news-module .nw-seg button {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .news-module .nw-seg button:hover {
+  color: var(--text-primary);
+}
+:root .news-module .nw-seg button.on {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--ring-surface);
+}
+:root:root[data-theme='dark'] .news-module .nw-seg button.on {
+  background: var(--bg-kbd);
+}
+:root .news-module .nw-seg button:focus-visible {
+  outline: none;
+  background: var(--bg-surface);
+  scale: var(--focus-scale-btn);
+}
+:root .news-module.news-module .sort-controls {
+  align-items: center;
+  gap: 2px;
+}
+:root .news-module.news-module .sort-controls .pick-toggle {
+  height: 30px;
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: 12.5px;
+}
+:root .news-module.news-module .sort-controls .pick-toggle:hover {
+  background: var(--field-bg-focus);
+}
+:root .news-module.news-module .dir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+}
+:root .news-module.news-module .dir:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+
+/* Source list: one block per source, hover on the subtle ground. */
+:root .news-module.news-module .feed-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 2px;
+  padding: var(--space-1) 6px var(--space-2);
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .news-module.news-module .feed {
+  padding: 10px var(--space-3);
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  transition: background-color var(--dur-fast) ease;
+}
+:root .news-module.news-module .feed:hover {
+  background: var(--bg-subtle);
+}
+:root .news-module.news-module .feed-main {
+  gap: var(--space-2);
+}
+:root .news-module.news-module .feed-main .src-dot {
+  flex: 0 0 8px;
+}
+:root .news-module.news-module .feed-name {
+  order: 1;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .news-module.news-module .kind {
+  order: 2;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .news-module.news-module .item-count {
+  order: 3;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .news-module.news-module .feed-ok {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: var(--space-1);
+  color: var(--up);
+  font-size: var(--text-12);
+}
+:root .news-module.news-module .feed-pending {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+/* Error box: down-soft, two lines; the whole message on hover, a click copies it. */
+:root .news-module.news-module .feed-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: var(--space-2);
+  padding: var(--space-2) 10px;
+  border-radius: 8px;
+  background: var(--down-bg);
+  color: var(--down);
+  cursor: copy;
+  font-size: var(--text-12);
+  line-height: 1.45;
+}
+:root .news-module .feed-error :where(svg) {
+  flex: none;
+  margin-top: 2px;
+}
+:root .news-module .nw-errtxt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+/* Rate usage: 5px track, mono "used / max", the period muted. */
+:root .news-module.news-module .feed-quota {
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+:root .news-module.news-module .qbar {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--bg-sunken);
+}
+:root .news-module.news-module .qfill {
+  border-radius: 3px;
+  background: var(--field-accent);
+}
+:root .news-module.news-module .qfill.warn {
+  background: var(--warn);
+}
+:root .news-module.news-module .qfill.over {
+  background: var(--down);
+}
+:root .news-module.news-module .qtext {
+  color: var(--text-secondary);
+  font-size: var(--text-11);
+}
+:root .news-module .qper {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--text-11);
+}
+/* Row actions: 28px tiles at 55% at rest, full on hover or focus; delete in the down colour. */
+:root .news-module.news-module .feed-actions {
+  gap: 0;
+  margin: 6px 0 0 -6px;
+  opacity: 0.55;
+  transition: opacity var(--dur-fast) ease;
+}
+:root .news-module.news-module .feed:is(:hover, :focus-within) .feed-actions {
+  opacity: 1;
+}
+:root .news-module.news-module .feed-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  color: var(--text-secondary);
+}
+:root .news-module.news-module .feed-actions button:hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .news-module.news-module .feed-actions button:last-child {
+  color: var(--down);
+}
+
+/* ── Page header: title, favourite groups as tabs (dot + name, ellipsis at 230px, + at the
+   end), Auto-refresh switch and Refresh all on the right. */
+:root .news-module.news-module .fav-strip {
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+:root .news-module .nw-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .news-module.news-module .fav-scroll {
+  flex: 0 1 auto;
+  gap: 2px;
+  margin-left: 6px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .news-module.news-module .fav-tag {
+  height: 30px;
+  max-width: 230px;
+  gap: 7px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .news-module .fav-tag .gn {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root .news-module.news-module .fav-tag:hover:not(.active) {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .news-module.news-module .fav-tag.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .news-module.news-module .fav-tag.drop {
+  box-shadow: inset 2px 0 0 var(--field-accent);
+}
+/* Polling dot: teal while the group polls, the down colour while stopped. */
+:root .news-module.news-module :is(.fav-tag, .dash-current, .dash-pick) .dot {
+  width: 7px;
+  height: 7px;
+  background: var(--down);
+}
+:root .news-module.news-module :is(.fav-tag, .dash-current, .dash-pick) .dot.on {
+  background: var(--otw-teal-mid);
+}
+:root .news-module.news-module .fav-tag.active .dot.on {
+  background: var(--accent);
+}
+:root .news-module.news-module .fav-scroll .fav-add {
+  width: 28px;
+  height: 28px;
+  margin-left: 2px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+:root .news-module.news-module .fav-scroll .fav-add:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .news-module .nw-hr {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+:root .news-module .nw-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 var(--space-3);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+/* Switch: 32x18 track, 14px knob, teal when on (the backtest / watchlist switch). */
+:root .news-module .nw-sw {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--data-6);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .news-module .nw-sw::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-on-band);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: left var(--dur-fast) ease;
+}
+:root .news-module .nw-sw:checked {
+  background: var(--field-accent);
+}
+:root .news-module .nw-sw:checked::after {
+  left: 16px;
+}
+:root .news-module .nw-sw:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+:root .news-module .nw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .news-module .nw-btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .news-module .nw-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:root .news-module .nw-spin {
+  display: inline-flex;
+}
+:root .news-module .nw-spin.on {
+  animation: nw-spin 0.9s linear infinite;
+}
+@keyframes nw-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ── Filter surface: one card; row 1 search (focus C, clear), Type, Source, Filter
+   (primary), Simple; row 2 From / To and Clear. */
+:root .news-module.news-module .filter-surface {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 10px;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .news-module.news-module .filters {
+  gap: var(--space-2);
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+:root .news-module.news-module .nw-search.solo-field {
+  flex: 1 1 300px;
+  min-height: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 6px 0 10px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .news-module.news-module .nw-search .search {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0;
+  font-size: var(--text-13);
+}
+:root .news-module .nw-clr {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+:root .news-module .nw-clr:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+/* Type and Source: one filled frame each, the label inside, the picker borderless. */
+:root .news-module.news-module .nw-fld {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 0 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .news-module.news-module .nw-fld:is(:focus-within, :has(.pick-menu, .src-menu)) {
+  z-index: var(--z-dropdown);
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .news-module .nw-lbl {
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+:root .news-module.news-module .nw-fld :is(.pick-toggle, .src-toggle) {
+  height: 34px;
+  max-width: 200px;
+  padding: 0 10px 0 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .news-module.news-module .nw-fld :is(.pick-toggle, .src-toggle):is(:hover, :focus-visible) {
+  background: transparent;
+}
+:root .news-module.news-module .nw-fld .caret {
+  color: var(--text-primary);
+}
+/* Menus of every picker of the module: a surface popover. */
+:root .news-module.news-module :is(.pick-menu, .src-menu) {
+  top: calc(100% + 4px);
+  padding: var(--space-1);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-2), var(--ring-surface);
+}
+:root .news-module.news-module .nw-fld .pick-menu {
+  left: 0;
+}
+:root .news-module.news-module :is(.pick-opt, .src-opt, .src-clear) {
+  min-height: 30px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+}
+:root .news-module.news-module .pick-opt {
+  display: flex;
+  align-items: center;
+}
+:root .news-module.news-module :is(.pick-opt, .src-opt, .src-clear):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .news-module.news-module .pick-opt.active {
+  color: var(--text-link);
+  font-weight: var(--weight-semibold);
+}
+:root .news-module.news-module .src-clear {
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 7px 7px 0 0;
+  color: var(--text-secondary);
+}
+:root .news-module.news-module .src-opt input {
+  accent-color: var(--field-accent);
+}
+:root .news-module.news-module .src-empty {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+/* Filter (primary), Simple / Advanced and Clear (ghosts). */
+:root .news-module.news-module .apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .news-module.news-module .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .news-module.news-module .link:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .news-module.news-module .filters.adv {
+  gap: var(--space-2);
+}
+:root .news-module.news-module .filters.adv label.solo-field {
+  min-height: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  gap: var(--space-2);
+  padding: 0 10px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .news-module.news-module .filters.adv input {
+  height: 30px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+:root:root[data-theme='dark'] .news-module .filters.adv input {
+  color-scheme: dark;
+}
+:root .news-module.news-module .filters.adv .link.clear {
+  height: 26px;
+  font-size: var(--text-12);
+}
+
+/* "n updates: click to load": a ring pill above the list. */
+:root .news-module.news-module .live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-link);
+  font-size: 12.5px;
+}
+:root .news-module.news-module .live-pill:hover {
+  background: var(--bg-subtle);
+}
+
+/* Phone: the mobile selector on the surface; fields take the line. */
+:root .news-module.news-module .mobile-selector {
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--ring-surface);
+  background: var(--bg-surface);
+}
+/* Touch move of the open favourite (phones): ring buttons. */
+:root .news-module.news-module .fav-move button {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+}
+@media (max-width: 767px) {
+  :root .news-module.news-module {
+    gap: var(--space-3);
+  }
+  :root .news-module.news-module .sidebar {
+    max-height: min(55dvh, 460px);
+  }
+  :root .news-module.news-module :is(.nw-search.solo-field, .nw-fld, .filters.adv label.solo-field) {
+    flex: 1 1 100%;
+    height: 44px;
+  }
+  :root .news-module.news-module .nw-fld :is(.pick, .src-toggle, .pick-toggle) {
+    flex: 1;
+    max-width: none;
+  }
+  :root .news-module .nw-hr {
+    margin-left: 0;
+  }
+  :root .news-module.news-module .fav-scroll {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .news-module :is(.nw-fld, .nw-sw, .nw-seg button, .nw-spin.on) {
+    scale: none !important;
+    animation: none !important;
+  }
+}
+
+/* ════════ Step 1: Feed compact ════════ */
+/* Result line: mono count, order, density track on the right next to the list. */
+:root .news-module .nw-result {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 var(--space-1) calc(var(--space-1) * -1);
+}
+:root .news-module .nw-rcount {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .news-module .nw-rn {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+:root .news-module .nw-density {
+  margin-left: auto;
+}
+:root .news-module .nw-density button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* The feed: one surface, rows divided by a hairline. */
+:root .news-module.news-module .items {
+  flex: 0 1 auto;
+  min-height: 0;
+  gap: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+/* Row: meta line (dot, source, type chip, Open on hover, time mono), title 14.5/500. The whole
+   row is the link: hover underlines the title and shows "Open". */
+:root .news-module.news-module .item,
+:root .news-module.news-module .items.line .item {
+  display: block;
+  flex: none;
+  padding: var(--space-3) 18px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease;
+}
+:root .news-module.news-module .items .item:hover {
+  background: var(--bg-subtle);
+}
+/* A full-width row cannot grow inside the card: its focus is the fill alone. */
+:root .news-module.news-module .items a.item:focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+}
+:root .news-module.news-module .item-head,
+:root .news-module.news-module .items.line .item-head {
+  gap: 7px;
+  margin-bottom: 3px;
+}
+:root .news-module.news-module .item .src-dot {
+  width: 7px;
+  height: 7px;
+}
+:root .news-module.news-module .src {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+:root .news-module.news-module .type {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: var(--weight-medium);
+  line-height: 16px;
+}
+:root .news-module.news-module .when {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+:root .news-module .nw-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--text-link);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+:root .news-module.news-module .nw-go + .when {
+  margin-left: 10px;
+}
+:root .news-module .item:is(:hover, :focus-visible) .nw-go {
+  opacity: 1;
+}
+:root .news-module.news-module .title,
+:root .news-module.news-module .items.line .title {
+  overflow: visible;
+  color: var(--text-primary);
+  font-size: 14.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.005em;
+  line-height: 1.4;
+  text-overflow: clip;
+  white-space: normal;
+}
+:root .news-module.news-module a.item:hover .title {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+/* End line and the infinite-scroll sentinel. */
+:root .news-module.news-module .end {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  opacity: 1;
+}
+:root .news-module .end .nw-rn {
+  color: inherit;
+  font-weight: var(--weight-regular);
+}
+:root .news-module.news-module .sentinel {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+@media (max-width: 767px) {
+  :root .news-module.news-module .items {
+    flex: none;
+    overflow: visible;
+    margin-bottom: calc(var(--space-4) + 64px);
+    padding-bottom: 0;
+  }
+  :root .news-module.news-module .item {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+/* ════════ Step 2: Feed with summary ════════ */
+/* Summary: 13px secondary, 1.55, clamped to 2 lines, 980px measure, 4px under the title. The
+   domain stays on its own mono line under it (moving it into the meta line is not approved). */
+:root .news-module.news-module .summary {
+  max-width: 980px;
+  margin: var(--space-1) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.55;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+:root .news-module.news-module .host {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+/* ════════ Step 3: Add / edit source modal ════════
+   The modal renders in a portal, outside the module: the form root carries `.nw-ff` and the
+   head snippet `.nw-mhead`. Shared modal shell (Modal `shell`), footer from the shell. */
+:root .nw-mhead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+:root .nw-mhead h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .nw-mic {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background: var(--channel-1-bg);
+  color: var(--channel-1);
+}
+/* Settings layout: one section per block, title and description on the left, fields on the
+   right, a hairline between sections across the whole dialog. */
+:root .feed-form.nw-ff {
+  gap: 0;
+  margin: 0 -22px calc(var(--space-4) * -1);
+}
+:root .feed-form.nw-ff .ff-sec {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-4) var(--space-8);
+  padding: 22px 28px;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .feed-form.nw-ff .ff-sec:last-of-type {
+  box-shadow: none;
+}
+:root .feed-form.nw-ff .ff-head h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .feed-form.nw-ff .ff-head p {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .feed-form.nw-ff .ff-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+:root .feed-form.nw-ff .ff-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: var(--space-3);
+}
+/* Fields: label above, filled 38px field, no frame (focus = the shared fill). */
+:root .feed-form.nw-ff .row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+:root .feed-form.nw-ff .row > span:first-child,
+:root .feed-form.nw-ff .kv-head {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .feed-form.nw-ff .kv-head small {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+:root .feed-form.nw-ff input:not([type='checkbox'], [type='radio'], [type='color']) {
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .feed-form.nw-ff input:not([type='checkbox'], [type='radio'], [type='color']):focus {
+  scale: var(--focus-scale);
+}
+:root .feed-form.nw-ff .ff-mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .feed-form.nw-ff .dd .trigger {
+  height: 38px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .feed-form.nw-ff .dd .trigger:is(:hover, [aria-expanded='true']) {
+  background: var(--field-bg-focus);
+}
+/* Colour radiogroup: 28px discs, the picked one ringed in the field accent. */
+:root .feed-form.nw-ff .colors {
+  gap: 10px;
+}
+:root .feed-form.nw-ff .swatch {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: scale var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+:root .feed-form.nw-ff .swatch:is(.none, .custom) {
+  background: var(--bg-sunken);
+}
+:root .feed-form.nw-ff .swatch.selected {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--field-accent);
+}
+:root .feed-form.nw-ff .swatch:is(:hover, :focus-visible, :focus-within) {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+/* Poll every: one field, the number mono, the unit inside on the right. */
+:root .feed-form.nw-ff .interval.solo-field {
+  width: 260px;
+  max-width: 100%;
+  min-height: 38px;
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0 var(--space-3);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .feed-form.nw-ff .interval input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+}
+:root .feed-form.nw-ff .interval input:focus {
+  scale: none;
+}
+:root .feed-form.nw-ff .unit {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+:root .feed-form.nw-ff .ff-switch {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+:root .feed-form.nw-ff .ff-switch > span:first-child,
+:root .feed-form.nw-ff .ff-switch > span {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+}
+/* Vault notice on the frost, lock in teal; New vault and the add-row links as ghosts. */
+:root .feed-form.nw-ff .vault-tip {
+  gap: 10px;
+  padding: var(--space-3) 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .feed-form.nw-ff .vault-tip :where(svg) {
+  color: var(--channel-1);
+}
+:root .feed-form.nw-ff .vault-new {
+  margin-top: -6px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .feed-form.nw-ff .add-kv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-link);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .feed-form.nw-ff .add-kv:hover {
+  background: var(--bg-sunken);
+}
+:root .feed-form.nw-ff .ref {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  cursor: copy;
+}
+/* Method beside the endpoint (method first, as the mockup; the select stays a select). */
+:root .feed-form.nw-ff .ff-req {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+:root .feed-form.nw-ff .ff-method {
+  order: -1;
+}
+/* Headers / params: key and value fields in mono, a remove tile at the end of the row. */
+:root .feed-form.nw-ff .kv-block {
+  gap: var(--space-2);
+}
+:root .feed-form.nw-ff .kv {
+  gap: var(--space-2);
+}
+:root .feed-form.nw-ff .kv input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 36px;
+}
+:root .feed-form.nw-ff .kv input:first-child {
+  flex: 0 1 38%;
+}
+:root .feed-form.nw-ff .kv-x {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+:root .feed-form.nw-ff .kv-x:hover {
+  background: var(--bg-sunken);
+  color: var(--down);
+}
+/* Field mapping: two columns (Items path, Unique id; Title, URL; Date, Summary). */
+:root .feed-form.nw-ff .ff-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px var(--space-3);
+}
+:root .feed-form.nw-ff .ff-map > .row {
+  order: 3;
+}
+:root .feed-form.nw-ff .ff-map > .row:first-child {
+  order: 1;
+}
+:root .feed-form.nw-ff .ff-map > .ff-id {
+  order: 2;
+}
+/* API rate limit: Track usage as a switch; the limit row keeps its fields. */
+:root .feed-form.nw-ff .rl {
+  gap: var(--space-3);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .feed-form.nw-ff .chk {
+  gap: 10px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .feed-form.nw-ff .rl .rl-max {
+  flex: 0 0 90px;
+  width: 90px;
+  height: 36px;
+  font-family: var(--font-mono);
+}
+:root .feed-form.nw-ff .rl-per {
+  color: var(--text-muted);
+}
+:root .feed-form.nw-ff .chk input[type='checkbox']:not(.nw-sw) {
+  accent-color: var(--field-accent);
+}
+/* The form switch (Enabled, Track usage): the module switch, outside the module. */
+:root .feed-form.nw-ff .nw-sw {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--data-6);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .feed-form.nw-ff .nw-sw::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-on-band);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: left var(--dur-fast) ease;
+}
+:root .feed-form.nw-ff .nw-sw:checked {
+  background: var(--field-accent);
+}
+:root .feed-form.nw-ff .nw-sw:checked::after {
+  left: 16px;
+}
+:root .feed-form.nw-ff .nw-sw:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+:root .feed-form.nw-ff > :is(.error-text, [role='alert']) {
+  margin: var(--space-3) 28px 0;
+}
+@media (max-width: 767px) {
+  :root .feed-form.nw-ff .ff-sec {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: 18px 22px;
+  }
+  :root .feed-form.nw-ff :is(.ff-pair, .ff-req, .ff-map) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .feed-form.nw-ff .ff-map > .row {
+    order: 0;
+  }
+  :root .feed-form.nw-ff .kv {
+    flex-wrap: nowrap;
+  }
+  :root .feed-form.nw-ff .kv input {
+    flex: 1 1 0;
+    height: 44px;
+  }
+  :root .feed-form.nw-ff .kv-x {
+    width: 44px;
+    height: 44px;
+  }
+  :root .feed-form.nw-ff .swatch {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .feed-form.nw-ff :is(input, .swatch, .nw-sw) {
+    scale: none !important;
+  }
+}
+/* Footer Cancel: the shared ghost button of the dialog footer (MODALS.md §3). */
+
+/* ════════ Step 4: states not in the mockups (shared components only) ════════ */
+/* First load: skeletons in the shape of the source blocks and the feed rows. */
+:root .news-module .nw-skel-src {
+  padding: var(--space-1) 6px;
+}
+:root .news-module .nw-skel-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-3) 18px;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .news-module .nw-skel-row > * {
+  width: 100%;
+}
+/* Empty states: the shared EmptyState, roomy in the feed card, compact in the panel. */
+:root .news-module.news-module .items > .ui-empty {
+  padding: 48px var(--space-6);
+}
+:root .news-module.news-module .feed-list > .ui-empty {
+  padding: var(--space-5) var(--space-4);
+}
+:root .news-module.news-module .ui-empty button.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+/* Source error detail: the box is the copy button (full text on hover), lit on hover / focus. */
+:root .news-module.news-module .feed-error:is(:hover, :focus-visible) {
+  outline: none;
+  background: color-mix(in srgb, var(--down-bg) 82%, var(--down));
+}
+/* The count waits for the first load. */
+:root .news-module .nw-rcount.nw-pending {
+  visibility: hidden;
+}

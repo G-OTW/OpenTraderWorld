@@ -1,0 +1,1039 @@
+/* Goals, design V2 (GOALS.md). Every rule sits under :root .goals-module (the board
+   root and the Statistics root carry the class). Tokens only; numbers mono tabular; focus is a fill plus a slight scale,
+   never an outline, a border or a halo. The doubled module class outranks the pages' scoped
+   rules without !important. */
+
+/* ── Step 0: module header. Title 22/600, count muted with a mono figure; the bell is a 36px
+   ring tile, Add goal a 36px primary (mint plus on light). */
+:root .goals-module.goals-module {
+  padding: var(--space-3) var(--space-3) var(--space-6);
+  background: var(--bg-page);
+}
+:root .goals-module.goals-module .head {
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+:root .goals-module.goals-module :is(.head .title, .page-header .titles) {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+:root .goals-module.goals-module :is(.head h1, .page-header h1) {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+}
+:root .goals-module.goals-module :is(.head .sub, .page-header .titles p) {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .goals-module.goals-module .head-actions {
+  gap: 6px;
+}
+:root .goals-module.goals-module .head-actions .rem-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+}
+:root .goals-module.goals-module .head-actions .rem-icon:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .goals-module.goals-module :is(.head-actions .primary, .ui-empty .primary) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root:root:not([data-theme='dark']) .goals-module :is(.head-actions .primary, .ui-empty .primary) :where(svg) {
+  color: var(--accent);
+}
+:root .goals-module.goals-module :is(.head-actions .rem-icon, .head-actions .primary, .toolbar-right .chip, .page-header .back, .ui-empty :is(.primary, .ghost)):focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+
+/* Statistics header: the PageHeader on one line, count beside the title, the category pill
+   and Back to goals at the right. */
+:root .goals-module.goals-module .page-header {
+  margin-bottom: var(--space-3);
+}
+:root .goals-module.goals-module .page-header .row {
+  align-items: center;
+  gap: var(--space-3);
+}
+:root .goals-module.goals-module .page-header .actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* ── Step 0: toolbar. Status and category filters are one white segmented pill each, the
+   active segment on --bg-active; counts mono after the label (Overdue in the down colour, mint
+   on the active segment). Sort is a ring field, Statistics and Back to goals 36px ring buttons. */
+:root .goals-module.goals-module .toolbar {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  margin-bottom: 14px;
+}
+:root .goals-module.goals-module .filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: center;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .goals-module.goals-module .filters.cat {
+  flex-wrap: nowrap;
+  max-width: 100%;
+  margin: 0;
+}
+:root .goals-module.goals-module .filters .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .goals-module.goals-module .filters .chip:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .goals-module.goals-module .filters .chip.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .goals-module.goals-module .filters .chip:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+:root .goals-module.goals-module .filters .chip.active:focus-visible {
+  background: color-mix(in srgb, var(--bg-active) 86%, var(--accent));
+  color: var(--text-on-active);
+}
+:root .goals-module.goals-module .chip-count {
+  margin-left: 2px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+:root .goals-module.goals-module .chip-count.od {
+  color: var(--down);
+}
+:root .goals-module.goals-module .chip.active .chip-count {
+  color: var(--text-on-band-accent);
+}
+:root .goals-module.goals-module .toolbar-right {
+  gap: 6px;
+  margin-left: auto;
+}
+:root .goals-module.goals-module :is(.toolbar-right .chip, .page-header .back) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .goals-module.goals-module :is(.toolbar-right .chip, .page-header .back):hover {
+  background: var(--bg-subtle);
+}
+:root .goals-module.goals-module .toolbar-right .sort {
+  gap: var(--space-2);
+  padding: 0 10px;
+  color: var(--text-muted);
+}
+:root .goals-module.goals-module .sort .sort-k {
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+}
+:root .goals-module.goals-module .sort .sort-v {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .goals-module.goals-module .sort > svg:last-child {
+  margin-left: -4px;
+  color: var(--text-primary);
+}
+
+/* ── Step 1: board grid. Four columns, 12px gap (two under 1100px, one on a phone). */
+:root .goals-module.goals-module .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+@media (max-width: 1100px) {
+  :root .goals-module.goals-module .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  :root .goals-module.goals-module .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Goal card: radius 16, the surface ring, a 3px inset accent on the left (down = overdue,
+   teal = open, up = reached; a goal's own colour still paints an open goal's edge and bar).
+   Hover lifts 1px with a soft shadow; focus is the focus fill plus a slight scale. */
+:root .goals-module.goals-module .card {
+  --goal-edge: var(--data-2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) 18px 0;
+  border: none;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: inset 3px 0 0 var(--goal-edge), var(--ring-surface);
+  transition: background-color var(--dur-fast) ease, transform var(--dur-fast) ease, scale var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+:root .goals-module.goals-module .card.tinted.open {
+  --goal-edge: var(--goal-color);
+  border: none;
+}
+:root .goals-module.goals-module .card.overdue {
+  --goal-edge: var(--down);
+  border: none;
+}
+:root .goals-module.goals-module .card.reached {
+  --goal-edge: var(--up);
+  border: none;
+}
+:root .goals-module.goals-module .card:hover {
+  background: var(--bg-surface);
+  transform: translateY(-1px);
+  box-shadow: inset 3px 0 0 var(--goal-edge), var(--ring-surface), var(--shadow-hover);
+}
+:root .goals-module.goals-module .card:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+  transform: none;
+  filter: none;
+}
+:root .goals-module.goals-module .card.dragging {
+  opacity: 0.5;
+}
+:root .goals-module.goals-module .card.drop-target {
+  outline: 1.5px dashed var(--text-link);
+  outline-offset: -1.5px;
+  background: var(--bg-selected);
+}
+:root .goals-module.goals-module .card-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+:root .goals-module.goals-module .cat-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+  white-space: nowrap;
+}
+:root .goals-module.goals-module .card-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin: 0;
+}
+:root .goals-module.goals-module .card-head h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-16);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+:root .goals-module.goals-module .pct-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+:root .goals-module.goals-module .card .pct {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-28);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-number);
+  line-height: 1.1;
+}
+:root .goals-module.goals-module .card .pct.zero {
+  color: var(--chart-zero);
+}
+:root .goals-module.goals-module .pct-k {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  text-transform: lowercase;
+}
+/* Progress bar: 6px, rounded 3, straight fill in the teal (or the goal's own colour). */
+:root .goals-module.goals-module .bar {
+  height: 6px;
+  margin-top: var(--space-2);
+  border-radius: 3px;
+  background: var(--border-subtle);
+}
+:root .goals-module.goals-module .card .bar {
+  margin-bottom: var(--space-4);
+}
+:root .goals-module.goals-module .bar .fill {
+  border-radius: 3px;
+  background: var(--otw-teal-mid);
+}
+:root .goals-module.goals-module .tinted .bar .fill {
+  background: var(--goal-color);
+}
+/* Footer: a hairline on top; overdue days in the down colour with a clock, or the due date
+   with a calendar; the metric count at the right. */
+:root .goals-module.goals-module .card-foot {
+  gap: var(--space-2);
+  margin-top: auto;
+  padding: 11px 0 13px;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  font-size: 12.5px;
+}
+:root .goals-module.goals-module .deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+:root .goals-module.goals-module .deadline.muted {
+  color: var(--text-muted);
+}
+:root .goals-module.goals-module .deadline.overdue {
+  color: var(--down);
+  font-weight: var(--weight-medium);
+}
+:root .goals-module.goals-module .deadline:is(.today, .soon) {
+  color: var(--warn);
+  font-weight: var(--weight-medium);
+}
+:root .goals-module.goals-module .deadline :where(svg) {
+  flex: none;
+}
+:root .goals-module.goals-module .meta {
+  margin-left: auto;
+}
+:root .goals-module.goals-module .kpi-count {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+/* Touch reorder (phones and touch tablets): two ring buttons under the footer. */
+:root .goals-module.goals-module .reorder {
+  margin: 0 0 var(--space-3);
+}
+:root .goals-module.goals-module .reorder .chip {
+  gap: 6px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .goals-module.goals-module .reorder .chip:disabled {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+:root .goals-module.goals-module .reorder .chip:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-surface);
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .goals-module.goals-module .card:hover {
+    transform: none;
+  }
+  :root .goals-module.goals-module :is(.card, .chip, .btn, button, a):focus-visible {
+    scale: none;
+  }
+}
+
+/* ── Step 2: Statistics. The four figures stay four KPI boxes (the dark band is not approved):
+   white surfaces with the ring, a 12px label, a 22px mono value and a 12px hint. */
+:root .goals-module {
+  --goals-reached: var(--data-2);
+}
+:root .goals-module.goals-module .cards {
+  gap: var(--grid-gap);
+  margin-bottom: var(--grid-gap);
+}
+:root .goals-module.goals-module .cards .statcard {
+  gap: var(--space-1);
+  padding: 14px var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .goals-module.goals-module .cards .statcard .label {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .goals-module.goals-module .cards .statcard .value {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+:root .goals-module.goals-module .cards .statcard .hint {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* 2 x 2 grid of donut cards (one column under 1000px). */
+:root .goals-module.goals-module.stats .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+@media (max-width: 1000px) {
+  :root .goals-module.goals-module.stats .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+:root .goals-module.goals-module :is(.donut-card, .sk) {
+  gap: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .goals-module.goals-module .sk {
+  padding: var(--space-4);
+}
+:root .goals-module.goals-module .donut-card h3 {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 var(--space-4);
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+:root .goals-module.goals-module .donut-card .body {
+  flex-wrap: nowrap;
+  gap: 28px;
+  padding: var(--space-1) 22px var(--space-5);
+}
+:root .goals-module.goals-module .donut-card svg {
+  width: 168px;
+  height: 168px;
+}
+:root .goals-module.goals-module .donut-card .track {
+  stroke: var(--border-subtle);
+}
+:root .goals-module.goals-module .donut-card .slice {
+  stroke: none;
+}
+:root .goals-module.goals-module .donut-card .c-value {
+  fill: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: var(--weight-medium);
+}
+:root .goals-module.goals-module .donut-card .c-label {
+  fill: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Legend: rows of 34px with a hairline, a 9px square swatch, the label, the count (mono) and
+   the share (mono, muted). An empty bucket keeps its row, quieter. */
+:root .goals-module.goals-module .donut-card .legend {
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+:root .goals-module.goals-module .donut-card .legend li {
+  grid-template-columns: 14px minmax(0, 1fr) 34px 48px;
+  gap: 0;
+  height: 34px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  list-style: none;
+}
+:root .goals-module.goals-module .donut-card .legend li:last-child {
+  box-shadow: none;
+}
+:root .goals-module.goals-module .donut-card .legend li.clickable:hover {
+  background: var(--bg-subtle);
+}
+:root .goals-module.goals-module .donut-card .legend .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+:root .goals-module.goals-module .donut-card .legend .name {
+  padding-left: 6px;
+  text-align: left;
+}
+:root .goals-module.goals-module .donut-card .legend .val {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-align: right;
+}
+:root .goals-module.goals-module .donut-card .legend .pct {
+  min-width: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  text-align: right;
+}
+:root .goals-module.goals-module .donut-card .legend li.empty :is(.name, .val) {
+  color: var(--text-muted);
+}
+:root .goals-module.goals-module .donut-card .legend li.empty .pct {
+  color: var(--chart-zero);
+}
+:root .goals-module.goals-module .donut-card .legend li.empty .dot {
+  opacity: 0.45;
+}
+:root .goals-module.goals-module .donut-card .ui-empty {
+  margin: 0 var(--space-4) var(--space-4);
+}
+@media (max-width: 600px) {
+  :root .goals-module.goals-module .donut-card .body {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-1) var(--space-4) var(--space-4);
+  }
+  :root .goals-module.goals-module .donut-card .legend li.clickable {
+    height: auto;
+    min-height: 40px;
+  }
+}
+
+/* Drill-down under the donuts: one surface, the title 14/600 with a mono count, Clear as a
+   ring button, the V2 table (hairline rows, mono figures, straight 6px bars). */
+:root .goals-module.goals-module .drill {
+  margin-top: var(--grid-gap);
+  padding: 0 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .goals-module.goals-module .drill header {
+  min-height: 46px;
+  margin: 0;
+  padding: 0 var(--space-4);
+}
+:root .goals-module.goals-module .drill h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+:root .goals-module.goals-module .drill .n {
+  margin-left: 6px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+:root .goals-module.goals-module .drill header .chip {
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .goals-module.goals-module .drill header .chip:hover {
+  background: var(--bg-subtle);
+}
+:root .goals-module.goals-module .drill header .chip:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+:root .goals-module.goals-module .drill > .muted {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3);
+  color: var(--text-muted);
+}
+:root .goals-module.goals-module .drill table {
+  width: 100%;
+}
+:root .goals-module.goals-module .drill td.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .goals-module.goals-module .drill .swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+:root .goals-module.goals-module .drill .minibar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-subtle);
+}
+:root .goals-module.goals-module .drill .minibar .fill {
+  border-radius: 3px;
+}
+:root .goals-module.goals-module .drill .p {
+  font-size: 12.5px;
+}
+:root .goals-module.goals-module .drill th.num {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+/* ── Step 3: states. Loading skeletons take the card shape (radius 16, ring); the filtered-empty
+   Clear is a ring button. */
+:root .goals-module.goals-module .sk-card {
+  gap: 10px;
+  padding: var(--space-4) 18px;
+  border: none;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .goals-module.goals-module .ui-empty .ghost,
+:root .goals-module.goals-module .ui-empty a.btn:not(.primary) {
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .goals-module.goals-module .ui-empty .ghost:hover {
+  background: var(--bg-subtle);
+}
+:root .goals-module.goals-module .ui-empty a.btn.primary {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+/* ── Step 3: goal detail modal (shared pieces only): the card's 6px bar and mono figure, the
+   deadline with its icon, the V2 table for the metrics (sentence-case headers, mono figures,
+   hairline rows), sunken steppers, a teal tick box, ring buttons for Edit and Delete. */
+:root .goals-modal.goals-modal.detail {
+  gap: 14px;
+}
+:root .goals-modal.goals-modal .detail-top {
+  gap: var(--space-3);
+}
+:root .goals-modal.goals-modal .bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+:root .goals-modal.goals-modal .bar.big {
+  height: 6px;
+}
+:root .goals-modal.goals-modal .bar .fill {
+  border-radius: 3px;
+  background: var(--otw-teal-mid);
+}
+:root .goals-modal.goals-modal.tinted .bar .fill {
+  background: var(--goal-color);
+}
+:root .goals-modal.goals-modal .pct.big {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-24);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-number);
+  font-variant-numeric: tabular-nums;
+}
+:root .goals-modal.goals-modal .detail-deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .goals-modal.goals-modal .detail-deadline.overdue {
+  color: var(--down);
+  font-weight: var(--weight-medium);
+}
+:root .goals-modal.goals-modal .detail-deadline:is(.today, .soon) {
+  color: var(--warn);
+  font-weight: var(--weight-medium);
+}
+:root .goals-modal.goals-modal .kpi-table {
+  font-size: var(--text-13);
+}
+:root .goals-modal.goals-modal .kpi-table th {
+  padding: var(--space-2);
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .goals-modal.goals-modal .kpi-table th.num {
+  text-align: right;
+}
+:root .goals-modal.goals-modal .kpi-table td {
+  height: var(--row-h);
+  padding: 0 var(--space-2);
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .goals-modal.goals-modal .kpi-table tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .goals-modal.goals-modal .kpi-table td.num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .goals-modal.goals-modal .kpi-table tr.reached td {
+  color: var(--text-muted);
+}
+:root .goals-modal.goals-modal .step {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .goals-modal.goals-modal .step:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .goals-modal.goals-modal .chk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 5px;
+  background: var(--bg-sunken);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--bg-surface);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .goals-modal.goals-modal .chk.on {
+  background: var(--data-2);
+  box-shadow: none;
+  color: var(--bg-surface);
+}
+:root .goals-modal.goals-modal .notes .lbl {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .goals-modal.goals-modal .notes p {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  line-height: 1.5;
+}
+:root .goals-modal.goals-modal > .muted {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .goals-modal.goals-modal :is(.detail-actions, .actions) {
+  gap: var(--space-2);
+}
+:root .goals-modal.goals-modal :is(.detail-actions button, .actions button, .mini, .rem-inline) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .goals-modal.goals-modal :is(.detail-actions button, .actions button, .mini, .rem-inline):hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .goals-modal.goals-modal .detail-actions .danger {
+  color: var(--down);
+}
+:root .goals-modal.goals-modal .detail-actions .danger:hover {
+  background: var(--down-bg);
+}
+:root .goals-modal.goals-modal .actions .primary {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+}
+:root .goals-modal.goals-modal .actions .primary:hover {
+  background: color-mix(in srgb, var(--primary) 88%, var(--primary-fg));
+}
+:root .goals-modal.goals-modal :is(.step, .chk, .x, .swatch, .detail-actions button, .actions button, .mini, .rem-inline):focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+  transform: none;
+  filter: none;
+}
+:root .goals-modal.goals-modal .actions .primary:focus-visible {
+  background: color-mix(in srgb, var(--primary) 82%, var(--primary-fg));
+  color: var(--primary-fg);
+}
+/* The actions rows are the dialog's sticky footer (`.modal-actions`, sized by the Modal):
+   no ring on the footer buttons, Delete keeps the down ink on the left. */
+:root .modal .modal-body .goals-modal .modal-actions button {
+  box-shadow: none;
+}
+:root .modal .modal-body .goals-modal .modal-actions button.ghost.danger {
+  color: var(--down);
+}
+:root .modal .modal-body .goals-modal .modal-actions button.ghost.danger:hover:not(:disabled) {
+  background: var(--down-bg);
+}
+
+/* ── Step 3: add / edit form. Labels 12px secondary; fields on the sunken field ground, no
+   border, focus = the focus fill + scale 1.01; metric rows without a framed box (a hairline
+   under the header row), figures mono; colour swatches rounded, the chosen one framed by a
+   1.5px ink ring separated by the surface. */
+:root .goals-modal.goals-modal.goal-form {
+  gap: 14px;
+}
+:root .goals-modal.goals-modal .field > span,
+:root .goals-modal.goals-modal .kpi-head {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .goals-modal.goals-modal :is(input:not([type='checkbox']), textarea) {
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .goals-modal.goals-modal textarea {
+  height: auto;
+  padding: var(--space-2) 10px;
+  line-height: 1.5;
+}
+:root .goals-modal.goals-modal :is(input:not([type='checkbox']), textarea):focus {
+  outline: none;
+  background: var(--field-bg-focus);
+  box-shadow: none;
+  scale: var(--focus-scale);
+}
+:root .goals-modal.goals-modal :is(input[type='number'], input[type='date']) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .goals-modal.goals-modal .kpi-head .mini {
+  height: 28px;
+  padding: 0 10px;
+}
+:root .goals-modal.goals-modal .kpi-box {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+:root .goals-modal.goals-modal .kpi-row.labels {
+  margin-bottom: var(--space-2);
+  padding-bottom: 6px;
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .goals-modal.goals-modal .kpi-row input {
+  height: 32px;
+}
+:root .goals-modal.goals-modal .x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: var(--text-muted);
+}
+:root .goals-modal.goals-modal .x:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .goals-modal.goals-modal .swatches {
+  gap: var(--space-2);
+}
+:root .goals-modal.goals-modal .swatch {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 10%, transparent);
+  transition: scale var(--dur-fast) ease;
+}
+:root .goals-modal.goals-modal .swatch.none {
+  background-color: var(--bg-sunken);
+  background-image: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.75px),
+    var(--text-muted) calc(50% - 0.75px),
+    var(--text-muted) calc(50% + 0.75px),
+    transparent calc(50% + 0.75px)
+  );
+}
+:root .goals-modal.goals-modal .swatch.active {
+  border: none;
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--bg-surface), 0 0 0 1.5px var(--text-primary);
+}
+@media (max-width: 600px) {
+  :root .goals-modal.goals-modal :is(.detail-actions button, .actions button, .mini, .rem-inline, .x) {
+    min-height: 44px;
+  }
+  :root .goals-modal.goals-modal .kpi-row input {
+    height: 40px;
+  }
+  :root .goals-modal.goals-modal :is(.step, .chk) {
+    width: 36px;
+    height: 36px;
+  }
+  /* Stacked metric rows: one hairline per metric (the row's), figures labelled in sans. */
+  :root .goals-modal.goals-modal .kpi-table td {
+    height: auto;
+    box-shadow: none;
+  }
+  :root .goals-modal.goals-modal .kpi-table tr {
+    border-bottom: none;
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+  :root .goals-modal.goals-modal .kpi-table td[data-label]::before {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+:root .goals-modal.goals-modal input::placeholder {
+  font-family: var(--font-sans);
+}

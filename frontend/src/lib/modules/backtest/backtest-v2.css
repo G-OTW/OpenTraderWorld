@@ -1,0 +1,1087 @@
+/* Backtest, shared pieces (BACKTEST.md §2). Every rule sits under
+   :root .backtest-module. Tokens only; numbers mono tabular; focus is a fill plus a
+   slight scale (the fill comes from theme/components.css). Doubled module class where the page's
+   scoped rule has the same weight otherwise. */
+
+/* ── Module frame: header, stepper and the step surface, 12px apart. */
+:root .backtest-module.backtest-module {
+  padding: var(--space-3);
+  gap: var(--space-3);
+  color: var(--text-primary);
+}
+
+/* ── Page header: title, strategy pill, "Unsaved changes", library and draft actions. */
+:root .backtest-module .top {
+  flex: none;
+  gap: 10px;
+  min-height: 34px;
+}
+:root .backtest-module .top h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .backtest-module .ident {
+  gap: 10px;
+}
+:root .backtest-module.backtest-module .top button,
+:root .backtest-module.backtest-module .bt-btn {
+  height: 32px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .backtest-module.backtest-module :is(.top button, .bt-btn):hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .backtest-module.backtest-module .top .primary,
+:root .backtest-module.backtest-module .bt-btn.primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+:root .backtest-module.backtest-module :is(.top .primary, .bt-btn.primary):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 88%, var(--primary-fg));
+}
+:root:root:not([data-theme='dark']) .backtest-module :is(.top .primary, .bt-btn.primary, .step-foot .run) :where(svg) {
+  color: var(--accent);
+}
+/* Strategy pill: bolt, name, amber dot when unsaved, menu chevron. */
+:root .backtest-module.backtest-module .top .name {
+  height: 30px;
+  max-width: 340px;
+}
+:root .backtest-module .name span {
+  color: var(--text-secondary);
+}
+:root .backtest-module .name .untitled {
+  font-style: normal;
+}
+:root .backtest-module .name .dot {
+  background: var(--otw-amber);
+}
+:root .backtest-module .unsaved {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  white-space: nowrap;
+}
+:root .backtest-module .ident .tag {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-size: 11.5px;
+  line-height: 19px;
+}
+:root .backtest-module .acts,
+:root .backtest-module .lib-acts {
+  gap: 6px;
+}
+:root .backtest-module .lib-acts {
+  margin-right: 0;
+}
+:root .backtest-module .count {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-12);
+}
+:root .backtest-module.backtest-module .top .opt-live {
+  box-shadow: var(--ring-surface);
+}
+:root .backtest-module .pulse {
+  background: var(--text-link);
+}
+:root .backtest-module .err {
+  margin: 0;
+  color: var(--down);
+  font-size: var(--text-13);
+}
+
+/* ── Work area (wizard): no frame of its own; the stepper and the step are two surfaces. The
+   result view keeps its frame until its own screen (step 6). */
+:root .backtest-module.backtest-module .work:has(> .steps) {
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+/* ── Stepper: one surface, five steps (badge, icon, label), thin connectors. Done = frost
+   badge with a check, current = dark badge on the sunken row, a step not ready yet keeps its
+   warn badge, the rest is neutral. Every step stays a clickable tab. */
+:root .backtest-module.backtest-module .steps {
+  align-items: center;
+  gap: 2px;
+  margin-bottom: var(--space-3);
+  padding: 6px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: visible;
+}
+:root .backtest-module.backtest-module .steps button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+:root .backtest-module.backtest-module .steps button + button {
+  margin-left: 22px;
+}
+:root .backtest-module.backtest-module .steps button:not(:last-child)::after {
+  content: none;
+}
+:root .backtest-module.backtest-module .steps button + button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  width: 18px;
+  height: 1.5px;
+  background: var(--border);
+}
+:root .backtest-module.backtest-module .steps button:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .backtest-module.backtest-module .steps button.on {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .backtest-module .steps .lbl {
+  gap: 6px;
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .backtest-module .steps button.on .lbl {
+  font-weight: var(--weight-semibold);
+}
+:root .backtest-module.backtest-module .steps .n {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: var(--neutral-chip-bg);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+:root .backtest-module.backtest-module .steps .n.done {
+  background: var(--channel-1-bg);
+  color: var(--text-link);
+}
+:root .backtest-module.backtest-module .steps .n.todo {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .backtest-module.backtest-module .steps button.on .n {
+  background: var(--bg-active);
+  color: var(--text-on-band-accent);
+}
+
+/* ── Step surface: the form and its footer are one widget. */
+:root .backtest-module.backtest-module .step-body {
+  padding: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+/* The step forms keep their own spacing until their screen is restyled; the new sections
+   (`.bt-sec`) bring their own padding. */
+:root .backtest-module .step-body > .bt-step:not(:has(> .bt-sec)) {
+  padding: var(--space-6);
+}
+
+/* ── Wizard footer: Previous, Next, "Step n of 5", ready status, Run backtest (primary). */
+:root .backtest-module.backtest-module .step-foot {
+  gap: var(--space-2);
+  padding: 14px var(--space-6);
+  border: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--bg-subtle);
+  box-shadow: var(--ring-surface);
+}
+:root .backtest-module.backtest-module .step-foot .nav {
+  height: 32px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .backtest-module.backtest-module .step-foot .nav:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .backtest-module .step-foot .progress {
+  margin-left: 6px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .backtest-module.backtest-module .step-foot .gate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--warn);
+  font-size: 12.5px;
+}
+:root .backtest-module .step-foot .gate::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+:root .backtest-module.backtest-module .step-foot .gate.ready {
+  color: var(--up);
+}
+:root .backtest-module.backtest-module .step-foot .run {
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .backtest-module.backtest-module .step-foot .run:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 88%, var(--primary-fg));
+}
+:root .backtest-module.backtest-module .step-foot .run:disabled:not(.busy) {
+  opacity: 0.45;
+}
+:root .backtest-module .step-foot .run .fill {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* ── Settings section (`.bt-sec`): title and the existing help text on the left (250px), the
+   fields on the right, a hairline between sections. `.full` puts the title on top (the long
+   and short rule panels).
+     <section class="bt-sec"><div class="bt-sec-head"><h3>…</h3><p class="bt-sec-d">…</p></div>
+       <div class="bt-sec-body">…</div></section> */
+:root .backtest-module .bt-sec {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: var(--space-4) 36px;
+  padding: 22px var(--space-6);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .backtest-module .bt-sec.full {
+  grid-template-columns: minmax(0, 1fr);
+}
+:root .backtest-module .bt-sec h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+:root .backtest-module .bt-sec-d {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-style: normal;
+  line-height: 1.5;
+}
+/* A step made of sections: the sections own the padding and the hairlines. */
+:root .backtest-module .bt-step:has(> .bt-sec) {
+  gap: 0;
+  max-width: none;
+}
+:root .backtest-module .bt-sec-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+:root .backtest-module .bt-sec-head .bt-cap {
+  display: block;
+}
+:root .backtest-module .bt-sec-head .bt-cap::after {
+  content: none;
+}
+:root .backtest-module .bt-sec-body > .bt-check {
+  align-items: flex-start;
+}
+:root .backtest-module .bt-check :is(.bt-sw, .bt-cb) {
+  margin-top: 1px;
+}
+:root .backtest-module .bt-sec-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  :root .backtest-module .bt-sec {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4);
+  }
+}
+
+/* ── Field (`.bt-fl`): label above (12/500), 36px filled field, unit suffix inside in mono,
+   numbers in mono. Focus C: the whole field takes the warm fill and a slight scale.
+     <label class="bt-fl">Label<span class="bt-in"><input type="number" /><span class="bt-unit">%</span></span></label> */
+:root .backtest-module :is(.bt-fl, .bt-field) {
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .backtest-module .bt-in {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .backtest-module .bt-in:focus-within {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .backtest-module .bt-in input,
+:root .backtest-module .bt-in input:focus {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .backtest-module .bt-unit {
+  display: inline-block;
+  flex: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+/* The fields the steps render today (`.bt-field` with a bare input or a Dropdown) take the
+   same filled look. */
+:root .backtest-module .bt-step {
+  --control-h: 36px;
+}
+:root .backtest-module .bt-step input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']):not(.bt-in input) {
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--field-bg);
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .backtest-module .bt-step input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']):not(.bt-in input):focus {
+  border-color: transparent !important;
+  background-color: var(--field-bg-focus) !important;
+  scale: var(--focus-scale);
+}
+:root .backtest-module .bt-step :is(input[type='number'], .num) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+}
+:root .backtest-module .bt-step :is(.dd, .picker) .trigger {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .backtest-module .bt-step :is(.dd, .picker) .trigger:hover {
+  background: var(--field-bg);
+}
+:root .backtest-module .bt-step :is(.dd, .picker) .trigger:is([aria-expanded='true'], .open, :focus-visible) {
+  background: var(--field-bg-focus) !important;
+  scale: var(--focus-scale);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .backtest-module :is(.bt-in:focus-within, .bt-step input:focus, .bt-step :is(.dd, .picker) .trigger) {
+    scale: none !important;
+  }
+}
+
+/* ── Segmented control (existing `.bt-seg`): sunken track, raised white pill when on. */
+:root .backtest-module .bt-seg {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .backtest-module .bt-seg button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-regular);
+}
+:root .backtest-module .bt-seg button:hover:not(.on) {
+  color: var(--text-primary);
+}
+:root .backtest-module .bt-seg button.on {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--ring-surface);
+}
+
+/* ── Switch (`.bt-sw`, role="switch") for on/off settings; checkbox (`.bt-cb`) for list-like
+   choices. The step checkboxes today (`.bt-check`) take the checkbox look.
+     <label class="bt-swrow"><input type="checkbox" role="switch" class="bt-sw" /><span>…</span></label> */
+:root .backtest-module .bt-sw {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 18px;
+  margin: 1px 0 0;
+  border-radius: var(--radius-pill);
+  background: var(--data-6);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease;
+}
+:root .backtest-module .bt-sw::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-on-band);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: left var(--dur-fast) ease;
+}
+:root .backtest-module .bt-sw:checked {
+  background: var(--field-accent);
+}
+:root .backtest-module .bt-sw:checked::after {
+  left: 16px;
+}
+:root .backtest-module .bt-sw:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+:root .backtest-module .bt-swrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  cursor: pointer;
+}
+:root .backtest-module .bt-swrow .bt-sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .backtest-module :is(.bt-cb, .bt-check input[type='checkbox']:not(.bt-sw)) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  border: none;
+  border-radius: 5px;
+  background: var(--field-bg);
+  box-shadow: inset 0 0 0 1.5px var(--data-6);
+  cursor: pointer;
+}
+:root .backtest-module :is(.bt-cb, .bt-check input[type='checkbox']:not(.bt-sw)):checked {
+  background: var(--field-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 12px no-repeat;
+  box-shadow: none;
+}
+:root .backtest-module :is(.bt-cb, .bt-check input[type='checkbox']:not(.bt-sw)):disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+:root .backtest-module .bt-check {
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+
+/* ── Unit toggle (`.bt-useg`): tiny segmented control in mono (`% | ATR`, `% | abs`). */
+:root .backtest-module .bt-useg {
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  border: none;
+  border-radius: 7px;
+  background: var(--bg-sunken);
+}
+:root .backtest-module .bt-useg button {
+  height: 20px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+:root .backtest-module .bt-useg button.on {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+}
+
+/* ── Engine tiles (`.bt-tiles` radiogroup of `.bt-tile`): icon, name, one line. Selected =
+   frost with a 1.5px inset teal and a dot. */
+:root .backtest-module .bt-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+:root .backtest-module .bt-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  padding: var(--space-3) 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  font-size: var(--text-13);
+  text-align: left;
+  cursor: pointer;
+}
+:root .backtest-module .bt-tile:hover {
+  background: var(--bg-sunken);
+}
+:root .backtest-module .bt-tile-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-semibold);
+}
+:root .backtest-module .bt-tile-name :where(svg) {
+  color: var(--text-link);
+}
+:root .backtest-module .bt-tile-d {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .backtest-module .bt-tile[aria-checked='true'] {
+  background: var(--channel-1-bg);
+  box-shadow: inset 0 0 0 1.5px var(--field-accent);
+}
+:root .backtest-module .bt-tile[aria-checked='true'] .bt-tile-name::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--field-accent);
+}
+@media (max-width: 700px) {
+  :root .backtest-module .bt-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Hint (`.bt-hint`): alert-soft inline message with its icon. The amber step warnings today
+   (`.bt-warn`) take the same tone; the italic notes become plain muted text. */
+:root .backtest-module .bt-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 9px var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+:root .backtest-module .bt-hint :where(svg) {
+  flex: none;
+  margin-top: 2px;
+}
+:root .backtest-module .bt-warn {
+  color: var(--warn);
+  font-size: 12.5px;
+}
+:root .backtest-module .bt-note {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-style: normal;
+}
+:root .backtest-module .bt-cap {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+:root .backtest-module .bt-cap::after {
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+/* ── Run diagnostics list (`.bt-diag`): one surface, a row per diagnostic (icon tile, mono
+   code chip, sentence-case text, action button).
+     <section class="bt-diag"><header class="bt-diag-head">…</header>
+       <div class="bt-diag-row"><span class="bt-diag-ico">…</span><div class="bt-diag-main">
+         <span class="bt-code">DATA GAP · 1</span><p class="bt-diag-text">…</p></div>
+         <button class="bt-btn">…</button></div></section> */
+:root .backtest-module .bt-diag {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: hidden;
+}
+:root .backtest-module .bt-diag-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 46px;
+  padding: 0 var(--space-4);
+}
+:root .backtest-module .bt-diag-title {
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .backtest-module .bt-diag-meta {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .backtest-module .bt-diag-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .backtest-module .bt-diag-ico {
+  display: inline-flex;
+  flex: 0 0 26px;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .backtest-module .bt-diag-main {
+  flex: 1;
+  min-width: 0;
+}
+:root .backtest-module .bt-diag-text {
+  max-width: 860px;
+  margin: var(--space-1) 0 0;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .backtest-module .bt-diag-row > :is(button, a) {
+  flex: none;
+}
+:root .backtest-module .bt-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+  white-space: nowrap;
+}
+:root .backtest-module .bt-code.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* ── Phone: header actions wrap, the stepper folds to two columns without connectors. */
+@media (max-width: 760px) {
+  :root .backtest-module.backtest-module .steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root .backtest-module.backtest-module .steps button + button {
+    margin-left: 0;
+  }
+  :root .backtest-module.backtest-module .steps button + button::before {
+    content: none;
+  }
+  :root .backtest-module .step-body > .bt-step:not(:has(> .bt-sec)) {
+    padding: var(--space-4);
+  }
+  :root .backtest-module.backtest-module .step-foot {
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+/* A switch's own explanation sits under its label, not under the switch. */
+:root .backtest-module .bt-sw-note {
+  margin: -8px 0 0 42px;
+}
+
+/* Field grids inside a section: at most four fields a row, fewer stretch across. */
+:root .backtest-module .bt-sec-body .bt-grid {
+  grid-template-columns: repeat(auto-fit, minmax(max(150px, calc((100% - 36px) / 4)), 1fr));
+  gap: var(--space-3);
+}
+
+/* ══ Results (BACKTEST.md §3 Results). The chart keeps its place over the statistics: the toolbar
+   and the chart form one surface, the run's figures stand under it on the page ground. ══ */
+:root .backtest-module.backtest-module .work:has(> .result-head) {
+  border: none;
+  background: transparent;
+}
+:root .backtest-module.backtest-module .result-head {
+  gap: 10px;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .backtest-module.backtest-module .work:has(.chart-pane:not(.fullscreen)) .result-head {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+:root .backtest-module.backtest-module .chart-pane:not(.fullscreen) {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  padding: var(--space-2) var(--space-2) var(--space-1);
+}
+:root .backtest-module.backtest-module :is(.result-head .back, .head-acts > button, .menu-wrap > button) {
+  height: 32px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .backtest-module.backtest-module :is(.result-head .back, .head-acts > button, .menu-wrap > button):hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .backtest-module.backtest-module .head-acts > button.primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+:root .backtest-module.backtest-module .head-acts > button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 88%, var(--primary-fg));
+}
+:root:root:not([data-theme='dark']) .backtest-module .head-acts > button.primary :where(svg) {
+  color: var(--accent);
+}
+:root .backtest-module.backtest-module .head-acts {
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+:root .backtest-module.backtest-module .head-acts .ibtn {
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .backtest-module .result-head .title {
+  font-family: var(--font-mono);
+  font-size: var(--text-16);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .backtest-module.backtest-module .result-head .chip {
+  height: 19px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+}
+:root .backtest-module .result-head .sub {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+:root .backtest-module .result-head .restoring {
+  color: var(--warn);
+}
+/* Reports menu: a popover with the modal shadow, rows without frames. */
+:root .backtest-module.backtest-module .menu-wrap .menu {
+  top: calc(100% + 4px);
+  padding: var(--space-1);
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-modal);
+}
+:root .backtest-module.backtest-module .menu-wrap .menu button {
+  height: 32px;
+  gap: var(--space-2);
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .backtest-module.backtest-module .menu-wrap .menu button:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+/* The grab bar keeps its hit area; its grip is the teal line. */
+:root .backtest-module.backtest-module .grip::after {
+  background: var(--border);
+  border-radius: var(--radius-pill);
+}
+:root .backtest-module.backtest-module :is(.grip:hover, .grip:focus-visible, .grip.dragging)::after {
+  background: var(--text-link);
+}
+:root .backtest-module.backtest-module .grip.banner {
+  margin-top: var(--space-1);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .backtest-module.backtest-module .restore {
+  gap: 7px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  letter-spacing: 0;
+}
+:root .backtest-module.backtest-module .fs-close {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .backtest-module.backtest-module .result-inner {
+  gap: var(--space-3);
+  padding: var(--space-3) 0 var(--space-4);
+}
+/* Run diagnostics as they stand today: the frictionless note as a hint, the badge rows as
+   chips (the merged list is not approved). */
+:root .backtest-module.backtest-module .no-costs {
+  padding: 9px var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 12.5px;
+}
+:root .backtest-module .badges {
+  gap: 6px;
+}
+:root .backtest-module.backtest-module .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-size: var(--text-12);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .backtest-module.backtest-module .badge.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .backtest-module.backtest-module button.badge {
+  cursor: pointer;
+  box-shadow: var(--ring-surface);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+/* Result tabs: a segmented control, the active tab dark with a mint count. */
+:root .backtest-module.backtest-module .result-inner > .tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: none;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .backtest-module.backtest-module .result-inner > .tabs [role='tab'] {
+  height: 30px;
+  gap: 6px;
+  margin: 0;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+}
+:root .backtest-module.backtest-module .result-inner > .tabs [role='tab']:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .backtest-module.backtest-module .result-inner > .tabs [role='tab'][aria-selected='true'] {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .backtest-module .result-inner > .tabs [role='tab'] .count {
+  margin-left: 0;
+  color: var(--text-muted);
+  font-size: var(--text-11);
+}
+:root .backtest-module .result-inner > .tabs [role='tab'][aria-selected='true'] .count {
+  color: var(--text-on-band-accent);
+}
+:root .backtest-module.backtest-module .grid-stats {
+  gap: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .backtest-module .grid-stats .cap {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+:root .backtest-module .grid-stats b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+/* ══ Step 1 Data (not in the mockups): shared pieces only. The dataset basket is one filled
+   field, the alignment banner a subtle panel with mono figures. ══ */
+:root .backtest-module.backtest-module .bt-step .picker .basket {
+  min-height: 40px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .backtest-module.backtest-module .bt-step .picker .basket:is(.open, :focus-visible) {
+  background: var(--field-bg-focus) !important;
+  scale: var(--focus-scale);
+}
+:root .backtest-module.backtest-module .bt-step .picker .dchip {
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .backtest-module.backtest-module .bt-step .banner {
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  font-size: var(--text-13);
+}
+:root .backtest-module.backtest-module .bt-step .banner .title {
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .backtest-module.backtest-module .bt-step .banner :is(.stat, .facts, td) {
+  font-variant-numeric: tabular-nums;
+}
+:root .backtest-module.backtest-module .bt-step .banner .stat {
+  height: auto;
+  padding: 2px var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+:root .backtest-module.backtest-module .bt-step .banner .fact.warn {
+  color: var(--warn);
+}
+:root .backtest-module.backtest-module .bt-step .banner th {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Date pickers and tier rows inherit the filled field. */
+:root .backtest-module.backtest-module .bt-step .dp .trigger {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+}
+/* A switch row inside a field grid takes the whole row (the maker fee). */
+:root .backtest-module .bt-sec-body .bt-grid > .bt-check {
+  grid-column: 1 / -1;
+}
+
+/* ── Performance tab: the trade curve sits on a surface card, same height as before. */
+:root .backtest-module.backtest-module .curve-box {
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
