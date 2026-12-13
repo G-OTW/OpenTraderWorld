@@ -1,0 +1,285 @@
+/* OTW design tokens: the app copy of ProjectSpecs/design/otw/bots/tokens/tokens.css (the kit
+   tokens plus the focus "C" field tokens), the single source of the look. Kept as close to
+   the kit as possible; app deltas:
+   - Fonts are self-hosted in /static/fonts (CSP font-src 'self'), no remote @import.
+   - `.otw-scope-dark` re-applies the dark theme to a subtree (the dark header in light
+     theme), `.otw-scope-light` the light one (a widget forced to light in dark theme). otw-bridge.css lists the same selector so legacy names re-resolve there.
+   - Light is the default; the theme store always stamps the resolved theme on <html>
+     (`system` included), so no prefers-color-scheme copy of the dark block is needed.
+   - Module and component rules carry a leading `:root` (`:root .x`, `:global(:root) .x`):
+     the weight of the former design flag, which those rules need to win over the scoped
+     base styles. Do not drop it without checking what the rule then loses to.
+   Legacy token names are mapped onto these in otw-bridge.css. */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/InstrumentSans-latin-wght.woff2") format("woff2-variations");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/InstrumentSans-latin-ext-wght.woff2") format("woff2-variations");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* ---------- Brand primitives (from the logo) ---------- */
+  --otw-ink: #070B0D;
+  --otw-abyss: #0D2226;
+  --otw-teal: #1C5C55;
+  --otw-teal-mid: #2B7A70;
+  --otw-teal-soft: #4E9A8C;
+  --otw-mint: #9FD8BE;
+  --otw-mint-soft: #C9EBDB;
+  --otw-frost: #E6F3EC;
+  --otw-paper: #F3F2EF;
+  --otw-slate: #3C4B4A;
+  --otw-amber: #C98A16;
+  --otw-violet: #6E5CE6;
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace; /* numbers, tickers, keys */
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;   /* base UI */
+  --text-14: 14px;   /* widget titles */
+  --text-16: 16px;
+  --text-24: 24px;   /* widget KPI */
+  --text-28: 28px;   /* page title */
+  --text-40: 40px;   /* hero number */
+  --text-46: 46px;   /* MyWealth net worth */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-number: -0.04em; /* big mono numbers */
+  --tracking-title: -0.02em;
+
+  /* ---------- Spacing (4px grid) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 6px;   /* chips, kbd */
+  --radius-md: 9px;   /* buttons, inputs */
+  --radius-lg: 14px;  /* widgets */
+  --radius-xl: 18px;  /* hero band */
+  --radius-modal: 20px; /* dialogs (MODALS.md §2) */
+  --radius-pill: 999px;
+
+  /* ---------- Layout ---------- */
+  --header-h: 54px;
+  --rail-w: 68px;
+  --grid-cols: 12;
+  --grid-gap: 12px;
+  --widget-header-h: 44px;
+  --row-h-checklist: 44px;
+
+  /* Widget sizes (columns × rows on the 12-col grid) */
+  --widget-s: 3 / 2;
+  --widget-m: 4 / 3;
+  --widget-l: 6 / 4;
+  --widget-xl: 8 / 5;
+
+  /* ---------- Motion ---------- */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --focus-scale: 1.01;     /* fields */
+  --focus-scale-btn: 1.03; /* buttons, links */
+}
+
+/* ================= LIGHT ================= */
+:root,
+:root .otw-scope-light {
+  --row-h: 38px;          /* table rows */
+
+  --bg-header: #070B0D;
+  --bg-page: #F3F2EF;
+  --bg-surface: #FFFFFF;
+  --bg-sunken: #F3F2EF;     /* inputs, segmented tracks */
+  --bg-subtle: #FAFAF8;     /* group rows, hover */
+  --bg-selected: #F1F8F4;   /* selected row */
+  --bg-band: #0D2226;       /* hero band */
+  --bg-band-raised: #143034;
+  --bg-active: #0D2226;     /* rail active, segmented "on" */
+  --bg-kbd: #E9E8E3;
+
+  --text-primary: #070B0D;
+  --text-secondary: #4A4F4C;
+  --text-muted: #676C68;
+  --text-on-active: #FFFFFF;
+  --text-on-band: #EEF2F0;
+  --text-on-band-muted: #9AA6A2;
+  --text-on-band-accent: #9FD8BE;
+  --text-link: #1C5C55;
+
+  --border-subtle: #F1F0EC;  /* row dividers */
+  --border: #E4E2DC;
+  --border-band: #1E3A3D;
+  --ring-surface: 0 0 0 1px rgba(7, 11, 13, .06), 0 1px 2px rgba(7, 11, 13, .05);
+  --shadow-band: 0 18px 40px -22px rgba(7, 11, 13, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --shadow-hover: 0 6px 18px -8px rgba(7, 11, 13, .18);   /* card lift on hover, after --ring-surface */
+  --shadow-pop: 0 8px 24px -12px rgba(7, 11, 13, .35);    /* popover, menu, tooltip, after --ring-surface */
+
+  --accent: #9FD8BE;          /* primary actions on dark, highlights */
+  --accent-fg: #0D2226;
+  --primary: #0D2226;         /* primary button on light */
+  --primary-fg: #FFFFFF;
+
+  --focus-bg: #EDF0EA;        /* focus C: warm mint, applied to the whole field */
+  --field-bg: #F3F2EF;
+  --field-bg-focus: #EDF0EA;
+  --field-sep-focus: #DCE2D9;
+  --field-accent: #1C5C55;
+
+  --up: #11734F;
+  --up-bg: #E3F2EA;
+  --down: #C2352B;
+  --down-bg: #FBE9E6;
+  --neutral-chip: #4A4F4C;
+  --neutral-chip-bg: #F1F0EC;
+  --warn: #6B4708;
+  --warn-bg: #FBF0DC;
+
+  --channel-1: #1C5C55;  --channel-1-bg: #E6F3EC;  --channel-1-fg: #0D2226;
+  --channel-2: #C98A16;  --channel-2-bg: #FBF0DC;  --channel-2-fg: #6B4708;
+  --channel-3: #6E5CE6;  --channel-3-bg: #EEECFD;  --channel-3-fg: #3D2FA8;
+
+  --ring-pre: #9FD8BE;
+  --ring-session: #2B7A70;
+  --ring-post: #3C4B4A;
+
+  /* Categorical data (dominant category first) */
+  --data-1: #0D2226;
+  --data-2: #1C5C55;
+  --data-3: #4E9A8C;
+  --data-4: #9FD8BE;
+  --data-5: #C9EBDB;
+  --data-6: #D9D7D1;
+  --data-added: #C98A16;
+  --data-revaluation: #1C5C55;
+  --data-removed: #D9D7D1;
+  --chart-grid: #F1F0EC;
+  --chart-zero: #B5B9B5;      /* zero line of a P&L chart */
+  --overlay: rgba(7, 11, 13, .5);  /* modal backdrop */
+  --scrim: rgba(7, 11, 13, .46);   /* dialog scrim, with a 3px blur (MODALS.md §2) */
+  --shadow-modal: 0 0 0 1px rgba(7, 11, 13, .08), 0 30px 80px -20px rgba(7, 11, 13, .55);
+}
+
+/* ================= DARK ================= */
+:root[data-theme="dark"],
+:root .otw-scope-dark {
+  color-scheme: dark;
+  --bg-header: #05080A;
+  --bg-page: #0A0F11;
+  --bg-surface: #121A1C;
+  --bg-sunken: #0A0F11;
+  --bg-subtle: #161F21;
+  --bg-selected: #14292A;
+  --bg-band: #0F2528;
+  --bg-band-raised: #143034;
+  --bg-active: #1F4A46;
+  --bg-kbd: #1E2729;
+
+  --text-primary: #E9EEEC;
+  --text-secondary: #AEB8B4;
+  --text-muted: #8E9894;
+  --text-on-active: #F2F5F4;
+  --text-on-band: #EEF2F0;
+  --text-on-band-muted: #9AA6A2;
+  --text-on-band-accent: #9FD8BE;
+  --text-link: #5FB8A2;
+
+  --border-subtle: #1B2427;
+  --border: #2A3437;
+  --border-band: #1E3A3D;
+  --ring-surface: 0 0 0 1px rgba(255, 255, 255, .06), 0 1px 2px rgba(255, 255, 255, .05);
+  --shadow-band: 0 18px 40px -22px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --shadow-hover: 0 6px 18px -8px rgba(0, 0, 0, .38);
+  --shadow-pop: 0 8px 24px -12px rgba(0, 0, 0, .6);
+
+  --accent: #9FD8BE;
+  --accent-fg: #0D2226;
+  --primary: #9FD8BE;         /* primary button becomes mint in dark */
+  --primary-fg: #0D2226;
+
+  --focus-bg: #1B2724;
+  --field-bg: #0A0F11;
+  --field-bg-focus: #1B2724;
+  --field-sep-focus: #2A3734;
+  --field-accent: #5FB8A2;
+
+  --up: #5FD3A0;
+  --up-bg: #12302A;
+  --down: #FF7B6E;
+  --down-bg: #3A1A18;
+  --neutral-chip: #AEB8B4;
+  --neutral-chip-bg: #1B2427;
+  --warn: #E8C27A;
+  --warn-bg: #33280F;
+
+  --channel-1: #5FB8A2;  --channel-1-bg: #163330;  --channel-1-fg: #CFEDE0;
+  --channel-2: #C98A16;  --channel-2-bg: #33280F;  --channel-2-fg: #E8C27A;
+  --channel-3: #6E5CE6;  --channel-3-bg: #221F3D;  --channel-3-fg: #B7AEFF;
+
+  --ring-pre: #9FD8BE;
+  --ring-session: #2B7A70;
+  --ring-post: #3C4B4A;
+
+  --data-1: #E9EEEC;
+  --data-2: #5FB8A2;
+  --data-3: #4E9A8C;
+  --data-4: #9FD8BE;
+  --data-5: #2A4F4A;
+  --data-6: #3A4446;
+  --data-added: #C98A16;
+  --data-revaluation: #5FB8A2;
+  --data-removed: #3A4446;
+  --chart-grid: #1B2427;
+  --chart-zero: #4F5A57;
+  --overlay: rgba(0, 0, 0, .7);
+  --scrim: rgba(7, 11, 13, .6);
+  --shadow-modal: 0 30px 80px -20px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+/* ================= GLOBAL RULES ================= */
+
+/* Numbers always mono + tabular */
+:root :is(.num, [data-num]) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Focus: NO outline, NO border, NO halo/ring.
+   Signal focus with a background change + slight scale only. */
+:root :where(input, select, textarea, button, a, [tabindex]):focus { outline: none; }
+:root :where(input, select, textarea) { caret-color: var(--field-accent); }
+:root :where(input, select, textarea):focus { background-color: var(--focus-bg); }
+/* App copy: the kit's `.field:focus-within` fill + scale is left out. In the app `.field` is
+   a label + control wrapper (63 components), not a single-input frame: the fill painted the
+   whole row and the transform made it the containing block of fixed menus (a Dropdown inside
+   opened off-screen). Single-block fields use `.solo-field`, framed groups `.form-frame`
+   (components.css). */
+:root :where(button, a, [role="tab"]):focus-visible { transform: scale(var(--focus-scale-btn)); filter: brightness(.93); }
+:root :where(input, select, textarea, button, a, .field) {
+  transition: background-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root * { transition: none !important; animation: none !important; }
+  :root .field:focus-within, :root :where(button, a):focus-visible { transform: none; }
+}

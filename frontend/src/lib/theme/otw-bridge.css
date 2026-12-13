@@ -1,0 +1,104 @@
+/* Legacy token bridge.
+ *
+ * Every legacy token name used by the module code is defined as a reference to an otw-tokens.css token, so the whole app picks up the V2
+ * palette, fonts and radii without editing each component. Names that otw-tokens.css
+ * defines itself (--accent, --border, --border-subtle, --text-primary/-secondary/-muted,
+ * --chart-grid, --text-link, spacing, --radius-sm/-lg, --font-mono) are not repeated here.
+ *
+ * One block serves both themes: the right-hand sides are theme tokens, which otw-tokens.css
+ * switches with data-theme.
+ * `.otw-scope-dark` / `.otw-scope-light` (see otw-tokens.css) re-resolve the same names
+ * inside a dark or light subtree.
+ * Delete this file once no component reads a legacy name.
+ */
+:root,
+:root .otw-scope-dark,
+:root .otw-scope-light {
+  /* Surfaces */
+  --bg: var(--bg-page);
+  --bg-app: var(--bg-page);
+  --bg-sidebar: var(--bg-page);
+  --sidebar-bg: var(--bg-page);
+  --shell-bg: var(--bg-page);
+  --surface: var(--bg-surface);
+  --surface-1: var(--bg-surface);
+  --surface-raised: var(--bg-surface);
+  --surface-2: var(--bg-subtle);
+  --surface-hover: var(--bg-subtle);
+  --surface-3: var(--bg-sunken);
+
+  /* Lines */
+  --border-control: var(--border);
+  --border-strong: var(--border);
+  --grid-line: var(--chart-grid);
+
+  /* Text */
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --dim: var(--text-muted);
+  --faint: var(--text-muted);
+
+  /* Accent: mint is a fill or a highlight on dark; text and icons use --text-link. */
+  --accent-contrast: var(--accent-fg);
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, var(--otw-teal));
+  --accent-soft: var(--bg-selected);
+
+  /* Up / down / warning. --*-ink is the hue as text on its tint; --*-contrast is the ink
+     on a solid fill of the hue (the surface colour reads on both themes' fills). */
+  --green: var(--up);
+  --red: var(--down);
+  --amber: var(--otw-amber);
+  --positive: var(--up);
+  --negative: var(--down);
+  --warning: var(--otw-amber);
+  --positive-soft: var(--up-bg);
+  --negative-soft: var(--down-bg);
+  --warning-soft: var(--warn-bg);
+  --green-ink: var(--up);
+  --red-ink: var(--down);
+  --amber-ink: var(--warn);
+  /* Amber as text (warnings, gates): the brand amber is a fill, 2.9:1 on white. */
+  --amber-text: var(--warn);
+  --green-contrast: var(--bg-surface);
+  --red-contrast: var(--bg-surface);
+  --amber-contrast: var(--bg-surface);
+
+  /* Charts: dominant category first, then the teal ramp; 7 and 8 take the brand
+     amber and violet so an 8-series chart never repeats a colour. */
+  --chart-1: var(--data-1);
+  --chart-2: var(--data-2);
+  --chart-3: var(--data-3);
+  --chart-4: var(--data-4);
+  --chart-5: var(--data-5);
+  --chart-6: var(--data-6);
+  --chart-7: var(--otw-amber);
+  --chart-8: var(--otw-violet);
+  --diverge-neg: var(--down);
+  --diverge-mid: var(--bg-sunken);
+  --diverge-pos: var(--up);
+
+  /* Elevation: surfaces get the hairline ring; menus and modals keep their lift. */
+  --shadow-1: var(--ring-surface);
+
+  /* Header pill controls = the spec buttons: height 32, radius 9, 13px; the default one
+     is the surface on the page, the solid one the primary. */
+  --pill-h: 32px;
+  --pill-radius: var(--radius-md);
+  --pill-fs: var(--text-13);
+  --pill-pad-x: var(--space-3);
+  --pill-bg: var(--bg-surface);
+  --pill-bg-hover: var(--bg-subtle);
+  --pill-fg: var(--text-primary);
+  --solid-bg: var(--primary);
+  --solid-bg-hover: color-mix(in srgb, var(--primary) 88%, var(--primary-fg));
+  --solid-fg: var(--primary-fg);
+
+  /* Type */
+  --font: var(--font-sans);
+  --font-ui: var(--font-sans);
+  --mono: var(--font-mono);
+  --fw-semibold: var(--weight-semibold);
+
+  /* Radius */
+  --radius: var(--radius-md);
+}

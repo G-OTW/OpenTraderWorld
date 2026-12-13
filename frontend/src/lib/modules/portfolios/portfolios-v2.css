@@ -1,0 +1,1889 @@
+/* Portfolio tracker, design V2 shared pieces (PORTFOLIO.md §2). Every rule sits under
+   :root .portfolios-module. Tokens only; numbers mono tabular; focus is a fill plus a slight scale, never an
+   outline, a border or a halo. The module class is doubled where a component's scoped rule has
+   the same weight otherwise. Not built (PORTFOLIO.md §5, not approved): weight bars, cards in 3
+   forced columns with a "No description" placeholder, the KPI strip as one surface, Analysis
+   sub-tabs as a segmented control. The all-portfolios dark band is approved and built. */
+
+/* ── Signed result: the sign is in the text, the arrow glyph goes (the mockups carry none).
+   The percent beside a money result is a mono chip on the tone's soft ground. */
+:root .portfolios-module.portfolios-module :is(.ov, .grid > .card, .hero) .delta svg {
+  display: none;
+}
+:root .portfolios-module.portfolios-module .pl-chip {
+  display: inline-flex;
+  align-items: center;
+}
+:root .portfolios-module.portfolios-module .pl-chip .delta {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .portfolios-module.portfolios-module .pl-chip .delta.up {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module .pl-chip .delta.down {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .pl-chip .delta.unknown {
+  display: none;
+}
+
+/* ── Segmented rows (SegChips: periods, granularity, allocation views): sunken track, the
+   active option raised on the surface; the period row in mono. */
+:root .portfolios-module.portfolios-module .segchips {
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .portfolios-module.portfolios-module .segchips button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .segchips.mono button {
+  padding: 0 9px;
+  font-size: var(--text-11);
+}
+:root .portfolios-module.portfolios-module .segchips button:hover {
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .segchips button.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .segchips button:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+
+/* ── All-portfolios block: the totals as the dark band (collapse toggle "All portfolios · n" in
+   mint, total 38px mono, signed P/L + % chip, then Value / Cost basis / Cash split by the band
+   hairlines), then the insight columns on a light surface split by hairlines with the
+   conversion note as a footer. The band carries `.otw-scope-dark` (the HeroBand scope: up /
+   down and chips resolve their dark values) and points the text, line and field tokens at the
+   on-band values; its ground and shadow are read on `.ov`, outside the scope, so the light
+   theme keeps its own band colour. */
+:root .portfolios-module.portfolios-module .ov {
+  --pf-band-bg: var(--bg-band);
+  --pf-band-shadow: var(--shadow-band);
+  gap: var(--space-3);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+:root .portfolios-module.portfolios-module .ov-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-areas: 'head figs' 'line figs';
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  padding: 18px 4px 18px 22px;
+  border-radius: var(--radius-xl);
+  background: var(--pf-band-bg);
+  box-shadow: var(--pf-band-shadow);
+  color: var(--text-on-band);
+  --text: var(--text-on-band);
+  --text-primary: var(--text-on-band);
+  --muted: var(--text-on-band-muted);
+  --dim: var(--text-on-band-muted);
+  --text-secondary: var(--text-on-band-muted);
+  --text-muted: var(--text-on-band-muted);
+  --text-link: var(--text-on-band-accent);
+  --border: var(--border-band);
+  --border-subtle: var(--border-band);
+  --bg-subtle: var(--bg-band-raised);
+  --focus-bg: color-mix(in srgb, var(--text-on-band-accent) 14%, var(--bg-band-raised));
+}
+/* The % chip on the band: the dark up / down tone at 16% of its own colour. */
+:root .portfolios-module.portfolios-module .ov-top .pl-chip .delta.up {
+  background: color-mix(in srgb, var(--up) 16%, transparent);
+}
+:root .portfolios-module.portfolios-module .ov-top .pl-chip .delta.down {
+  background: color-mix(in srgb, var(--down) 16%, transparent);
+}
+:root .portfolios-module.portfolios-module .folded-ov .ov-top {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head';
+  padding: 14px 22px;
+}
+:root .portfolios-module.portfolios-module .ov .head {
+  grid-area: head;
+  width: auto;
+  justify-self: start;
+  gap: 6px;
+  padding: 2px 6px 2px 2px;
+  margin-left: -2px;
+  border-radius: 7px;
+  color: var(--text-link);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .ov .head:hover {
+  background: var(--bg-subtle);
+  color: var(--text-link);
+}
+:root .portfolios-module.portfolios-module .ov .head:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .ov .eyebrow {
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .ov-count {
+  display: inline;
+  margin-left: -2px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .portfolios-module.portfolios-module .ov .folded {
+  margin-left: var(--space-3);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+}
+:root .portfolios-module.portfolios-module .ov .headline {
+  grid-area: line;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding-right: 22px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .portfolios-module.portfolios-module .ov .worth {
+  flex: 1 0 100%;
+  margin-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+:root .portfolios-module.portfolios-module .ov .headline > .delta {
+  font-size: var(--text-14);
+}
+:root .portfolios-module.portfolios-module .ov .headline .dim {
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .ov .figs {
+  grid-area: figs;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  align-self: center;
+}
+:root .portfolios-module.portfolios-module .ov .figs > div {
+  gap: 3px;
+  min-width: 0;
+  padding: 2px 18px;
+  box-shadow: inset 1px 0 0 var(--border-subtle);
+}
+:root .portfolios-module.portfolios-module .ov dt {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .ov dd {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 19px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .portfolios-module.portfolios-module .ov-ins {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .ov .cols {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+  gap: 0;
+  padding: 0;
+  border-top: none;
+}
+:root .portfolios-module.portfolios-module .ov .col {
+  gap: var(--space-2);
+  padding: 16px 18px;
+}
+:root .portfolios-module.portfolios-module .ov .col + .col {
+  box-shadow: inset 1px 0 0 var(--border-subtle);
+}
+:root .portfolios-module.portfolios-module .ov h4 {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .ov .rows td {
+  height: 44px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .ov .rows tr:last-child td {
+  box-shadow: none;
+}
+:root .portfolios-module.portfolios-module .ov .rows tr:hover td {
+  background: var(--bg-subtle);
+}
+:root .portfolios-module.portfolios-module .ov .rows .sym {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .ov .rows .books {
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .ov .rows .share {
+  color: var(--text-primary);
+  font-size: var(--text-12);
+}
+/* Trade currencies: the bar's legend rows as 34px lines, the currency code mono 600. */
+:root .portfolios-module.portfolios-module .ov .chart-legend.rows li {
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .portfolios-module.portfolios-module .ov .chart-legend.rows .entry {
+  min-height: 34px;
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .ov .chart-legend .name {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .ov .chart-legend .value {
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .ov .hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background: var(--bg-subtle);
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .ov .hint-ico {
+  display: inline-flex;
+}
+
+/* ── Portfolio card: name 600 + currency chip + remove (40% at rest), one-line description,
+   value 24px mono, signed P/L + % chip, sparkline (straight segments, 12% area, end dot),
+   footer on a hairline: assets, DAILY chip, last price date mono, "Last update" signed %. */
+:root .portfolios-module.portfolios-module .grid > .card {
+  gap: 2px;
+  padding: 16px 18px 14px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  transition: box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .grid > .card:hover {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-hover);
+}
+:root .portfolios-module.portfolios-module .grid > .card:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  box-shadow: var(--ring-surface);
+  scale: var(--focus-scale);
+}
+:root .portfolios-module.portfolios-module .grid > .card .top h3 {
+  flex: 0 1 auto;
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .portfolios-module.portfolios-module .grid > .card .top .ccy {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+}
+:root .portfolios-module.portfolios-module .grid > .card .del {
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  opacity: 0.4;
+  transition: opacity var(--dur-fast) ease, background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .grid > .card:hover .del,
+:root .portfolios-module.portfolios-module .grid > .card .del:focus-visible {
+  opacity: 1;
+}
+:root .portfolios-module.portfolios-module .grid > .card .del:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .grid > .card .del:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .grid > .card .desc-text {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .grid > .card .body {
+  margin-top: var(--space-3);
+}
+:root .portfolios-module.portfolios-module .grid > .card .figures {
+  gap: 2px;
+}
+:root .portfolios-module.portfolios-module .grid > .card .value {
+  font-family: var(--font-mono);
+  font-size: var(--text-24);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+}
+:root .portfolios-module.portfolios-module .grid > .card .row {
+  gap: 6px;
+}
+:root .portfolios-module.portfolios-module .grid > .card .row > .delta {
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .grid > .card .sparkwrap stop:first-child {
+  stop-opacity: 0.12;
+}
+:root .portfolios-module.portfolios-module .grid > .card .sparkwrap .flat {
+  border-top-color: var(--border);
+}
+:root .portfolios-module.portfolios-module .grid > .card .meta {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .grid > .card .meta .date {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .portfolios-module.portfolios-module .grid > .card .meta .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .portfolios-module.portfolios-module .grid > .card .meta .last {
+  gap: 6px;
+}
+:root .portfolios-module.portfolios-module .grid > .card .meta :is(.lbl, .dim) {
+  color: var(--text-muted);
+}
+
+/* ── Value chart (HeadlineBlock): "Value" 12 muted, the value 30px mono, signed change + %
+   chip + "since"; the line itself is set in the component (direction colour, 10% area, end
+   dot, straight segments). */
+:root .portfolios-module.portfolios-module .hero .eyebrow {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .hero .line {
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+:root .portfolios-module.portfolios-module .hero .worth {
+  margin-right: 2px;
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.04em;
+}
+:root .portfolios-module.portfolios-module .hero .line > .delta {
+  font-size: var(--text-13);
+}
+:root .portfolios-module.portfolios-module .hero .since {
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .hero .controls {
+  gap: var(--space-2);
+}
+
+/* ── Detail surfaces: the value chart and allocation cards as widgets (radius 14, ring). */
+:root .portfolios-module.portfolios-module .overview > .card {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+
+/* ── Allocation: title 14/600 beside the views, thin donut (16px, set in the component),
+   centre label sentence case, legend rows on hairlines (symbol mono 600 by asset). */
+:root .portfolios-module.portfolios-module .alloc .cf-title {
+  font-size: var(--text-14);
+  letter-spacing: -0.01em;
+}
+:root .portfolios-module.portfolios-module .alloc .cf-head {
+  align-items: center;
+}
+:root .portfolios-module.portfolios-module .alloc .c-label {
+  font-size: 10.5px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .alloc .c-value {
+  font-weight: var(--weight-medium);
+}
+:root .portfolios-module.portfolios-module .alloc .chart-legend.rows li {
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .portfolios-module.portfolios-module .alloc .chart-legend.rows .entry {
+  min-height: 30px;
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .alloc .chart-legend.rows button.entry:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+:root .portfolios-module.portfolios-module .alloc[data-by='asset'] .chart-legend .name {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .alloc .chart-legend .value {
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .alloc .chart-legend .share {
+  font-size: var(--text-12);
+}
+
+/* ── KPI tiles (Invested, Cash, Unrealized, Realized, Income, Best / worst): six surfaces
+   (one strip is not approved), label 12 sentence case, value mono 19, a result in the up /
+   down colour with its sign, the percent as a chip. */
+:root .portfolios-module.portfolios-module .tiles .statcard {
+  gap: 3px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .tiles .statcard .label {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .tiles .statcard .value {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+:root .portfolios-module.portfolios-module .tiles .kpi-tone[data-tone='up'] .statcard .value {
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module .tiles .kpi-tone[data-tone='down'] .statcard .value {
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .tiles .statcard .delta {
+  align-self: flex-start;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-size: var(--text-11);
+  line-height: 19px;
+}
+:root .portfolios-module.portfolios-module .tiles .statcard .delta.up {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module .tiles .statcard .delta.down {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .tiles .statcard .delta svg {
+  display: none;
+}
+:root .portfolios-module.portfolios-module .tiles .statcard .hint {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* ── Step 1, overview page: 12px frame, 22/600 title, New portfolio as the screen's 36px
+   primary (plus in mint on the light theme), the create row as one surface with filled
+   fields, the reviews due as mono chips, a "Portfolios n" heading over the cards. */
+:root .page.portfolios-module.portfolios-module {
+  padding: var(--space-3);
+  gap: var(--space-3);
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .page-header {
+  margin-bottom: 0;
+}
+:root .portfolios-module.portfolios-module .page-header .row {
+  align-items: center;
+}
+:root .portfolios-module.portfolios-module .page-header h1 {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .portfolios-module.portfolios-module .page-header .actions .btn {
+  height: 36px;
+  gap: 7px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root:root:not([data-theme='dark']) .portfolios-module .page-header .actions .btn.primary :where(svg) {
+  color: var(--accent);
+}
+:root .portfolios-module.portfolios-module .create {
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .create > input,
+:root .portfolios-module.portfolios-module .create .ccy .trigger {
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .create > input:focus {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .portfolios-module.portfolios-module .create > input::placeholder {
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .create .btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+}
+:root .portfolios-module.portfolios-module .list-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 6px 4px -2px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .list-n {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+:root .portfolios-module.portfolios-module .reviews {
+  gap: 6px;
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .reviews .eyebrow {
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .reviews .chip {
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .reviews .chip:hover {
+  background: var(--bg-subtle);
+}
+:root .portfolios-module.portfolios-module .reviews .chip:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .reviews b {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .grid {
+  gap: var(--space-3);
+}
+
+/* ── Step 2, portfolio header: back as a 30px ring button, name 22/600 + rename tile,
+   description and the Investment thesis disclosure under it; at the right Currency as a ring
+   field with its label inside, Daily auto-update as a switch in a ring pill, Sources / Alerts /
+   Refresh prices as 34px ring buttons, Add asset primary (mint plus on light), info tile. */
+:root .portfolios-module.portfolios-module .detail {
+  gap: var(--space-3);
+}
+:root .portfolios-module.portfolios-module .detail > .head {
+  gap: var(--space-2) var(--space-3);
+}
+:root .portfolios-module.portfolios-module .head .btn {
+  height: 34px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .head .btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .portfolios-module.portfolios-module .head .btn.primary {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+}
+:root .portfolios-module.portfolios-module .head .btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 88%, var(--primary-fg));
+}
+:root:root:not([data-theme='dark']) .portfolios-module .head .btn.primary :where(svg) {
+  color: var(--accent);
+}
+:root .portfolios-module.portfolios-module .head > .btn:first-child {
+  height: 30px;
+}
+:root .portfolios-module.portfolios-module .head :is(.btn, .icon, .infobtn):focus-visible {
+  outline: none;
+  box-shadow: var(--ring-surface);
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .title h1 {
+  margin-left: 6px;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .portfolios-module.portfolios-module .title .icon,
+:root .portfolios-module.portfolios-module .infobtn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+:root .portfolios-module.portfolios-module .infobtn {
+  width: 34px;
+  height: 34px;
+}
+:root .portfolios-module.portfolios-module :is(.title .icon, .infobtn):hover,
+:root .portfolios-module.portfolios-module .infobtn.on {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .rename,
+:root .portfolios-module.portfolios-module .descedit {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .descedit {
+  height: 32px;
+  padding: 0 10px;
+}
+:root .portfolios-module.portfolios-module :is(.rename, .descedit):focus {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .portfolios-module.portfolios-module .actions {
+  gap: var(--space-2);
+}
+:root .portfolios-module.portfolios-module .ccysel,
+:root .portfolios-module.portfolios-module .auto {
+  box-sizing: border-box;
+  height: 34px;
+  gap: var(--space-2);
+  padding: 0 4px 0 10px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .portfolios-module.portfolios-module .auto {
+  padding: 0 12px 0 10px;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+:root .portfolios-module.portfolios-module .ccysel .trigger {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .ccysel:focus-within {
+  background: var(--focus-bg);
+}
+/* The auto-update checkbox drawn as a switch: same input, same label. */
+:root .portfolios-module.portfolios-module .auto input.sw {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .auto input.sw::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: left var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .auto input.sw:checked {
+  background: var(--channel-1);
+}
+:root .portfolios-module.portfolios-module .auto input.sw:checked::after {
+  left: 16px;
+}
+:root .portfolios-module.portfolios-module .auto input.sw:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:root .portfolios-module.portfolios-module .auto input.sw:focus-visible {
+  outline: none;
+  box-shadow: none;
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .auto:has(input.sw:focus-visible) {
+  background: var(--focus-bg);
+}
+:root .portfolios-module.portfolios-module .attn {
+  border: none;
+  border-radius: 5px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: var(--text-11);
+  line-height: 18px;
+}
+:root .portfolios-module.portfolios-module .infopop {
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-pop);
+  color: var(--text-secondary);
+}
+:root .portfolios-module.portfolios-module .infopop .warn {
+  color: var(--warn);
+}
+:root .portfolios-module.portfolios-module .about {
+  gap: var(--space-3);
+  margin-top: calc(-1 * var(--space-1));
+}
+:root .portfolios-module.portfolios-module .about .desc {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .portfolios-module.portfolios-module .about .desc:hover {
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .notestoggle {
+  height: 24px;
+  padding: 0 8px 0 6px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .notestoggle:hover,
+:root .portfolios-module.portfolios-module .notestoggle.on {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module :is(.about .desc, .notestoggle):focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .notestoggle .dot {
+  background: var(--channel-1);
+}
+:root .portfolios-module.portfolios-module .notes {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .notes textarea {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .notes textarea:focus {
+  outline: none;
+  background: var(--focus-bg);
+}
+:root .portfolios-module.portfolios-module .noteshint {
+  color: var(--text-muted);
+}
+/* Chart + allocation + tiles: 12px apart; the range rows sit at the right of the chart head. */
+:root .portfolios-module.portfolios-module :is(.overview, .tiles) {
+  gap: var(--space-3);
+}
+:root .portfolios-module.portfolios-module .overview > .card {
+  padding: 14px 16px 12px;
+}
+:root .portfolios-module.portfolios-module .hero .controls {
+  margin-left: auto;
+}
+
+/* ── Step 3, tabs and the holdings table. Tabs: one raised surface, 30px segments, the
+   active one on --bg-active with its count in mint. Tools: 34px search field on the surface
+   ring (focus fill + scale), Import / From a broker as 34px ring buttons. Table: one surface,
+   sentence-case 11.5 headers, 50px rows on subtle hairlines, symbol mono 600 + muted name,
+   mono figures (value 500), signed results in the up / down colour and zero muted, the
+   existing weight bar on a hairline track, 28px row tiles with the delete in the down colour. */
+:root .portfolios-module.portfolios-module .tabs {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border-bottom: none;
+}
+:root .portfolios-module.portfolios-module .tabs .tabset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .tabs .tabset > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .tabs .tabset > button:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .tabs .tabset > button.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .tabs .tabset > button:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .tabs .count {
+  margin-left: 0;
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .tabs .tabset > button.active .count {
+  color: var(--text-on-band-accent);
+}
+:root .portfolios-module.portfolios-module .tab-tools {
+  gap: 6px;
+  padding-bottom: 0;
+}
+:root .portfolios-module.portfolios-module .filter {
+  box-sizing: border-box;
+  height: 34px;
+  width: 220px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .filter:focus-within {
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .portfolios-module.portfolios-module .filter:focus-within :where(svg) {
+  color: var(--text-link);
+}
+:root .portfolios-module.portfolios-module .filter input {
+  width: 100%;
+  height: 30px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .portfolios-module.portfolios-module .filter input:focus {
+  background: transparent;
+}
+:root .portfolios-module.portfolios-module .filter input::placeholder {
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .tab-tools .btn {
+  height: 34px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .tab-tools .btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .portfolios-module.portfolios-module .tab-tools .btn:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .table-wrap {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .table-wrap table {
+  font-size: var(--text-13);
+}
+:root .portfolios-module.portfolios-module .table-wrap thead th {
+  height: auto;
+  padding: var(--space-2) 12px;
+  border-bottom: none;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .table-wrap .sortable.on {
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .table-wrap .sortable.on .sarrow {
+  color: var(--text-link);
+}
+:root .portfolios-module.portfolios-module .table-wrap .sortable:focus-visible {
+  outline: none;
+  border-radius: 5px;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .table-wrap td.num {
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .table-wrap tbody tr:hover {
+  background: var(--bg-subtle);
+}
+:root .portfolios-module.portfolios-module .table-wrap .sym,
+:root .portfolios-module.portfolios-module .table-wrap .symbtn {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .table-wrap .symbtn:focus-visible {
+  outline: none;
+  border-radius: 5px;
+  background: var(--focus-bg);
+}
+:root .portfolios-module.portfolios-module .table-wrap .aname {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .table-wrap .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .portfolios-module.portfolios-module .table-wrap .badge.amber {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .portfolios-module.portfolios-module .table-wrap .badge.green {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module .table-wrap .badge.red {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .table-wrap td.up {
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module .table-wrap td.down {
+  color: var(--down);
+}
+/* Holdings: a zero result (neither up nor down) reads muted. */
+:root .portfolios-module.portfolios-module .table-wrap.holdings td:is(:nth-child(7), :nth-child(8)):not(.up, .down) {
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .table-wrap.holdings td:nth-child(5) {
+  font-weight: var(--weight-medium);
+}
+:root .portfolios-module.portfolios-module .wbar {
+  width: 60px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--border-subtle);
+}
+:root .portfolios-module.portfolios-module .wfill {
+  border-radius: 3px;
+  background: var(--channel-1);
+}
+:root .portfolios-module.portfolios-module .wv {
+  min-width: 42px;
+  font-size: var(--text-12);
+}
+:root .portfolios-module.portfolios-module .table-wrap :is(.rowacts, .op-del) .icon {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+:root .portfolios-module.portfolios-module .table-wrap :is(.rowacts, .op-del) .icon.danger-hover {
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .table-wrap :is(.rowacts, .op-del) .icon:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .table-wrap :is(.rowacts, .op-del) .icon.danger-hover:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .table-wrap :is(.rowacts, .op-del) .icon:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .table-wrap td.empty {
+  height: 96px;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+@media (min-width: 768px) {
+  :root .portfolios-module.portfolios-module .table-wrap td {
+    height: 50px;
+    padding: 0 12px;
+    border-bottom: none;
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+  :root .portfolios-module.portfolios-module .table-wrap tbody tr:last-child td {
+    box-shadow: none;
+  }
+  :root .portfolios-module.portfolios-module .table-wrap :is(th, td):first-child {
+    padding-left: 18px;
+  }
+  :root .portfolios-module.portfolios-module .table-wrap :is(th, td):last-child {
+    padding-right: 12px;
+  }
+}
+@media (max-width: 767px) {
+  :root .portfolios-module.portfolios-module .filter {
+    width: auto;
+    height: 44px;
+  }
+  :root .portfolios-module.portfolios-module .cards table.tbl td[data-label]::before {
+    color: var(--text-muted);
+    font-size: 11.5px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  :root .portfolios-module.portfolios-module .cards :is(thead tr, tbody tr) {
+    border-bottom: none;
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+}
+
+/* ── Step 4, Analysis. Sub-tabs keep their row of buttons (a segmented control is not
+   approved): 28px, 12.5/500, the active one raised on the surface ring; settings as a 34px
+   ring button. Panels are widgets (radius 14, ring, 14/600 titles), figures are tiles like
+   the KPI tiles (one strip is not approved), tables follow the holdings rules, eyebrows go
+   sentence case, warnings take the warn colour. */
+:root .portfolios-module.portfolios-module .analytics {
+  gap: var(--space-3);
+}
+:root .portfolios-module.portfolios-module .analytics .names button {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .analytics .names button:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .analytics .names button.active {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .analytics .names button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .analytics .tools .icon {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .analytics .tools .icon:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .analytics .tools .icon:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module .analytics :is(.pa-stack, .pa-stats, .pa-cols) {
+  gap: var(--space-3);
+}
+:root .portfolios-module.portfolios-module .analytics .pa-cols {
+  align-items: stretch;
+}
+:root .portfolios-module.portfolios-module .analytics .pa-stats .statcard {
+  gap: 3px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .analytics .pa-stats .statcard .label {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .analytics .pa-stats .statcard .value {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+:root .portfolios-module.portfolios-module .analytics .kpi-tone[data-tone='up'] .statcard .value {
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module .analytics .kpi-tone[data-tone='down'] .statcard .value {
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .analytics .pa-stats .statcard .hint {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .portfolios-module.portfolios-module .analytics .pa-stats .statcard .delta {
+  align-self: flex-start;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-size: var(--text-11);
+  line-height: 19px;
+}
+:root .portfolios-module.portfolios-module .analytics .pa-stats .statcard .delta.up {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module .analytics .pa-stats .statcard .delta.down {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .analytics .pa-stats .statcard .delta svg {
+  display: none;
+}
+:root .portfolios-module.portfolios-module .analytics :is(.pcard, .result, .ready) {
+  padding: 16px 18px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .analytics .pcard.flush {
+  padding: 16px 0 var(--space-1);
+}
+:root .portfolios-module.portfolios-module .analytics .pcard.flush .cf-head {
+  padding: 0 18px;
+}
+:root .portfolios-module.portfolios-module .analytics .cf-title {
+  font-size: var(--text-14);
+  letter-spacing: -0.01em;
+}
+:root .portfolios-module.portfolios-module .analytics .cf-sub {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .portfolios-module.portfolios-module .analytics :is(.eyebrow, .headline .lbl) {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .analytics .pa-table th {
+  height: auto;
+  padding: var(--space-2) 12px;
+  border-bottom: none;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .analytics .pa-table td {
+  height: 44px;
+  padding: 0 12px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-size: var(--text-13);
+}
+:root .portfolios-module.portfolios-module .analytics .pa-table :is(td.r, td.num) {
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .analytics .pa-table tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .portfolios-module.portfolios-module .analytics .pa-table tbody tr:hover {
+  background: var(--bg-subtle);
+}
+:root .portfolios-module.portfolios-module .analytics .pcard.flush .pa-table :is(th, td):first-child {
+  padding-left: 18px;
+}
+:root .portfolios-module.portfolios-module .analytics .pcard.flush .pa-table :is(th, td):last-child {
+  padding-right: 18px;
+}
+:root .portfolios-module.portfolios-module .analytics .pa-up {
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module .analytics .pa-down {
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .analytics .pa-muted {
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .analytics .pa-note {
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+:root .portfolios-module.portfolios-module .analytics :is(.pa-warn, .warn, .coverage.partial, .partial) {
+  color: var(--warn);
+}
+:root .portfolios-module.portfolios-module .analytics .sample {
+  margin-top: 0;
+  padding: 0 4px;
+  color: var(--text-muted);
+}
+/* Book: "No cash account" as a neutral chip in the card head, the explanation beside a frost
+   info tile; the allocation donut at 136px with its legend rows on hairlines. */
+:root .portfolios-module.portfolios-module .book-split > .pcard {
+  height: 100%;
+  box-sizing: border-box;
+}
+:root .portfolios-module.portfolios-module .book-split.untracked .cf-titles {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+:root .portfolios-module.portfolios-module .book-split.untracked .cf-sub {
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+  white-space: nowrap;
+}
+:root .portfolios-module.portfolios-module .book-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+:root .portfolios-module.portfolios-module .book-ico {
+  display: inline-flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  border-radius: var(--radius-md);
+  background: var(--channel-1-bg);
+  color: var(--channel-1);
+}
+:root .portfolios-module.portfolios-module .analytics .donut .chart-legend.rows li {
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .portfolios-module.portfolios-module .analytics .donut .chart-legend.rows .entry {
+  min-height: 32px;
+  font-size: var(--text-13);
+}
+:root .portfolios-module.portfolios-module .analytics .chart-legend .value {
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .analytics .chart-legend .share {
+  font-size: var(--text-12);
+}
+:root .portfolios-module.portfolios-module .analytics :is(.c-label) {
+  font-size: 10.5px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Projection goal: one widget, 36px filled fields without frame (focus fill + 1.01), Save goal
+   36px primary. */
+:root .portfolios-module.portfolios-module .analytics .goal {
+  padding: 16px 18px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .analytics .goal input {
+  box-sizing: border-box;
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module .analytics .goal input:focus {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .portfolios-module.portfolios-module .analytics .goal .btn {
+  height: 36px;
+  border-radius: var(--radius-md);
+}
+/* Stress: readiness tags as chips without frame (missing factors muted), h4 14/600. */
+:root .portfolios-module.portfolios-module .analytics .ready h4 {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .analytics .chips .chip {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-size: var(--text-12);
+  line-height: 20px;
+}
+:root .portfolios-module.portfolios-module .analytics .chips .chip.ok {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+:root .portfolios-module.portfolios-module .analytics .chips .chip.miss {
+  color: var(--text-muted);
+}
+/* Stress scenarios: ring tiles, the active one in frost. */
+:root .portfolios-module.portfolios-module .analytics .scen {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .analytics .scen:hover:has(.run:not(:disabled)) {
+  background: var(--bg-subtle);
+}
+:root .portfolios-module.portfolios-module .analytics .scen.active {
+  background: var(--channel-1-bg);
+  box-shadow: none;
+}
+:root .portfolios-module.portfolios-module .analytics .scen.add {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+:root .portfolios-module.portfolios-module .analytics :is(.scen button, .scen.add):focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+
+/* ── Step 5, Operations, Income, forms and states (shared components keep their own look;
+   only the module's own pieces take the tokens). Ledger: date mono muted, note muted, side
+   badges as tinted mono chips (table rules of step 3). Income: tiles, widget cards and
+   tables like the Analysis panels. Operation form: Buy / Sell on a sunken track, the active
+   side raised in its colour. Cash form: kind chips on the surface ring, the active one in
+   frost, sign glyphs in up / down, group label sentence case, the effect line toned. */
+:root .portfolios-module.portfolios-module .table-wrap.ledger td.l.num {
+  color: var(--text-secondary);
+}
+:root .portfolios-module.portfolios-module .table-wrap.ledger td.note {
+  color: var(--text-muted);
+}
+:root .portfolios-module.portfolios-module .income-panel :is(.stack, .stats, .cols) {
+  gap: var(--space-3);
+}
+:root .portfolios-module.portfolios-module .income-panel .stats .statcard {
+  gap: 3px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .income-panel .stats .statcard .label {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .income-panel .stats .statcard .value {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+}
+:root .portfolios-module.portfolios-module .income-panel .stats .statcard .hint {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .portfolios-module.portfolios-module .income-panel .card {
+  padding: 16px 0 var(--space-1);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .income-panel h3 {
+  margin: 0 18px var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  letter-spacing: -0.01em;
+}
+:root .portfolios-module.portfolios-module .income-panel th {
+  height: auto;
+  padding: var(--space-2) 12px;
+  border-bottom: none;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .portfolios-module.portfolios-module .income-panel td {
+  height: 44px;
+  padding: 0 12px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-size: var(--text-13);
+}
+:root .portfolios-module.portfolios-module .income-panel tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .portfolios-module.portfolios-module .income-panel tbody tr:hover {
+  background: var(--bg-subtle);
+}
+:root .portfolios-module.portfolios-module .income-panel :is(th, td):first-child {
+  padding-left: 18px;
+}
+:root .portfolios-module.portfolios-module .income-panel :is(th, td):last-child {
+  padding-right: 18px;
+}
+:root .portfolios-module.portfolios-module .income-panel td.r {
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .income-panel .date {
+  color: var(--text-secondary);
+}
+:root .portfolios-module.portfolios-module .income-panel :is(.sym, .symbtn) {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module .income-panel .symbtn:focus-visible {
+  outline: none;
+  border-radius: 5px;
+  background: var(--focus-bg);
+}
+:root .portfolios-module.portfolios-module .income-panel .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 19px;
+}
+:root .portfolios-module.portfolios-module .income-panel .badge.green {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module .income-panel .note {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .portfolios-module.portfolios-module .income-panel .note.pad {
+  padding: 0 18px 12px;
+}
+:root .portfolios-module.portfolios-module :is(.sides, .kinds[role='group']) {
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .portfolios-module.portfolios-module :is(.sides, .kinds[role='group']) button {
+  height: 30px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module :is(.sides, .kinds[role='group']) button.active {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .portfolios-module.portfolios-module .sides button.side-buy.active {
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module .sides button.side-sell.active {
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module :is(.sides button, .kinds[role='group'] button, button.kind):focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .portfolios-module.portfolios-module button.kind {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .portfolios-module.portfolios-module button.kind:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module button.kind.active {
+  background: var(--channel-1-bg);
+  box-shadow: none;
+  color: var(--channel-1-fg);
+  font-weight: var(--weight-semibold);
+}
+:root .portfolios-module.portfolios-module button.kind .sign {
+  font-family: var(--font-mono);
+}
+:root .portfolios-module.portfolios-module button.kind .sign.in,
+:root .portfolios-module.portfolios-module .effect.in {
+  color: var(--up);
+}
+:root .portfolios-module.portfolios-module button.kind .sign.out,
+:root .portfolios-module.portfolios-module .effect.out {
+  color: var(--down);
+}
+:root .portfolios-module.portfolios-module .form > .group {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .portfolios-module :is(.segchips button, .ov .head, .grid > .card, .grid > .card .del, .create > input, .reviews .chip, .head .btn, .head .icon, .infobtn, .rename, .descedit, .auto input.sw, .about .desc, .notestoggle, .tabset > button, .filter, .tab-tools .btn, .sortable, .table-wrap .icon, .analytics .names button, .analytics .tools .icon, .analytics .goal input, .sides button, button.kind) {
+    scale: none !important;
+  }
+}
+
+/* Narrow screens: the totals stack over their figures; the insight columns stack with a
+   top hairline instead of a left one. */
+@media (max-width: 1099px) {
+  :root .portfolios-module.portfolios-module .ov-top {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'line' 'figs';
+    row-gap: var(--space-3);
+    padding-right: 22px;
+  }
+  :root .portfolios-module.portfolios-module .ov .figs > div:first-child {
+    padding-left: 0;
+    box-shadow: none;
+  }
+  :root .portfolios-module.portfolios-module .ov .cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  :root .portfolios-module.portfolios-module .ov .col.wide + .col {
+    box-shadow: inset 0 1px 0 var(--border-subtle);
+  }
+  :root .portfolios-module.portfolios-module .ov .col.wide + .col + .col {
+    box-shadow: inset 0 1px 0 var(--border-subtle), inset 1px 0 0 var(--border-subtle);
+  }
+}
+@media (max-width: 767px) {
+  :root .page.portfolios-module.portfolios-module {
+    padding: var(--space-3) var(--space-3) 80px;
+  }
+  :root .portfolios-module.portfolios-module .ov .worth {
+    font-size: 30px;
+  }
+  :root .portfolios-module.portfolios-module .ov .figs {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+  :root .portfolios-module.portfolios-module .ov .figs > div {
+    padding: 0;
+    box-shadow: none;
+  }
+  :root .portfolios-module.portfolios-module .ov .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .portfolios-module.portfolios-module .ov .col + .col,
+  :root .portfolios-module.portfolios-module .ov .col.wide + .col + .col {
+    box-shadow: inset 0 1px 0 var(--border-subtle);
+  }
+}
+
+/* ── Dialogs (MODALS.md §3, §4): the shared V2 modal owns the shell; these map the
+   portfolio dialogs' own controls onto its patterns. ─────────────────────────────── */
+/* Two-option toggles (Crypto / Stock, Buy / Sell): the dialog's full-width segmented track. */
+:root .portfolios-module.portfolios-module .modal :is(.sides, .kinds[role='group']) {
+  padding: 3px;
+  border-radius: 12px;
+}
+:root .portfolios-module.portfolios-module .modal :is(.sides, .kinds[role='group']) button {
+  height: 34px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+}
+:root .portfolios-module.portfolios-module .modal :is(.sides, .kinds[role='group']) button.active {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: 0 1px 2px rgb(7 11 13 / 0.08);
+}
+/* Asset search: one sunken block, the icon and the bare input inside (no frame in a frame). */
+:root .portfolios-module.portfolios-module .modal .search.solo-field {
+  height: 40px;
+}
+/* Search hits: 40px rows on hairlines, the class as a mono chip on the right. */
+:root .portfolios-module.portfolios-module .modal .results .hit {
+  min-height: 40px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-size: var(--text-13);
+}
+:root .portfolios-module.portfolios-module .modal .results .hit:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .portfolios-module.portfolios-module .modal .results .hit:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+:root .portfolios-module.portfolios-module .modal .results .cls {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 18px;
+}
+/* Cash, income and corporate kinds (10 options): round chips, active = ink with mint text. */
+:root .portfolios-module.portfolios-module .modal button.kind {
+  height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+:root .portfolios-module.portfolios-module .modal button.kind:hover:not(.active) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .modal button.kind.active {
+  background: var(--bg-active);
+  color: var(--text-on-band-accent);
+}
+[data-theme='dark']:root .portfolios-module.portfolios-module .modal button.kind.active {
+  color: var(--text-on-active);
+}
+:root .portfolios-module.portfolios-module .modal button.kind.active .sign {
+  color: inherit;
+}
+/* Holding detail: the section strip is the dialog's segmented control. */
+:root .portfolios-module.portfolios-module .modal .secs {
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: var(--space-4);
+  border-bottom: none;
+  border-radius: 12px;
+  background: var(--bg-sunken);
+}
+:root .portfolios-module.portfolios-module .modal .secs > button {
+  flex: 1 0 auto;
+  height: 34px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .portfolios-module.portfolios-module .modal .secs > button:hover {
+  color: var(--text-primary);
+}
+:root .portfolios-module.portfolios-module .modal .secs > button.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: 0 1px 2px rgb(7 11 13 / 0.08);
+}
+:root .portfolios-module.portfolios-module .modal .secs > button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+:root .portfolios-module.portfolios-module .modal .secs > :not(button) {
+  flex: none;
+  margin: 0 var(--space-2);
+}
+/* New operation on M: date, quantity and price on one row, fee and note on the next. */
+:root .portfolios-module.portfolios-module .modal .opform {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+:root .portfolios-module.portfolios-module .modal .opform > .sides {
+  grid-column: 1 / -1;
+}
+:root .portfolios-module.portfolios-module .modal .opform > .pair {
+  grid-column: span 2;
+}
+:root .portfolios-module.portfolios-module .modal .opform > :last-child {
+  grid-column: span 2;
+}
+@media (max-width: 639px) {
+  :root .portfolios-module.portfolios-module .modal .opform {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .portfolios-module.portfolios-module .modal .opform > * {
+    grid-column: 1 / -1;
+  }
+}

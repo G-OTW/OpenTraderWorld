@@ -1,0 +1,620 @@
+/* MyWealth, design V2 shared pieces for the Goals and Settings tabs (MYWEALTH.md §2). Every
+   rule sits under :root .wealth. Tokens only; numbers mono tabular; focus is a fill plus a slight scale, never an
+   outline, a border or a halo. The module header itself is styled in the page (it was built
+   with the Assets tab). */
+
+/* ── Settings surface: the sections share one surface (max 980px), Save sits in a footer on
+   the subtle ground.
+     <section class="mw-surface">
+       <div class="mw-sec"><div class="mw-sec-head"><h3>…</h3><p class="mw-sec-d">…</p></div>
+         <div class="mw-sec-body">…</div></div>
+       <div class="mw-foot">…<button class="primary">Save</button></div>
+     </section> */
+:root .wealth .mw-surface {
+  display: flex;
+  flex-direction: column;
+  max-width: 980px;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+
+/* ── Settings section: title and help text on the left (240px), fields on the right, a
+   hairline between sections. */
+:root .wealth .mw-sec {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-4) 36px;
+  padding: 22px var(--space-6);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .wealth .mw-sec-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+:root .wealth .mw-sec h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .wealth .mw-sec-d {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .wealth .mw-sec-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+/* Footer: the last strip of the surface, on the subtle ground, Save on the right. */
+:root .wealth .mw-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: 14px var(--space-6);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .wealth .mw-foot button.primary {
+  height: 36px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .wealth .mw-foot button.primary:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+
+/* ── Field: label above (12/500), 38px filled field, unit suffix inside in mono, numbers in
+   mono. Focus C: the whole field takes the warm fill and a slight scale.
+     <label class="mw-fl"><span class="mw-lab">…</span>
+       <span class="mw-in"><input type="number" /><span class="mw-unit">USD</span></span></label>
+   A Dropdown inside `.mw-fl` takes the same filled look. */
+:root .wealth .mw-fl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+:root .wealth .mw-lab {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .wealth .mw-in {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 38px;
+  padding: 0 var(--space-3);
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .wealth .mw-in:focus-within {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .wealth .mw-in input,
+:root .wealth .mw-in input:focus {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .wealth .mw-in :is(input[type='number'], input[type='date'], .num) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .wealth .mw-unit {
+  flex: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+:root .wealth .mw-fl .dd .trigger {
+  height: 38px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .wealth .mw-fl .dd .trigger:hover {
+  background: var(--field-bg);
+}
+:root .wealth .mw-fl .dd .trigger:is([aria-expanded='true'], :focus-visible) {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .wealth :is(.mw-in:focus-within, .mw-fl .dd .trigger, .mw-foot button.primary) {
+    scale: none;
+  }
+}
+@media (max-width: 900px) {
+  :root .wealth .mw-sec {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4);
+  }
+  :root .wealth .mw-foot {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+@media (max-width: 767px) {
+  :root .wealth .mw-foot button.primary {
+    min-height: 44px;
+  }
+}
+
+/* ── Goals (step 1): a 12-column grid, "Your goal" on 5 columns, the progress on 7, the KPI
+   strip and the method note under both. Not approved, not built: the progress in the dark
+   band, days left, the band's bottom row, the expenses hint, the KPI link to the field,
+   icons inside the goal fields. */
+:root .wealth .mw-goals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+:root .wealth .mw-g12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+:root .wealth .mw-goal {
+  grid-column: span 5;
+}
+:root .wealth .mw-prog {
+  grid-column: span 7;
+}
+/* Card: a surface with a 46px title row. */
+:root .wealth .mw-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .wealth .mw-card h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .wealth .mw-card-h {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+}
+:root .wealth .mw-card-b {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 18px 18px;
+}
+:root .wealth .mw-card-act {
+  display: flex;
+  justify-content: flex-end;
+}
+:root .wealth .mw-card-act button.primary {
+  height: 36px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .wealth .mw-card-act button.primary:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+/* The date picker's own icon follows the text colour. */
+:root .wealth .mw-in input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/* Progress card. */
+:root .wealth .mw-prog {
+  gap: 14px;
+  padding: 7px 22px 20px;
+}
+:root .wealth .mw-prog-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 32px;
+}
+:root .wealth .mw-prog-date {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .wealth .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .wealth .mw-prog-date .mono {
+  color: var(--text-primary);
+}
+:root .wealth .mw-prog-fig {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+:root .wealth .mw-prog-nw {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 36px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+:root .wealth .mw-prog-of {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .wealth .mw-prog-of .mono {
+  color: var(--text-primary);
+}
+/* A share of the target, not a change: the neutral mint chip, no up/down colour. */
+:root .wealth .mw-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 19px;
+  white-space: nowrap;
+}
+:root .wealth .mw-meter {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--bg-sunken);
+}
+:root .wealth .mw-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--field-accent);
+}
+:root .wealth .mw-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+:root .wealth .mw-sentence {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+:root .wealth .mw-sentence > svg {
+  flex: none;
+  align-self: center;
+  color: var(--field-accent);
+}
+:root .wealth .mw-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-size: var(--text-12);
+  line-height: 24px;
+  white-space: nowrap;
+}
+:root .wealth .mw-track .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+:root .wealth .mw-track.ok {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .wealth .mw-track.late {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* KPI strip: one surface, five cells split by hairlines (the strip's ground shows through
+   the 1px gaps). */
+:root .wealth .mw-kpis {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--border-subtle);
+  box-shadow: var(--ring-surface);
+}
+:root .wealth .mw-kpi {
+  min-width: 0;
+  padding: 14px var(--space-4);
+  background: var(--bg-surface);
+}
+:root .wealth .mw-kpi p {
+  margin: 0 0 var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .wealth .mw-kpi-v,
+:root .wealth .mw-kpi-v .delta {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+:root .wealth .mw-kpi-v .delta.up {
+  color: var(--up);
+}
+:root .wealth .mw-kpi-v .delta.down {
+  color: var(--down);
+}
+:root .wealth .mw-kpi-v.na,
+:root .wealth .mw-kpi-v.na .delta {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+:root .wealth .mw-kpi-s {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .wealth .mw-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 900px;
+  margin: 0;
+  padding: 0 var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  line-height: 1.45;
+}
+:root .wealth .mw-note > svg {
+  flex: none;
+  margin-top: 2px;
+}
+@media (max-width: 1100px) {
+  :root .wealth .mw-g12 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .wealth :is(.mw-goal, .mw-prog) {
+    grid-column: auto;
+  }
+  :root .wealth .mw-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root .wealth .mw-kpi:last-child {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 767px) {
+  :root .wealth .mw-prog {
+    padding: 14px var(--space-4) var(--space-4);
+  }
+  :root .wealth .mw-prog-nw {
+    font-size: 28px;
+  }
+  :root .wealth .mw-card-act button.primary {
+    flex: 1;
+    min-height: 44px;
+  }
+}
+@media (max-width: 420px) {
+  :root .wealth .mw-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .wealth .mw-kpi:last-child {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .wealth .mw-card-act button.primary:focus-visible {
+    scale: none;
+  }
+}
+
+/* ── Settings (step 2): one surface, Stale valuations and Real net worth as sections, Save
+   in the footer. */
+:root .wealth .mw-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+:root .wealth .mw-notice {
+  flex: 0 1 260px;
+}
+/* Channels: a 38px ring button beside the picker. */
+:root .wealth .mw-row .nbtn {
+  height: 38px;
+  gap: 7px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .wealth .mw-row .nbtn:hover {
+  background: var(--bg-subtle);
+}
+:root .wealth .mw-row .nbtn:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+:root .wealth .mw-settings .muted {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  line-height: 1.5;
+}
+:root .wealth .mw-foot > :first-child:not(button, .mw-saved) {
+  margin-right: auto;
+}
+:root .wealth .mw-saved {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+@media (max-width: 767px) {
+  :root .wealth .mw-notice {
+    flex: 1 1 100%;
+  }
+  :root .wealth .mw-row .nbtn {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .wealth .mw-row .nbtn:focus-visible {
+    scale: none;
+  }
+}
+/* A section whose fields sit at the bottom of the head's description. */
+:root .wealth .mw-sec-body.end {
+  justify-content: flex-end;
+}
+
+/* ── Templates (step 3, not in the mockups): one surface card per template on the 12px grid,
+   built-in as a neutral chip, Edit / Delete as ghost buttons. TemplatesView keeps its markup. */
+:root .wealth .tpl-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+  border: none;
+  background: transparent;
+}
+:root .wealth .tcard {
+  gap: 6px;
+  padding: var(--space-4) 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .wealth .tcard:hover {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), var(--shadow-hover);
+}
+:root .wealth .tname {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  letter-spacing: -0.01em;
+}
+:root .wealth .tcard .badge {
+  flex: none;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+  text-transform: none;
+}
+:root .wealth .tdesc {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .wealth .tcard .count {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .wealth .tcard-actions {
+  gap: var(--space-1);
+  margin-left: -9px;
+  padding-top: var(--space-2);
+}
+:root .wealth .tcard .link {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .wealth .tcard .link:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .wealth .tcard .link.danger {
+  color: var(--down);
+}
+:root .wealth .tcard .link.danger:hover {
+  background: var(--down-bg);
+}
+:root .wealth .tcard .link:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+@media (max-width: 767px) {
+  :root .wealth .tcard .link {
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .wealth .tcard .link:focus-visible {
+    scale: none;
+  }
+}

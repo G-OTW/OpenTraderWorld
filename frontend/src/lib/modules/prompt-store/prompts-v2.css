@@ -1,0 +1,675 @@
+/* Prompt store, design V2 (PROMPTS.md). Every rule sits under :root
+   .prompts-module. Tokens only;
+   counts and dates mono tabular; focus is a fill plus a slight scale, never an outline.
+   Doubled module class where the page's scoped rule has the same weight otherwise.
+   Not approved, not built: tag counts, {{variable}} highlighting, tag icon in the card chips,
+   the dashed "Add prompt" tile. */
+
+/* ── Module frame: 12px padding and gaps. */
+:root .prompts-module.prompts-module {
+  gap: var(--space-3);
+  padding: var(--space-3);
+  box-sizing: border-box;
+  color: var(--text-primary);
+}
+
+/* ── Header: 22/600 title with the muted count (mono number); right: search, rating filter as
+   segmented tabs with mono counts, primary Add prompt. */
+:root .prompts-module .top {
+  flex-shrink: 0;
+  gap: 10px;
+  min-height: 36px;
+}
+:root .prompts-module .ttl {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+:root .prompts-module.prompts-module h1 {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .prompts-module .count {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  white-space: nowrap;
+}
+:root .prompts-module.prompts-module .tools {
+  gap: var(--space-2);
+  margin-left: auto;
+}
+/* Search: one surface block with the icon inside, the input borderless (no frame in a frame). */
+:root .prompts-module.prompts-module .searchbox.solo-field {
+  width: 280px;
+  min-height: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .prompts-module.prompts-module .searchbox.solo-field:focus-within {
+  background: var(--field-bg-focus);
+  box-shadow: none;
+}
+:root .prompts-module.prompts-module .searchbox .search {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--text-13);
+}
+:root .prompts-module .searchbox .search::placeholder {
+  color: var(--text-muted);
+}
+
+/* Segmented tabs (rating filter and tag filter): one raised surface, borderless segments, the
+   active one filled with --bg-active; counts are small mono figures, mint on the active one.
+   Same look as the shared `.tabs.seg` (components.css). */
+:root .prompts-module.prompts-module :is(.seg, .tag-rail) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border: none;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: visible;
+}
+:root .prompts-module.prompts-module :is(.seg button, .tag-rail .pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .prompts-module.prompts-module :is(.seg button, .tag-rail .pill):hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .prompts-module.prompts-module :is(.seg button, .tag-rail .pill).active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .prompts-module.prompts-module :is(.seg button, .tag-rail .pill):focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+}
+:root .prompts-module.prompts-module :is(.seg button, .tag-rail .pill).active:focus-visible {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+}
+:root .prompts-module .seg .cnt {
+  margin-left: 2px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+:root .prompts-module .seg button.active .cnt {
+  color: var(--text-on-band-accent);
+}
+/* Tag bar: sits under the header, wraps on narrow widths instead of scrolling. */
+:root .prompts-module.prompts-module .tag-rail {
+  flex-shrink: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+:root .prompts-module .tag-rail .pill :where(svg) {
+  flex: none;
+}
+
+/* Add prompt: 36px primary, the plus in mint on the light theme. */
+:root .prompts-module.prompts-module .tools .add {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root:root:not([data-theme='dark']) .prompts-module .tools .add :where(svg) {
+  color: var(--accent);
+}
+:root .prompts-module.prompts-module .tools .add:focus-visible {
+  transform: none;
+  scale: var(--focus-scale-btn);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .prompts-module.prompts-module :is(.seg button, .tag-rail .pill, .tools .add):focus-visible,
+  :root .prompts-module.prompts-module .searchbox.solo-field:focus-within {
+    scale: none;
+  }
+}
+
+/* Phone: the tools take the full width under the title, the search grows, touch targets 44px. */
+@media (max-width: 767px) {
+  :root .prompts-module.prompts-module .tools {
+    width: 100%;
+    margin-left: 0;
+  }
+  :root .prompts-module.prompts-module .searchbox.solo-field {
+    flex: 1 1 100%;
+    width: auto;
+    height: 44px;
+  }
+  :root .prompts-module.prompts-module :is(.seg button, .tag-rail .pill, .tools .add) {
+    min-height: 44px;
+    height: 44px;
+  }
+}
+
+/* ── Cards (PROMPTS.md §3): a 3-column grid, 12px gap, cards stretched to the row height. */
+:root .prompts-module.prompts-module .grid {
+  gap: var(--space-3);
+  padding: 2px 2px var(--space-3);
+  align-items: stretch;
+}
+/* Card: surface, radius 16, ring, no border; liked prompts keep a 3px inset teal-mid bar on the
+   left, disliked a down-red one. Hover: lift 1px + soft shadow. */
+:root .prompts-module.prompts-module .card {
+  --pc-bar: 0 0 0 transparent;
+  gap: 0;
+  padding: var(--space-4) var(--space-4) 0 18px;
+  border: none;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--pc-bar), var(--ring-surface);
+  transition: translate var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+:root .prompts-module.prompts-module .card.up {
+  --pc-bar: inset 3px 0 0 var(--otw-teal-mid);
+}
+:root .prompts-module.prompts-module .card.down {
+  --pc-bar: inset 3px 0 0 var(--down);
+}
+:root .prompts-module.prompts-module .card:hover {
+  translate: 0 -1px;
+  box-shadow: var(--pc-bar), var(--ring-surface), var(--shadow-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .prompts-module.prompts-module .card:hover {
+    translate: none;
+  }
+}
+/* Top: title 15/600 that wraps; Edit, Duplicate, Delete as 30px icon buttons. */
+:root .prompts-module.prompts-module .card-head {
+  gap: var(--space-2);
+}
+:root .prompts-module.prompts-module .card h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 5px 0 0;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+:root .prompts-module.prompts-module .row-actions {
+  gap: 0;
+  margin-top: -2px;
+}
+:root .prompts-module.prompts-module :is(.row-actions .icon, .votes .vote) {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .prompts-module.prompts-module :is(.row-actions .icon, .votes .vote):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .prompts-module.prompts-module .row-actions .icon.danger:hover {
+  color: var(--down);
+}
+/* Prompt text: a sunken block, mono 12.5 / 1.65, line breaks kept, the 4-line preview clamp
+   kept. The inset is a border in the block's own colour, not padding: the clamp clips at the
+   padding edge, so a padding let the fifth line show half cut under the fourth. */
+:root .prompts-module.prompts-module .preview {
+  box-sizing: content-box;
+  min-height: 72px;
+  margin: var(--space-3) 0 14px;
+  padding: 0;
+  border: solid var(--bg-sunken);
+  border-width: var(--space-3) 14px;
+  border-radius: 10px;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .prompts-module.prompts-module .preview:hover {
+  color: var(--text-primary);
+}
+/* Tags: small sunken chips (no icon: not approved), the "+N" overflow chip in mono. */
+:root .prompts-module.prompts-module .tags {
+  gap: 6px;
+  margin: -2px 0 14px;
+}
+:root .prompts-module.prompts-module .tag {
+  padding: 0 7px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 22px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .prompts-module.prompts-module button.tag:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .prompts-module.prompts-module .tag.more {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-11);
+}
+/* Footer: hairline on top; Like (active: up colour on the up ground), Dislike (active: down on
+   the down ground), Copy; "Saved <date>" mono at the right. */
+:root .prompts-module.prompts-module .card-foot {
+  gap: var(--space-2);
+  margin-top: auto;
+  padding: 10px 0 var(--space-3);
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .prompts-module.prompts-module .votes {
+  gap: 2px;
+}
+:root .prompts-module.prompts-module .vote.on {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .prompts-module.prompts-module .card.down .vote.on {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .prompts-module.prompts-module .saved {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+/* Keyboard focus C on the card controls: a fill and a slight scale, no outline. */
+:root .prompts-module.prompts-module :is(.row-actions .icon, .votes .vote, button.tag):focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+}
+:root .prompts-module.prompts-module .preview:focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+  border-color: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .prompts-module.prompts-module :is(.row-actions .icon, .votes .vote, button.tag, .preview):focus-visible {
+    scale: none;
+  }
+}
+/* Phone: one column; the title wraps over the actions; touch targets 44px. */
+@media (max-width: 767px) {
+  :root .prompts-module.prompts-module :is(.row-actions .icon, .votes .vote) {
+    width: 44px;
+    height: 44px;
+  }
+  :root .prompts-module.prompts-module .tag {
+    min-height: 32px;
+    line-height: 32px;
+  }
+  :root .prompts-module.prompts-module .preview {
+    min-height: 0;
+  }
+}
+
+/* ════════ Step 2: form and states not in the mockups (shared components only) ════════
+   Loading: skeleton cards in the grid. Empty store and no result: the shared EmptyState as a
+   surface widget with the frost icon tile (as Resources), texts kept. The add / edit form, the
+   version history and both confirms take the shared V2 modal shell (`shell`). */
+:root .prompts-module.prompts-module .sk-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 200px;
+  box-sizing: border-box;
+  padding: var(--space-4) var(--space-4) var(--space-4) 18px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .prompts-module .states {
+  flex-shrink: 0;
+}
+:root .prompts-module .states > .ui-empty {
+  gap: 0;
+  padding: 40px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .prompts-module .states > .ui-empty .icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-3);
+  border: none;
+  border-radius: 12px;
+  background: var(--otw-frost);
+  color: var(--text-link);
+}
+:root:root[data-theme='dark'] .prompts-module .states > .ui-empty .icon {
+  background: var(--bg-selected);
+}
+:root .prompts-module .states > .ui-empty .title {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+}
+:root .prompts-module .states > .ui-empty .action {
+  margin-top: var(--space-3);
+}
+:root .prompts-module.prompts-module .states .add-empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root:root:not([data-theme='dark']) .prompts-module .states .add-empty :where(svg) {
+  color: var(--accent);
+}
+:root .prompts-module.prompts-module .states .add-empty:focus-visible {
+  transform: none;
+  scale: var(--focus-scale-btn);
+}
+
+/* Prompt form (rendered in the modal portal, outside the module): the V2 fields, filled and
+   borderless, focus C on the field (fill + slight scale); the tag box is one filled field with
+   the chips raised on it (one frame, the draft input bare inside). */
+:root .prompt-form.prompt-form .field > span {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .prompt-form.prompt-form :is(input:not(.draft), textarea) {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .prompt-form.prompt-form input:not(.draft) {
+  height: 40px;
+  padding: 0 12px;
+}
+:root .prompt-form.prompt-form textarea {
+  padding: var(--space-3) 14px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+:root .prompt-form.prompt-form :is(input:not(.draft), textarea):focus {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .prompt-form.prompt-form :is(input, textarea)::placeholder {
+  color: var(--text-muted);
+}
+:root .prompt-form.prompt-form .tag-box {
+  gap: 6px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .prompt-form.prompt-form .tag-box:focus-within {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .prompt-form.prompt-form .tag-box .chip {
+  gap: 2px;
+  padding: 0 2px 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 24px;
+}
+:root .prompt-form.prompt-form .tag-box .chip-x {
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: var(--text-muted);
+}
+:root .prompt-form.prompt-form .tag-box .chip-x:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .prompt-form.prompt-form .tag-box .draft {
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .prompt-form.prompt-form .tag-box .add {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--text-muted);
+}
+:root .prompt-form.prompt-form .tag-box .add:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+/* Actions: History and Cancel as ghost buttons, Save / Add prompt as the 36px primary. */
+:root .prompt-form.prompt-form .actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .prompt-form.prompt-form .actions button.ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+:root .prompt-form.prompt-form .actions button.ghost:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .prompt-form.prompt-form :is(.actions button, .tag-box .chip-x, .tag-box .add):focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  scale: var(--focus-scale-btn);
+}
+:root .prompt-form.prompt-form :is(.actions button.ghost, .tag-box .chip-x, .tag-box .add):focus-visible {
+  background: var(--focus-bg);
+  color: var(--text-primary);
+}
+
+/* Version history (modal): one surface row per version with the ring, the current one with the
+   teal-mid inset bar; version and date mono; Current as a chip; Restore a ring button; the
+   expanded body is a sunken mono block under a hairline. */
+:root .ps-versions.ps-versions {
+  gap: var(--space-2);
+}
+:root .ps-versions.ps-versions li {
+  --vh-bar: 0 0 0 transparent;
+  overflow: hidden;
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--vh-bar), var(--ring-surface);
+}
+:root .ps-versions.ps-versions li.current {
+  --vh-bar: inset 3px 0 0 var(--otw-teal-mid);
+}
+:root .ps-versions.ps-versions .v-head {
+  min-height: 44px;
+  padding: 0 10px 0 var(--space-2);
+}
+:root .ps-versions.ps-versions .v-toggle {
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .ps-versions.ps-versions .v-toggle:hover {
+  background: var(--bg-subtle);
+}
+:root .ps-versions.ps-versions .v-name {
+  font-weight: var(--weight-medium);
+}
+:root .ps-versions.ps-versions .v-num {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+:root .ps-versions.ps-versions .v-when {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .ps-versions.ps-versions .badge {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--bg-selected);
+  color: var(--text-link);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+  text-transform: none;
+}
+:root .ps-versions.ps-versions .restore {
+  height: 30px;
+  gap: 6px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .ps-versions.ps-versions .restore:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .ps-versions.ps-versions :is(.v-toggle, .restore):focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .ps-versions.ps-versions .v-body {
+  gap: var(--space-2);
+  padding: var(--space-3) 14px 14px;
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .ps-versions.ps-versions .v-tags {
+  gap: 6px;
+}
+:root .ps-versions.ps-versions .tag {
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 22px;
+}
+:root .ps-versions.ps-versions pre {
+  padding: var(--space-3) 14px;
+  border-radius: 10px;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+:root .ps-hist-note.ps-hist-note {
+  margin: var(--space-2) 0;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .prompt-form.prompt-form :is(input, textarea, .tag-box, button):is(:focus, :focus-within, :focus-visible),
+  :root .ps-versions.ps-versions :is(.v-toggle, .restore):focus-visible,
+  :root .prompts-module.prompts-module .states .add-empty:focus-visible {
+    scale: none;
+  }
+}
+@media (max-width: 767px) {
+  :root .prompt-form.prompt-form .actions button {
+    height: 44px;
+  }
+}
