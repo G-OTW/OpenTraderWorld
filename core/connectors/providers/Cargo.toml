@@ -54,7 +54,7 @@ quick-xml = "0.42"
 ibapi = { version = "2.12", default-features = false, features = ["async"] }
 tokio.workspace = true
 # Alpha Vantage stamps its intraday series in a named zone (US/Eastern).
-time-tz = { version = "2", features = ["db"] }
+time-tz = { version = "4", features = ["db"] }
 
 [dev-dependencies]
 otw-connector-testkit = { path = "../testkit" }

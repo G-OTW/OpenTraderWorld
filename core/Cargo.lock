@@ -1466,7 +1466,7 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.21",
  "time",
- "time-tz",
+ "time-tz 2.0.0",
  "tokio",
 ]
 
@@ -2076,7 +2076,7 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
- "time-tz",
+ "time-tz 4.1.1",
  "tokio",
  "tracing",
  "wiremock",
@@ -2174,7 +2174,7 @@ dependencies = [
  "subtle",
  "tar",
  "time",
- "time-tz",
+ "time-tz 4.1.1",
  "tokio",
  "tokio-rustls",
  "tokio-stream",
@@ -2249,7 +2249,7 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
- "time-tz",
+ "time-tz 4.1.1",
 ]
 
 [[package]]
@@ -2345,6 +2345,12 @@ checksum = "1f2a05b18d44e2957b88f96ba460715e295bc1d7510468a2f3d3b44535d26c24"
 dependencies = [
  "regex",
 ]
+
+[[package]]
+name = "parse-zoneinfo"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "052ff849639942444955d93311f17caa86c9d77164a3dfc3b477b066246a5a79"
 
 [[package]]
 name = "password-hash"
@@ -3131,6 +3137,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "serde-xml-rs"
+version = "0.8.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cc2215ce3e6a77550b80a1c37251b7d294febaf42e36e21b7b411e0bf54d540d"
+dependencies = [
+ "log",
+ "serde",
+ "thiserror 2.0.21",
+ "xml",
+]
+
+[[package]]
 name = "serde_core"
 version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3642,7 +3660,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
@@ -3756,11 +3774,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "733bc522e97980eb421cbf381160ff225bd14262a48a739110f6653c6258d625"
 dependencies = [
  "cfg-if",
- "parse-zoneinfo",
+ "parse-zoneinfo 0.3.1",
  "phf 0.11.3",
  "phf_codegen 0.11.3",
  "serde",
- "serde-xml-rs",
+ "serde-xml-rs 0.5.1",
+ "time",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "time-tz"
+version = "4.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "395a2f1b5e1a3390c0991c1b4669c3b3f2bd40ee2ac17bc60454c225598b14d9"
+dependencies = [
+ "cfg-if",
+ "parse-zoneinfo 0.5.0",
+ "phf 0.14.0",
+ "phf_codegen 0.14.0",
+ "serde",
+ "serde-xml-rs 0.8.2",
  "time",
  "wasm-bindgen",
 ]
@@ -4608,6 +4642,12 @@ dependencies = [
  "libc",
  "rustix",
 ]
+
+[[package]]
+name = "xml"
+version = "1.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2f45bb2c13fec6a6cb4c0f76a7e94839e110a14ec803ec2940777a94c347bc52"
 
 [[package]]
 name = "xml-rs"

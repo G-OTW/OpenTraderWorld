@@ -104,7 +104,7 @@ rust_decimal.workspace = true
 # TaxCalc: country regimes and their test cases are TOML files compiled into the binary.
 toml = "0.9"
 # Automator schedules: IANA timezone database (the workspace uses `time`, which has none).
-time-tz = { version = "2", features = ["db"] }
+time-tz = { version = "4", features = ["db"] }
 
 [dev-dependencies]
 wiremock = "0.6.5"
