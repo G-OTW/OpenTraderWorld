@@ -1,0 +1,368 @@
+/* Fundamentals, design V2. Same finish as the Routines, Scanner and Watchlist screens: widgets
+   on the surface with the ring (radius 14, no hairline), items and tiles on the subtle ground,
+   filled fields with the focus fill and a slight scale, mono tabular numbers, neutral badges.
+   Selected chips and items take the dark active fill of the module menu, never a light mint
+   tint. Every rule sits under :root .page.fd-module (the Customize dialog under
+   .fd-cust). */
+
+/* ── Widgets: sections, the macro catalog rail and the company identity band. */
+:root .page.fd-module {
+  --fd-radius: var(--radius-lg);
+}
+:root .page.fd-module :is(.fd-section, .rail, section.head) {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .page.fd-module .fd-section > header {
+  border-bottom: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .page.fd-module .fd-section.folded > header {
+  box-shadow: none;
+}
+:root .page.fd-module .fd-section .title,
+:root .page.fd-module .rail-head h2 {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .page.fd-module .fd-section .desc {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .page.fd-module .rail-head {
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .page.fd-module section.head .tk {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+:root .page.fd-module section.head .glance > div {
+  border-left: none;
+  box-shadow: inset 1px 0 0 var(--border-subtle);
+}
+:root .page.fd-module section.head .lbl {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .page.fd-module section.head .v {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Notes: filled tint, no hairline. */
+:root .page.fd-module .demo-note {
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .page.fd-module :is(.fd-muted, .fd-note, .hint) {
+  color: var(--text-muted);
+}
+
+/* ── Items and tiles: one subtle ground, no frame (stat tiles, toolbars, catalog rows,
+   library datasets, picked series, empty blocks). */
+:root .page.fd-module :is(.statcard, .fd-toolbar, .ds, .pill, .empty) {
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  box-shadow: none;
+}
+:root .page.fd-module .pill {
+  border-radius: 8px;
+  background: var(--bg-sunken);
+}
+:root .page.fd-module .statcard .label {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .page.fd-module .statcard .value {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+:root .page.fd-module .item {
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  box-shadow: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .page.fd-module .item:hover {
+  background: var(--bg-sunken);
+}
+:root .page.fd-module .item.on {
+  background: var(--bg-active);
+  box-shadow: none;
+  color: var(--text-on-active);
+}
+:root .page.fd-module .item.on :is(.name, .val) {
+  color: var(--text-on-active);
+}
+:root .page.fd-module .item.on .meta {
+  color: var(--text-on-band-muted);
+}
+:root .page.fd-module .item .val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .page.fd-module .mobile-catalog-toggle,
+:root .page.fd-module .mobile-catalog-toggle[aria-expanded='true'] {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+
+/* ── Group headings and labels: sentence case, muted, the rule on the subtle line. */
+:root .page.fd-module :is(.fd-group > h4, .grp h4, .fd-label) {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .page.fd-module .fd-group > h4::after {
+  background: var(--border-subtle);
+}
+:root .page.fd-module .fd-kv :is(dt, dd) {
+  border-bottom-color: var(--border-subtle);
+}
+:root .page.fd-module .fd-kv dt {
+  color: var(--text-muted);
+}
+
+/* ── Buttons: surface with the ring and a hover shade; primary takes the dark active fill
+   (no mint), danger the soft down tint. */
+:root .page.fd-module .btn:not(.primary, .ghost, .danger, .pill, .solid) {
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .page.fd-module .btn:not(.primary, .ghost, .danger, .pill, .solid):hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root :is(.page.fd-module, .fd-cust) button.primary {
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-medium);
+}
+:root :is(.page.fd-module, .fd-cust) button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--bg-active) 85%, var(--text-on-active));
+}
+:root .page.fd-module .btn.ghost:hover:not(:disabled) {
+  background: var(--bg-sunken);
+}
+:root .page.fd-module .btn.danger {
+  border: none;
+  border-radius: 9px;
+  background: var(--down-bg);
+  box-shadow: none;
+  color: var(--down);
+}
+:root .page.fd-module .btn.sm {
+  border-radius: 8px;
+}
+:root .page.fd-module .btn:disabled {
+  opacity: 1;
+  background: var(--bg-sunken);
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+/* ── Chips: sunken toggles; the active one takes the dark active fill, never mint. */
+:root :is(.page.fd-module, .fd-cust) .chip {
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root :is(.page.fd-module, .fd-cust) .chip:hover {
+  background: var(--field-bg-focus);
+  color: var(--text-primary);
+}
+:root :is(.page.fd-module, .fd-cust) .chip.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Fields: one filled block, no frame; focus is the fill plus a slight scale. */
+:root .page.fd-module
+  :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea) {
+  border-color: transparent;
+  border-radius: 9px;
+  background-color: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  caret-color: var(--field-accent);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .page.fd-module
+  :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea):focus {
+  border-color: transparent !important;
+  background-color: var(--field-bg-focus) !important;
+  scale: var(--focus-scale);
+}
+:root .page.fd-module input::placeholder {
+  color: var(--text-muted);
+}
+:root .page.fd-module .dd .trigger {
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .page.fd-module .dd .trigger:is([aria-expanded='true'], :focus-visible) {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+/* Symbol picker band (Company, Alternative data, ETF): the search, Open and the ticker chips
+   on the surface with the ring, so the sunken field and chips read against it. On Alternative
+   data the toolbar around it drops its own ground (one frame). */
+:root .page.fd-module .sp {
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .page.fd-module .fd-toolbar:has(> .sp) {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+:root .page.fd-module .fd-toolbar > .sp {
+  flex: 1 1 100%;
+}
+/* Symbol picker menu: a floating surface, rows fill on hover. */
+:root .page.fd-module .sp .menu {
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), 0 8px 24px -12px rgb(7 11 13 / 0.35);
+}
+:root .page.fd-module .sp .row:is(.active, :hover) {
+  background: var(--bg-sunken);
+}
+
+/* ── Badges: mono 11/500 chips, radius 5, neutral tint. */
+:root .page.fd-module .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+  text-transform: none;
+}
+
+/* ── Tables: sentence-case 11.5 headers, rows on the subtle line, mono numbers. */
+:root .page.fd-module table.tbl {
+  font-size: var(--text-13);
+}
+:root .page.fd-module table.tbl th {
+  border-bottom: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .page.fd-module table.tbl td {
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+:root .page.fd-module table.tbl tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .page.fd-module table.tbl tbody tr:hover td {
+  background: var(--bg-subtle);
+}
+:root .page.fd-module table.tbl td.num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .page.fd-module table.tbl a {
+  color: var(--text-link);
+  text-decoration: none;
+}
+:root .page.fd-module .fd-up {
+  color: var(--up);
+}
+:root .page.fd-module .fd-down {
+  color: var(--down);
+}
+/* Library coverage: the highlighted column on the subtle ground, no mint tint. */
+:root .page.fd-module .cov .hl {
+  background: var(--bg-subtle);
+}
+:root .page.fd-module .cov .sticky {
+  background: var(--bg-surface);
+}
+:root .page.fd-module .cov thead .sticky {
+  background: var(--bg-surface);
+}
+
+/* ── Phone: a sticky first column and the scroll shadows sit on the widget surface. */
+@media (max-width: 640px) {
+  :root .page.fd-module .fd-scroll > table.tbl:not(.fd-cards) tr > :first-child,
+  :root .page.fd-module .fd-scroll > table.tbl:not(.fd-cards) thead tr > :first-child {
+    background: var(--bg-surface);
+  }
+  :root .page.fd-module table.tbl.fd-cards tr {
+    border-bottom-color: var(--border-subtle);
+  }
+  :root .page.fd-module table.tbl.fd-cards td {
+    box-shadow: none;
+  }
+}
+
+/* ── Sizes, wide screens only: the phone keeps its 44px touch targets. */
+@media (min-width: 768px) {
+  :root .page.fd-module .btn:not(.sm, .pill, .solid) {
+    height: 32px;
+  }
+  :root .page.fd-module .btn.sm {
+    height: 28px;
+  }
+  /* Header: Connectors and Channels at the Customize size. */
+  :root .page.fd-module .page-header .actions :is(.cbtn, .nbtn) {
+    height: 28px;
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+    font-size: 0.78rem;
+  }
+}

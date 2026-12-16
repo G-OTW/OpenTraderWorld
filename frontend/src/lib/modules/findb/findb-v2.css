@@ -1,0 +1,721 @@
+/* Finance database, shared pieces (DATABASE.md §2). Every rule sits under
+   :root .findb-module. Tokens only; numbers mono tabular; focus is the global fill
+   plus a slight scale. Doubled module class where a component's scoped rule has the same weight
+   otherwise. */
+
+/* ── Module frame: full width, 12px from the rail and the header. */
+:root .findb-module.findb-module {
+  max-width: none;
+  padding: var(--space-3);
+  color: var(--text-primary);
+}
+
+/* ── Page header: 22/600 title, segmented Search / Favorites tabs (global `.tabs.seg`, icons
+   and the favorites count in mono), the catalog status surface on the right. */
+:root .findb-module .page-header {
+  margin-bottom: var(--space-3);
+}
+:root .findb-module .page-header h1 {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .findb-module .page-header .inline {
+  margin-left: 6px;
+}
+:root .findb-module .db-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 36px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  font-size: 12.5px;
+}
+:root .findb-module .db-cell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+/* Hairline between the cells, 18px tall, not a frame per cell. */
+:root .findb-module .db-cell + .db-cell::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 1px;
+  height: 18px;
+  background: var(--border-subtle);
+}
+:root .findb-module .db-cell > svg {
+  color: var(--text-link);
+}
+:root .findb-module .db-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-number);
+}
+:root .findb-module .db-strong {
+  color: var(--text-primary);
+}
+:root .findb-module .db-mu {
+  color: var(--text-muted);
+}
+/* The update state: up dot when current (a click re-checks), warn tone when the check failed
+   or a newer snapshot waits (a click updates). Text plus dot, never colour alone. */
+:root .findb-module .db-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  margin: 0 -6px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .findb-module span.db-state {
+  cursor: default;
+}
+:root .findb-module button.db-state:hover {
+  background: var(--bg-subtle);
+}
+:root .findb-module .db-state.up {
+  color: var(--up);
+}
+:root .findb-module .db-state.warn {
+  color: var(--warn);
+}
+:root .findb-module .db-state.warn:hover {
+  background: var(--warn-bg);
+}
+:root .findb-module .db-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* ── Search (step 1): one surface with the 44px query field (focus C, teal loupe), the Type
+   and Sort pickers with their label inside, the 32px filters and the result count. */
+:root .findb-module .db-search {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: var(--space-3);
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .findb-module .db-search .search-controls,
+:root .findb-module .db-search .filters {
+  margin: 0;
+  gap: var(--space-2);
+}
+:root .findb-module .db-search .filters {
+  gap: 6px;
+}
+:root .findb-module.findb-module .db-q.solo-field {
+  flex: 1 1 420px;
+  min-width: 0;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  gap: var(--space-2);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .findb-module .db-q > svg {
+  flex: none;
+  color: var(--field-accent);
+}
+:root .findb-module.findb-module .db-q input.search {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: var(--weight-medium);
+}
+:root .findb-module .db-q input.search::placeholder {
+  color: var(--text-muted);
+  font-weight: var(--weight-regular);
+}
+/* A picker with its label inside: one filled box, the trigger borderless and transparent,
+   focus or an open list = the warm fill plus the slight scale. */
+:root .findb-module.findb-module .db-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: auto;
+  min-width: 0;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 0 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .findb-module.findb-module .db-pick.big {
+  flex: none;
+  width: 180px;
+  height: 44px;
+}
+:root .findb-module.findb-module .db-pick:is(:focus-within, :has([aria-expanded='true']), :has(.combo .menu)) {
+  position: relative;
+  z-index: var(--z-dropdown);
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .findb-module .db-lbl {
+  flex: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+:root .findb-module .db-pick.big .db-lbl {
+  font-size: 11.5px;
+}
+:root .findb-module .db-pick :is(.dd, .combo) {
+  flex: 1;
+  min-width: 0;
+}
+:root .findb-module.findb-module .db-pick :is(.dd .trigger, .combo .trigger) {
+  width: 100%;
+  height: 30px;
+  gap: 6px;
+  padding: 0 10px 0 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .findb-module.findb-module .db-pick.big :is(.dd .trigger) {
+  height: 42px;
+}
+:root .findb-module.findb-module .db-pick :is(.dd .trigger, .combo .trigger):is(:hover, :focus-visible, [aria-expanded='true']) {
+  background: transparent !important;
+}
+:root .findb-module .db-pick .combo .caret {
+  color: var(--text-secondary);
+}
+/* The combo list hangs from the whole picker and takes the Dropdown popup finish: surface,
+   hairline, shadow, 9px radius, the search as a filled field, rows on the highlight. */
+:root .findb-module .db-pick {
+  position: relative;
+}
+:root .findb-module .db-pick .combo {
+  position: static;
+}
+:root .findb-module.findb-module .db-pick .combo .menu {
+  top: calc(100% + 2px);
+  left: 0;
+  padding: var(--space-1);
+  border: var(--hairline) solid var(--border-control);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-2);
+}
+:root .findb-module.findb-module .db-pick .combo-search {
+  height: 32px;
+  margin-bottom: var(--space-1);
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--field-bg);
+  font-size: var(--text-13);
+}
+:root .findb-module.findb-module .db-pick .combo .opt {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .findb-module.findb-module .db-pick .combo .opt.active {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .findb-module.findb-module .db-pick .combo .opt.sel {
+  color: var(--text-link);
+  font-weight: var(--weight-medium);
+}
+:root .findb-module .db-search .filters > .link {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .findb-module .db-search .filters > .link:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .findb-module .db-count {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  white-space: nowrap;
+}
+
+/* ── Results table (Search, then Favorites): one surface card, 11.5/500 sentence-case header
+   without fill, 46px rows on hairline dividers, subtle hover, symbol mono 600. */
+:root .findb-module.findb-module .tbl {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  padding-right: 0;
+}
+:root .findb-module.findb-module .tbl .row {
+  flex: none;
+  gap: 0;
+  min-height: 46px;
+  padding: 0;
+  border-bottom: none;
+  background: var(--bg-surface);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .findb-module.findb-module .tbl .row:last-child {
+  box-shadow: none;
+}
+:root .findb-module.findb-module .tbl .row > * {
+  padding: 0 12px;
+}
+:root .findb-module.findb-module .tbl .row > :first-child {
+  padding-left: 18px;
+}
+:root .findb-module.findb-module .tbl .row:not(.head):hover {
+  background: var(--bg-subtle);
+}
+:root .findb-module.findb-module .tbl .row.head {
+  min-height: 0;
+  padding: 8px 0;
+  box-shadow: none;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .findb-module .tbl .c-sym {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+:root .findb-module .tbl .c-name {
+  color: var(--text-primary);
+}
+:root .findb-module.findb-module .tbl .row > .c-acts {
+  padding-right: var(--space-4);
+}
+:root .findb-module.findb-module .tbl .sentinel {
+  padding: var(--space-3);
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* ── Favorites (step 2): 232px folders surface (title + New, 34px rows with their icon, mono
+   counts, the active folder in frost), the folder header (icon, 17/600 name, count chip,
+   Rename and Delete folder as ghosts), then the table card of the search. */
+:root .findb-module.findb-module .fav-layout {
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+:root .findb-module .fav-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--space-2);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .findb-module.findb-module .pane-head {
+  align-items: center;
+  margin: var(--space-1) var(--space-1) 6px 10px;
+}
+:root .findb-module.findb-module .pane-head h3 {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+}
+:root .findb-module.findb-module .folder-pane {
+  gap: 1px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+:root .findb-module.findb-module .folder-item {
+  gap: 9px;
+  justify-content: flex-start;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .findb-module.findb-module .folder-item > svg {
+  flex: none;
+  color: var(--text-muted);
+}
+:root .findb-module.findb-module .folder-item:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .findb-module.findb-module .folder-item.active {
+  background: var(--otw-frost);
+  color: var(--accent-fg);
+  font-weight: var(--weight-semibold);
+}
+:root .findb-module.findb-module .folder-item.active > svg {
+  color: var(--text-link);
+}
+:root .findb-module.findb-module .fi-count {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+/* Dark: the active folder sits on the teal of the active fill (no dark frost twin), as the
+   watchlists sidebar. */
+:root:root[data-theme='dark'] .findb-module.findb-module .folder-item.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+}
+:root:root[data-theme='dark'] .findb-module.findb-module .folder-item.active :is(.fi-count, svg) {
+  color: var(--text-on-band-accent);
+}
+/* Ghost buttons: New, Rename, Delete folder (red). */
+:root .findb-module.findb-module .db-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .findb-module.findb-module .pane-head .db-ghost {
+  height: 26px;
+  margin-left: auto;
+}
+:root .findb-module.findb-module .db-ghost:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .findb-module.findb-module .db-ghost.danger {
+  color: var(--down);
+}
+:root .findb-module.findb-module .db-ghost.danger:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .findb-module.findb-module .detail-head {
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 34px;
+  margin: 2px var(--space-1) var(--space-3);
+}
+:root .findb-module.findb-module .detail-head > svg {
+  flex: none;
+  color: var(--text-link);
+}
+:root .findb-module.findb-module .detail-head h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .findb-module .db-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 19px;
+}
+:root .findb-module.findb-module .folder-actions {
+  gap: var(--space-1);
+  margin-left: auto;
+}
+/* Note cell: muted 12.5, the full note on hover. Empty stays empty ("+ Add a note" is not
+   approved). */
+:root .findb-module.findb-module .fav-detail .tbl .c-sub {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .findb-module.findb-module .fav-detail > .small {
+  margin: 0;
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  text-align: center;
+}
+/* Phone: the folder picker on the surface with its ring (the field fill would vanish on the
+   page ground) and New as a ring button. */
+:root .findb-module.findb-module .mobile-folders label {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+}
+:root .findb-module.findb-module .mobile-folders select {
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+}
+:root .findb-module.findb-module .mobile-folders .db-own {
+  padding: 0 var(--space-3);
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+:root .findb-module.findb-module .mobile-folders .db-own:hover {
+  background: var(--bg-subtle);
+}
+
+/* ── Type label: sentence case, no frame, ellipsis inside a column wide enough for
+   "Money markets" (the label used to overflow into the name). The colour marker and the
+   singular labels are not approved (§5). */
+:root .findb-module .tbl {
+  --tbl-cols: 120px 130px minmax(0, 1.25fr) minmax(0, 1fr) 160px;
+}
+:root .findb-module .row > .tag {
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Exchange chip: mono 11px on the sunken fill, the currency in mono, then country,
+   sector and category in muted text. */
+:root .findb-module .db-details {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+:root .findb-module .db-exch {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--neutral-chip-bg);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 18px;
+}
+:root .findb-module .db-cur {
+  flex: none;
+  margin-left: var(--space-1);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+:root .findb-module .db-rest {
+  min-width: 0;
+  font-size: 12.5px;
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Row actions: chart, watch, download and the favorite star as 30px ghost tiles. The star
+   is outlined, filled in the link colour once saved (`aria-pressed`). Full opacity at rest
+   (the dimmed rest is not approved). */
+:root .findb-module.findb-module .row > .c-acts {
+  gap: 2px;
+}
+:root .findb-module.findb-module .c-acts .ia {
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+:root .findb-module.findb-module .c-acts :is(.ia .btn, .star) {
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  box-shadow: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .findb-module.findb-module .c-acts :is(.ia .btn, .star):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .findb-module.findb-module .c-acts .star.on {
+  color: var(--text-link);
+}
+:root .findb-module.findb-module .c-acts .star.danger {
+  color: var(--down);
+}
+
+@media (max-width: 767px) {
+  :root .findb-module .db-status {
+    width: 100%;
+  }
+  :root .findb-module.findb-module .fav-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .findb-module.findb-module .fav-col {
+    display: none;
+  }
+  :root .findb-module.findb-module .db-pick.big {
+    flex: 1 1 calc(50% - var(--space-2));
+    width: auto;
+  }
+  :root .findb-module.findb-module .tbl .row:not(.head) {
+    padding: var(--space-2) var(--space-3);
+  }
+  :root .findb-module.findb-module .tbl .row > *,
+  :root .findb-module.findb-module .tbl .row > :first-child {
+    padding: 0;
+  }
+  :root .findb-module.findb-module .c-acts :is(.ia .btn, .star) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ── Screens not in the mockups (step 3): empty, loading and no-match states on the table
+   card (shared EmptyState and Skeleton), the install gate on the V2 surface, and the findb
+   dialogs. The dialogs render outside the module box, so they carry `.findb-modal`. */
+:root .findb-module .db-card {
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .findb-module .db-card .ui-empty {
+  border: none;
+}
+:root .findb-module .db-loading {
+  padding: var(--space-3) var(--space-4);
+}
+:root .findb-module .gate-card {
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .findb-module .gate-icon {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--otw-frost);
+  color: var(--accent-fg);
+}
+:root:root[data-theme='dark'] .findb-module .gate-icon {
+  background: var(--bg-active);
+  color: var(--text-on-band-accent);
+}
+:root .findb-module .gate .eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+:root .findb-module .gate h1 {
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .findb-module .gate :is(.stats, .src) {
+  border-color: var(--border-subtle);
+}
+:root .findb-module .gate .stat + .stat {
+  border-left-color: var(--border-subtle);
+}
+:root .findb-module .gate .stat .v {
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+:root .findb-module .gate .stat .l {
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+:root .findb-module .gate .progress {
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+}
+:root .findb-module .gate .progress .bar {
+  border-radius: var(--radius-pill);
+}
+:root .findb-modal .field > span,
+:root .findb-modal.field > span {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+}
+:root .findb-modal .dd .trigger {
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .findb-modal .dd .trigger:is(:hover, [aria-expanded='true']) {
+  background: var(--field-bg-focus);
+}
+:root :is(.findb-modal input, .findb-modal.field input) {
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+}

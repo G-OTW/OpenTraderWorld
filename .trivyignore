@@ -1,0 +1,5 @@
+# Trivy findings accepted on purpose. Each entry says why and expires, so it is re-checked.
+
+# go-jose/v3 v3.0.5 in the caddy binary: DoS via crafted RSA parameters in JWKs. No fixed
+# version published yet. Once one exists, pin it in deploy/caddy/Dockerfile and drop this line.
+CVE-2026-116587 exp:2027-01-12

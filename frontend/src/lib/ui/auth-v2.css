@@ -1,0 +1,791 @@
+/* Signed-out screens, design V2 (design/otw/otw-auth/AUTH.md). Every rule sits under
+   :root. Tokens only; focus is a fill plus a slight scale, never an outline, a
+   border or a halo. */
+
+/* ── Layout: the bare route wrapper gives the shell the whole viewport. */
+:root .bare:has(> .auth-shell) {
+  display: block;
+  padding: 0;
+}
+
+:root .auth-shell {
+  display: grid;
+  grid-template-columns: 520px minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* ── Brand panel: Abyss in both themes, content one viewport high and sticky. */
+:root .auth-brand {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-band);
+  color: var(--text-on-band);
+}
+:root .auth-brand-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px 380px at 85% 10%, color-mix(in srgb, var(--otw-teal-mid) 35%, transparent), transparent 70%),
+    radial-gradient(500px 300px at 0% 100%, color-mix(in srgb, var(--otw-teal) 35%, transparent), transparent 70%);
+  pointer-events: none;
+}
+:root .auth-brand-inner {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--space-8) + var(--space-2)) calc(var(--space-8) + var(--space-3));
+}
+:root .auth-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+:root .auth-logo-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--text-on-band) 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-on-band) 8%, transparent);
+}
+:root .auth-logo-tile img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+:root .auth-logo-name {
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .auth-brand-body {
+  position: relative;
+  margin-top: auto;
+}
+:root .auth-headline {
+  margin: 0;
+  max-width: 380px;
+  font-size: 30px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+:root .auth-punchline {
+  margin: 10px 0 0;
+  max-width: 360px;
+  color: var(--text-on-band-accent);
+  font-size: var(--text-16);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+}
+:root .auth-chart {
+  margin-top: 28px;
+}
+:root .auth-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* Slow draw: corners and baseline first, then the line with its fill and riding dot, then the
+   last point breathes. Straight segments only. */
+:root .auth-chart .frame {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text-on-band) 14%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: auth-chart-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+:root .auth-chart .base {
+  stroke: color-mix(in srgb, var(--text-on-band) 10%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: auth-chart-draw 2s 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+:root .auth-chart .stroke {
+  fill: none;
+  stroke: var(--text-on-band-accent);
+  stroke-width: 1.8;
+  stroke-linejoin: miter;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: auth-chart-draw 8s 1.2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+:root .auth-chart .reveal {
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  animation: auth-chart-grow 8s 1.2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+:root .auth-chart .fill {
+  fill: url(#auth-chart-fade);
+  opacity: 0;
+  animation: auth-chart-show 2s 2.2s forwards;
+}
+:root .auth-chart .fade-top {
+  stop-color: var(--text-on-band-accent);
+  stop-opacity: 0.16;
+}
+:root .auth-chart .fade-bottom {
+  stop-color: var(--text-on-band-accent);
+  stop-opacity: 0;
+}
+:root .auth-chart .dot {
+  fill: var(--text-on-band-accent);
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+  opacity: 0;
+  animation:
+    auth-chart-ride 8s 1.2s cubic-bezier(0.45, 0, 0.2, 1) forwards,
+    auth-chart-show 0.4s 1.2s forwards;
+}
+:root .auth-chart .halo {
+  fill: color-mix(in srgb, var(--text-on-band-accent) 18%, transparent);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: auth-chart-breathe 3.6s 9.2s ease-in-out infinite forwards;
+}
+@keyframes auth-chart-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes auth-chart-grow {
+  to { transform: scaleX(1); }
+}
+@keyframes auth-chart-show {
+  to { opacity: 1; }
+}
+@keyframes auth-chart-ride {
+  to { offset-distance: 100%; }
+}
+@keyframes auth-chart-breathe {
+  0%, 100% { opacity: 0.35; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .auth-chart * {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+:root .auth-selfhosted {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 28px 0 0;
+  color: var(--text-on-band-muted);
+  font-size: var(--text-12);
+}
+:root .auth-selfhosted svg {
+  color: var(--text-on-band-accent);
+}
+
+/* ── Content column: the form centered on the page ground; the reset help is anchored at the top. */
+:root .auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: calc(var(--space-8) + var(--space-2));
+}
+:root .auth-shell.wide .auth-main {
+  align-items: flex-start;
+  padding: 44px 48px 60px;
+}
+
+/* ── Phone and tablet: the panel becomes a 64px top bar with the logo. */
+@media (max-width: 1023px) {
+  :root .auth-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 64px auto;
+  }
+  :root .auth-brand-inner {
+    position: relative;
+    height: 64px;
+    justify-content: center;
+    padding: 0 var(--space-6);
+  }
+  :root .auth-brand-body,
+  :root .auth-selfhosted {
+    display: none;
+  }
+  :root .auth-logo-tile {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  :root .auth-main,
+  :root .auth-shell.wide .auth-main {
+    align-items: flex-start;
+    padding: var(--space-8) var(--space-6) var(--space-8);
+  }
+}
+
+/* ── The card: no frame any more, the column is the card. */
+:root .auth-shell .auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+:root .auth-shell.wide .auth-card {
+  max-width: 640px;
+}
+:root .auth-shell .auth-card h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 30px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+:root .auth-shell .auth-card :is(.sub, .muted) {
+  margin: 6px 0 30px;
+  color: var(--text-muted);
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+
+/* Labels: 12.5/500 secondary, 18px above, 7px to the field. */
+:root .auth-shell .auth-card label:not(.remember) {
+  display: flex;
+  align-items: center;
+  margin: 18px 0 7px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+
+/* Fields: 46px, 12px radius, surface + hairline ring. A bare input is its own frame; inside
+   .auth-in the wrapper owns the frame and the input is clear (one control, one frame). */
+:root .auth-shell .auth-card input:not([type='checkbox']),
+:root .auth-shell .auth-in {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+:root .auth-shell .auth-card input:not([type='checkbox']):focus,
+:root .auth-shell .auth-in:focus-within {
+  background: var(--field-bg-focus) !important;
+  box-shadow: none !important;
+  transform: scale(var(--focus-scale));
+}
+:root .auth-shell .auth-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+:root .auth-shell .auth-in:focus-within > svg {
+  color: var(--field-accent);
+}
+:root .auth-shell .auth-card .auth-in input:not([type='checkbox']) {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+  transform: none;
+  caret-color: var(--field-accent);
+}
+:root .auth-shell .auth-card input[readonly] {
+  color: var(--text-muted);
+}
+/* Wrong credentials: the fields concerned take the down colour on their frame text. */
+:root .auth-shell .auth-in:has(input[aria-invalid='true']) {
+  box-shadow: 0 0 0 1px var(--down);
+}
+
+/* Show / hide password. */
+:root .auth-shell .auth-eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+:root .auth-shell .auth-eye:hover {
+  color: var(--text-primary);
+}
+
+/* Password block: "Forgot password?" sits on the label row but after the field in the DOM, so
+   Tab still goes username, password, show, then the links. */
+:root .auth-shell .auth-pw {
+  position: relative;
+}
+:root .auth-shell .auth-pw .auth-forgot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  line-height: 1.45;
+  font-size: 12.5px;
+}
+
+/* Helper line under a field (2FA, setup token). */
+:root .auth-shell .auth-card .hint {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* Remember me: 18px custom box, teal when checked. */
+:root .auth-shell .auth-card .remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 2px 4px 2px 0;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+:root .auth-shell .auth-card .remember input[type='checkbox'] {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface), inset 0 0 0 1px var(--border);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+:root .auth-shell .auth-card .remember input[type='checkbox']:checked {
+  background: var(--field-accent);
+  box-shadow: none;
+}
+:root .auth-shell .auth-card .remember input[type='checkbox']:checked::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--text-on-active);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Primary action: full width, 48px, 12px radius, arrow, soft shadow, spinner while busy. */
+:root .auth-shell .auth-card .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 48px;
+  margin-top: var(--space-6);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: var(--shadow-pop);
+  font-size: 14.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+:root .auth-shell .auth-card .primary:hover:not(:disabled) {
+  background: var(--primary);
+  filter: brightness(1.08);
+}
+:root .auth-shell .auth-card .primary:focus-visible {
+  transform: scale(var(--focus-scale-btn));
+}
+:root .auth-shell .auth-card .primary:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+:root .auth-shell .auth-card .primary .auth-go {
+  display: inline-flex;
+  color: var(--accent);
+}
+:root[data-theme='dark'] .auth-shell .auth-card .primary .auth-go {
+  color: currentColor;
+}
+:root .auth-shell .auth-spin {
+  width: 16px;
+  height: 16px;
+  animation: auth-spin 0.8s linear infinite;
+}
+:root .auth-shell .auth-spin circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 40 60;
+}
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .auth-shell .auth-spin {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Social: "or" between the provider button and the password form. */
+:root .auth-shell .auth-card .or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 22px 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .auth-shell .auth-card .or::before,
+:root .auth-shell .auth-card .or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Errors: under the form, down colour. */
+:root .auth-shell .auth-card .ui-error {
+  margin-top: var(--space-4);
+  color: var(--down);
+}
+
+/* Links: teal, 500. */
+:root .auth-shell .auth-card :is(.links, .alt) a,
+:root .auth-shell .auth-card a.link,
+:root .auth-shell .auth-card .auth-forgot,
+:root .auth-shell .auth-card .auth-foot a {
+  color: var(--text-link);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+:root .auth-shell .auth-card :is(.links, .alt) a:hover,
+:root .auth-shell .auth-card a.link:hover,
+:root .auth-shell .auth-card .auth-forgot:hover,
+:root .auth-shell .auth-card .auth-foot a:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+:root .auth-shell .auth-card a:focus-visible {
+  transform: scale(var(--focus-scale-btn));
+}
+:root .auth-shell .auth-card .links {
+  margin-top: 18px;
+}
+:root .auth-shell .auth-card .links:empty {
+  display: none;
+}
+
+/* Footer line under a hairline: "Locked out? Reset it from the host. How". */
+:root .auth-shell .auth-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: 28px;
+  padding-top: 18px;
+  box-shadow: inset 0 1px 0 var(--border);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .auth-shell .auth-foot a {
+  font-size: var(--text-12);
+}
+
+/* ── Reset help (wide card). */
+:root .auth-shell.wide .auth-card .back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 22px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+:root .auth-shell.wide .auth-card .back-top:hover {
+  color: var(--text-primary);
+}
+:root .auth-shell.wide .auth-card .sub {
+  max-width: 600px;
+  margin: var(--space-2) 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+/* Steps: one white card, numbered frost circles linked by a vertical line. */
+:root .auth-shell.wide .auth-card ol {
+  counter-reset: auth-step;
+  list-style: none;
+  display: block;
+  margin: 28px 0 0;
+  padding: var(--space-6) var(--space-6) var(--space-6) 22px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .auth-shell.wide .auth-card ol li {
+  counter-increment: auth-step;
+  position: relative;
+  padding: 3px 0 22px 42px;
+  color: var(--text-primary);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+:root .auth-shell.wide .auth-card ol li:last-child {
+  padding-bottom: 0;
+}
+:root .auth-shell.wide .auth-card ol li::before {
+  content: counter(auth-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--channel-1-bg);
+  color: var(--channel-1);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+:root .auth-shell.wide .auth-card ol li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 32px;
+  bottom: 0;
+  left: 13px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--channel-1-bg);
+}
+:root .auth-shell.wide .auth-card ol li .cmd {
+  margin-top: var(--space-3);
+}
+
+/* Code block: Abyss in both themes, muted $ prompt, one mono line that scrolls under a right
+   fade, Copy button (the command itself stays click to copy too). */
+:root .auth-shell .auth-card .cmd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 6px 0 14px;
+  border-radius: 12px;
+  background: var(--bg-band);
+  color: var(--text-on-band);
+  overflow: hidden;
+}
+:root .auth-shell .auth-card .cmd-ps {
+  flex: none;
+  color: var(--text-on-band-muted);
+  opacity: 0.7;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .auth-shell .auth-card .cmd code {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  margin: 0;
+  padding: 0 var(--space-6) 0 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-on-band);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 48px;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, #000 88%, transparent);
+}
+:root .auth-shell .auth-card .cmd code::-webkit-scrollbar {
+  display: none;
+}
+:root .auth-shell .auth-card .cmd code:focus-visible {
+  background: color-mix(in srgb, var(--text-on-band) 8%, transparent) !important;
+  color: var(--text-on-band) !important;
+}
+:root .auth-shell .auth-card .cmd code[data-copied] {
+  color: var(--text-on-band-accent);
+}
+:root .auth-shell .auth-card .cmd-copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--text-on-band) 8%, transparent);
+  color: var(--text-on-band-muted);
+  font-size: var(--text-12);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+:root .auth-shell .auth-card .cmd-copy:hover {
+  background: color-mix(in srgb, var(--text-on-band) 14%, transparent);
+  color: var(--text-on-band);
+}
+:root .auth-shell .auth-card .cmd-copy:focus-visible {
+  background: color-mix(in srgb, var(--text-on-band) 16%, transparent) !important;
+  color: var(--text-on-band) !important;
+  transform: scale(var(--focus-scale-btn));
+}
+:root .auth-shell .auth-card .cmd-copy > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+:root .auth-shell .auth-card .cmd-copy .cmd-done,
+:root .auth-shell .auth-card .cmd-copy[data-copied] .cmd-idle {
+  display: none;
+}
+:root .auth-shell .auth-card .cmd-copy[data-copied] .cmd-done {
+  display: inline-flex;
+  color: var(--text-on-band-accent);
+}
+
+/* Other cases: small caps heading, one white card per case. */
+:root .auth-shell.wide .auth-card h2 {
+  margin: 30px 0 var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-11);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+:root .auth-shell.wide .auth-card dl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+:root .auth-shell.wide .auth-card .case {
+  padding: var(--space-4) var(--space-4) var(--space-4) 18px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .auth-shell.wide .auth-card .case dt {
+  margin: 0 0 var(--space-3);
+}
+:root .auth-shell.wide .auth-card .case dt .q {
+  display: block;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+:root .auth-shell.wide .auth-card .case dt .x {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+:root .auth-shell.wide .auth-card .case dd {
+  margin: 0;
+}
+
+/* Notes: a sunken box, one row per note with its icon; env vars in mono. */
+:root .auth-shell.wide .auth-card .notes {
+  list-style: none;
+  display: block;
+  margin: 22px 0 0;
+  padding: 6px var(--space-4);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--text-primary) 4.5%, transparent);
+}
+:root .auth-shell.wide .auth-card .notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+:root .auth-shell.wide .auth-card .notes li + li {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+:root .auth-shell.wide .auth-card .note-ico {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+  color: var(--text-link);
+}
+:root .auth-shell.wide .auth-card .env {
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+
+/* Bottom: secondary button back to sign in. */
+:root .auth-shell.wide .auth-card a.back-bottom {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  margin-top: var(--space-6);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+}
+:root .auth-shell.wide .auth-card a.back-bottom:hover {
+  background: var(--bg-subtle);
+}

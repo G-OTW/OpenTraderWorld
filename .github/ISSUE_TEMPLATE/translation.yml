@@ -1,0 +1,46 @@
+name: 🌍 Translation
+description: Report a wrong or missing translation, or offer to add a language
+title: "[Translation] "
+labels: ["translation"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Français
+        - Deutsch
+        - Español
+        - Italiano
+        - Português
+        - 中文
+        - A new language
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is it?
+      options:
+        - In the app
+        - In the documentation
+        - In a README
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or screen
+      placeholder: e.g. Journal → Add trade, or a docs link
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: Copy it, or paste a screenshot.
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Better text
+      description: For a new language, tell us which one and how much you can translate.
+    validations:
+      required: true
