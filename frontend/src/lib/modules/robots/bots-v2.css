@@ -1,0 +1,351 @@
+/* Trading Bots, design V2 shared pieces (BOTS.md §2). Every rule sits under
+   :root. Tokens only; numbers mono tabular; focus is a fill plus a slight scale
+   (otw-tokens.css). */
+
+/* ── Chips: mono 11/500, radius 5. Up/down always carry a sign or an arrow in the text. */
+:root .bchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 19px;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+:root .bchip.up {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .bchip.down {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .bchip.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .bchip.mint {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+/* State chip on the band: a mint tint and the dot in front. */
+:root .bchip.tint {
+  background: color-mix(in srgb, var(--text-on-band-accent) 16%, transparent);
+  color: var(--text-on-band-accent);
+}
+
+/* ── Widget: surface, radius 14, 46px header, ring instead of a border. */
+:root .bw {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .bw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 46px;
+  padding: 0 var(--space-4);
+}
+:root .bw-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+:root .bw-meta {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* ── KPI band: one surface, cells split by 1px hairlines. */
+:root .bkpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .bkpi {
+  min-width: 0;
+  padding: 14px var(--space-4);
+  box-shadow: inset -1px 0 0 var(--border-subtle);
+}
+:root .bkpi-label {
+  margin: 0 0 var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .bkpi-value {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-22, 22px);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+:root .bkpi-sub {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* ── Tables: 44px rows, mono numbers right-aligned, grouped headers in --text-link. */
+:root table.btbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-13);
+}
+:root table.btbl th {
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  white-space: nowrap;
+}
+:root table.btbl th.grp {
+  padding-bottom: 0;
+  color: var(--text-link);
+}
+:root table.btbl td {
+  height: 44px;
+  padding: 0 var(--space-4);
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+:root table.btbl tbody tr:last-child td {
+  box-shadow: none;
+}
+:root table.btbl tbody tr:hover td {
+  background: var(--bg-subtle);
+}
+:root table.btbl .r {
+  text-align: right;
+}
+:root table.btbl .n {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root table.btbl .split {
+  box-shadow: inset 1px 0 0 var(--border-subtle);
+}
+
+/* ── Footnote under every bot tab: info icon, muted 12px. */
+:root .bnote {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 900px;
+  padding: var(--space-3) var(--space-1) 0;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .bnote > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* ── Buttons on the dark band: the raised band ground; the danger one a dark red tint. */
+:root .bband .btn,
+:root .bband .ibtn.ibtn {
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-band-raised);
+  color: var(--text-on-band);
+  box-shadow: none;
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .bband .btn:hover:not(:disabled),
+:root .bband .ibtn:hover {
+  background: color-mix(in srgb, var(--bg-band-raised) 80%, var(--text-on-band));
+}
+:root .bband .btn.danger {
+  background: var(--down-bg);
+  color: color-mix(in srgb, var(--down) 60%, var(--text-on-band));
+}
+:root .bband .btn.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--down-bg) 80%, var(--down));
+}
+:root .bband .btn.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+/* Soft danger on a surface (Stop and flatten). */
+:root .btn.danger.soft {
+  border: none;
+  background: var(--down-bg);
+  color: var(--down);
+  box-shadow: none;
+}
+
+/* ── Field with focus C (BOTS.md §2.7): one filled block, no frame; on focus the whole block
+   takes --field-bg-focus, the icon and the separator follow. `.bfield.dark` is the hero band
+   variant (the band scope points the field tokens at the raised band ground). */
+:root .bfield {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  transition: background-color 0.12s ease, scale 0.12s ease;
+}
+:root .bfield :is(input, select) {
+  min-width: 0;
+  border: none !important;
+  outline: none;
+  background: transparent !important;
+  color: var(--text-primary);
+  font: inherit;
+  caret-color: var(--field-accent);
+}
+:root .bfield:focus-within {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .bfield:focus-within :is(svg, .bfield-icon) {
+  color: var(--field-accent);
+}
+:root .bfield .bfield-sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 8px 0;
+  background: var(--border-subtle);
+}
+:root .bfield:focus-within .bfield-sep {
+  background: var(--field-sep-focus);
+}
+:root .bfield.dark {
+  --field-bg: var(--bg-band-raised);
+  --field-bg-focus: color-mix(in srgb, var(--text-on-band-accent) 14%, var(--bg-band-raised));
+  --field-sep-focus: var(--border-band);
+  --field-accent: var(--text-on-band-accent);
+  color: var(--text-on-band-muted);
+}
+:root .bfield.dark :is(input, select) {
+  color: var(--text-on-band);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .bfield:focus-within {
+    scale: none;
+  }
+}
+
+/* ── Pickers as fields (focus C): a Select or DatePicker inside `.bfields` reads as one filled
+   block, no frame; open or focused it takes the focus fill. `.bfields.dark` on the band. */
+:root .bfields .trigger {
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color 0.12s ease, scale 0.12s ease;
+}
+:root .bfields .trigger > svg {
+  color: var(--text-muted);
+}
+:root .bfields .trigger:hover {
+  background: var(--field-bg);
+}
+:root .bfields .trigger[aria-expanded='true'],
+:root .bfields .trigger:focus-visible {
+  border: none;
+  background: var(--field-bg-focus) !important;
+  scale: var(--focus-scale);
+}
+:root .bfields .trigger[aria-expanded='true'] > svg,
+:root .bfields .trigger:focus-visible > svg {
+  color: var(--field-accent);
+}
+:root .bfields .trigger.placeholder .lbl {
+  color: var(--text-muted);
+}
+:root .bfields.dark {
+  --field-bg: var(--bg-band-raised);
+  --field-bg-focus: color-mix(in srgb, var(--text-on-band-accent) 14%, var(--bg-band-raised));
+  --field-accent: var(--text-on-band-accent);
+}
+:root .bfields.dark .trigger {
+  color: var(--text-on-band);
+}
+:root .bfields.dark .trigger > svg,
+:root .bfields.dark .trigger.placeholder .lbl {
+  color: var(--text-on-band-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .bfields .trigger {
+    scale: none !important;
+  }
+}
+
+/* ── Table.svelte inside `.btable`: sentence-case 11.5 headers, 44px rows on the subtle line,
+   mono numbers, the sort arrow in --text-link. */
+:root .btable thead th {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: none;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .btable tbody td {
+  height: 44px;
+  padding: 0 var(--space-4);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-size: var(--text-13);
+}
+:root .btable tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .btable tbody tr:hover td {
+  background: var(--bg-subtle);
+}
+:root .btable tbody td.num {
+  font-size: 12.5px;
+}
+:root .btable .arrow.active {
+  color: var(--text-link);
+}
+:root .btable .badges {
+  flex-wrap: nowrap;
+}

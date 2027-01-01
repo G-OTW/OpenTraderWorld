@@ -1,0 +1,461 @@
+/* Lab, design V2. Blocks on the surface with the ring (no hairline), filled fields with the
+   focus fill and a slight scale, mono tabular numbers, tinted chips. Every rule sits under
+   :root .lab-module, shared by the Lab pages and their components. */
+
+:root .lab-module > .page-header {
+  margin-bottom: 0;
+}
+
+/* ── Blocks standing on the page ground. */
+:root .lab-module .lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .lab-module .lab-card > h2,
+:root .lab-module .lab-card > header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+:root .lab-module .lab-card > header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+:root .lab-module .lab-card > header > :first-child {
+  margin-right: auto;
+}
+
+/* ── Toolbar band: search, filters, the primary action. */
+:root .lab-module .lab-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+:root .lab-module .lab-card.lab-bar {
+  padding: var(--space-2) var(--space-3);
+}
+/* A card that is a list: rows sit edge to edge, split by hairlines. */
+:root .lab-module .lab-card.lab-list {
+  gap: 0;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+}
+
+/* ── Filled fields (the list search, generated parameters), focus = fill + slight scale. */
+:root .lab-module .lab-search {
+  flex: 1 1 200px;
+}
+:root .lab-module :is(.lab-search, .lab-field) {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .lab-module :is(.lab-search, .lab-field):focus {
+  outline: none;
+  box-shadow: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+/* Numbers in a generated parameter field: mono tabular (`font: inherit` above resets it). */
+:root .lab-module .lab-field.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* Shared pickers and the agent composer on a page: the same filled block, no frame. A dialog
+   keeps the shared modal field layer (components.css). */
+:root .lab-module :is(.dd .trigger, .ms-toggle):not(:where(.modal *)) {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .lab-module :is(.dd .trigger, .ms-toggle):not(:where(.modal *)):is([aria-expanded='true'], :focus-visible) {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .lab-module .composer textarea {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  caret-color: var(--field-accent);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .lab-module .composer textarea:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .lab-module .composer textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── Chips: tags, codes, tickers. */
+:root .lab-module .lab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+:root .lab-module .lab-chip.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .lab-module .lab-chip.bad {
+  background: var(--down-bg);
+  color: var(--down);
+}
+
+/* ── Quiet icon buttons. */
+:root .lab-module .lab-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .lab-module .lab-ico:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--text-link);
+}
+:root .lab-module .lab-ico.del:hover:not(:disabled) {
+  color: var(--down);
+}
+:root .lab-module .lab-ico:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .lab-module .lab-ico:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── Figures. */
+:root .lab-module .lab-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .lab-module .lab-muted {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* ── The Quant Tools dataset checklist, reused as is: its picked datasets as removable chips. */
+:root .lab-module .qt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+:root .lab-module .qt-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 26px;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--bg-selected);
+  color: var(--text-link);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .lab-module .qt-pick button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+:root .lab-module .qt-pick button:hover {
+  background: var(--bg-subtle);
+}
+:root .lab-module .qt-pick button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+
+/* ── Rendered markdown (the report), escaped by the agent module's renderer. */
+:root .lab-module .lab-md {
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+:root .lab-module .lab-md :is(h1, h2, h3, h4, h5, h6) {
+  margin: var(--space-4) 0 var(--space-2);
+  font-weight: var(--weight-semibold);
+}
+:root .lab-module .lab-md > :first-child {
+  margin-top: 0;
+}
+:root .lab-module .lab-md :is(p, ul, ol, blockquote) {
+  margin: 0 0 var(--space-3);
+}
+:root .lab-module .lab-md :is(ul, ol) {
+  padding-left: var(--space-5);
+  list-style: revert;
+}
+:root .lab-module .lab-md li + li {
+  margin-top: var(--space-1);
+}
+:root .lab-module .lab-md blockquote {
+  padding-left: var(--space-3);
+  box-shadow: inset 3px 0 0 var(--border);
+  color: var(--text-muted);
+}
+:root .lab-module .lab-md code {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+:root .lab-module .lab-md pre {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  overflow-x: auto;
+}
+:root .lab-module .lab-md pre code {
+  padding: 0;
+  background: none;
+}
+:root .lab-module .lab-md a {
+  color: var(--text-link);
+}
+:root .lab-module .lab-md .md-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 var(--space-3);
+}
+:root .lab-module .lab-md .md-table {
+  border-collapse: collapse;
+  font-size: var(--text-13);
+  font-variant-numeric: tabular-nums;
+}
+:root .lab-module .lab-md .md-table :is(th, td) {
+  padding: var(--space-1) var(--space-2);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  text-align: left;
+}
+/* A cell breaks between words, never inside one: a wide table scrolls in its box instead. */
+:root .lab-module .lab-md .md-table :is(th, td) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+/* A figure column: its cells in mono tabular, right aligned; its header stays in the text
+   face, aligned with its figures. */
+:root .lab-module .lab-md .md-table :is(th, td).num {
+  text-align: right;
+}
+:root .lab-module .lab-md .md-table td.num {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .lab-module .lab-md .md-table th {
+  font-family: var(--font-sans);
+}
+:root .lab-module .lab-md hr {
+  height: 1px;
+  margin: var(--space-3) 0;
+  border: none;
+  background: var(--border);
+}
+/* A citation: its number, opening the cited run, piece or table. */
+:root .lab-module .lab-cite button {
+  min-width: 1.4em;
+  margin: 0 1px;
+  padding: 0 var(--space-1);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-selected);
+  color: var(--text-link);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .lab-module .lab-cite button:hover {
+  background: var(--bg-subtle);
+}
+:root .lab-module .lab-cite button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+
+/* ── The Editor's database view and notes, embedded in a Lab card with the Editor's own V2
+   layer (editor-v2.css, under .editor-module). The page frame of that layer is dropped: the
+   Lab card is the frame, so no page padding, no centred column, no 25vh tail (the Normal
+   width keeps its cap, aligned left). */
+:root .lab-module .editor-module.editor-module.lab-embed {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  background: none;
+}
+:root .lab-module .editor-module.editor-module.lab-embed .db {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+:root .lab-module .editor-module.editor-module.lab-embed .db .width-toggle {
+  display: none;
+}
+
+/* The study's Notes page in the Agent tab's side column: the Editor's page scale (16 px text,
+   28 px titles) is made for a full page, so it steps down to the column. */
+:root .lab-module .editor-module.editor-module.lab-notes .prose .tiptap {
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+:root .lab-module .editor-module.editor-module.lab-notes .prose .tiptap :is(p, ul, ol, blockquote, pre) {
+  margin-bottom: var(--space-2);
+}
+:root .lab-module .editor-module.editor-module.lab-notes .prose .tiptap h1 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-16);
+  letter-spacing: 0;
+}
+:root .lab-module .editor-module.editor-module.lab-notes .prose .tiptap h2 {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--text-14);
+  letter-spacing: 0;
+}
+:root .lab-module .editor-module.editor-module.lab-notes .prose .tiptap h3 {
+  margin: var(--space-1) 0 var(--space-1);
+  font-size: var(--text-13);
+  letter-spacing: 0;
+}
+:root .lab-module .editor-module.editor-module.lab-notes .prose .tiptap :is(h1, h2, h3):not(:first-child) {
+  margin-top: var(--space-4);
+}
+:root .lab-module .editor-module.editor-module.lab-notes .prose .tiptap :is(code, pre) {
+  font-size: var(--text-12);
+}
+
+/* ── The user's own words in an agent feed (the goal, a message): a sunken bubble with a
+   caption, apart from the agent's turns at a glance. */
+:root .lab-module .lab-user {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+:root .lab-module .lab-user .who {
+  color: var(--text-muted);
+  font-size: var(--text-11);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+:root .lab-module .lab-user .msg.user {
+  border-left: none;
+  padding-left: 0;
+}
+:root .lab-module .lab-user .msg.user .bubble {
+  padding: var(--space-3) var(--space-4);
+  border-radius: 4px var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  background: var(--bg-selected);
+  color: var(--text-primary);
+}
+:root .lab-module .lab-user.pending .msg.user .bubble {
+  opacity: 0.7;
+}
+
+/* ── Horizontal scroll cue (scrollCue.js): a fade on the edge that hides more columns. */
+:root .lab-module .lab-hscroll {
+  position: relative;
+  min-width: 0;
+}
+:root .lab-module .lab-hscroll::before,
+:root .lab-module .lab-hscroll::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: var(--space-8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) ease;
+}
+:root .lab-module .lab-hscroll::before {
+  left: var(--cue-left, 0px);
+  background: linear-gradient(to left, transparent, var(--cue-bg, var(--bg-surface)));
+}
+:root .lab-module .lab-hscroll::after {
+  right: 0;
+  background: linear-gradient(to right, transparent, var(--cue-bg, var(--bg-surface)));
+}
+:root .lab-module .lab-hscroll.lab-more-left::before,
+:root .lab-module .lab-hscroll.lab-more-right::after {
+  opacity: 1;
+}
+/* In a dialog the fade ends on the dialog's own ground. */
+:root .lab-module .modal .lab-hscroll {
+  --cue-bg: var(--surface-raised);
+}
+
+@media (max-width: 767px), (hover: none) {
+  :root .lab-module .lab-ico {
+    width: 44px;
+    height: 44px;
+  }
+  :root .lab-module :is(.lab-search, .lab-field) {
+    min-height: 44px;
+  }
+}

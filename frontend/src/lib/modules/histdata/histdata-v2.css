@@ -1,0 +1,1195 @@
+/* Historical data, design V2 shared pieces (DATA.md §2). Every rule sits under
+   :root .histdata-module. Tokens only; numbers and tickers mono tabular; focus is a fill plus a slight scale,
+   never an outline, a border or a halo. Doubled module class where a component's scoped rule
+   has the same weight otherwise. */
+
+/* ── Module frame: 12px padding and gaps. */
+:root .histdata-module.histdata-module {
+  padding: var(--space-3);
+  gap: var(--space-3);
+  color: var(--text-primary);
+}
+:root .histdata-module .content {
+  gap: var(--space-3);
+}
+
+/* ── Header: 22/600 title, the views as the segmented control right after it, Connectors as a
+   36px ring button at the right. */
+:root .histdata-module.histdata-module > header {
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+:root .histdata-module > header h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-22, 22px);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .histdata-module > header .tabs.seg {
+  align-self: center;
+  margin-left: 6px;
+}
+:root .histdata-module > header .tabs.seg button:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+:root .histdata-module > header .broker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .histdata-module > header .broker:hover {
+  background: var(--bg-subtle);
+}
+:root .histdata-module > header .broker:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+
+/* ── Surfaces: one card per block, ring instead of a border, radius 14. */
+:root .histdata-module .card {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .histdata-module .card h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14, 14px);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+/* ── Download band (DATA.md §2.3): the dark green surface, 18px radius, the band shadow.
+   Icon tile and title on top. */
+:root .histdata-module .card.dlband {
+  gap: var(--space-4);
+  padding: var(--space-5) 22px 22px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-band);
+  color: var(--text-on-band);
+  box-shadow: var(--shadow-band);
+}
+:root .histdata-module .dlband .band-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+:root .histdata-module .dlband .band-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--bg-band-raised);
+  color: var(--text-on-band-accent);
+}
+:root .histdata-module .dlband h2 {
+  color: var(--text-on-band);
+  font-size: var(--text-16, 16px);
+  font-weight: var(--weight-semibold);
+}
+
+/* Band text: labels 11.5/500 muted on the band, hints 11.5, the (i) and (?) glyphs muted. */
+:root .histdata-module .dlband .dl :is(.row > label, .row > .field, .optfields > label, .optfields > .field) {
+  gap: 6px;
+  color: var(--text-on-band-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+}
+:root .histdata-module .dlband .dl :is(.lbl, .optlbl) {
+  gap: 5px;
+  color: var(--text-on-band-muted);
+  font-size: 11.5px;
+}
+:root .histdata-module .dlband .dl .hint {
+  color: var(--text-on-band-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+}
+:root .histdata-module .dlband .dl :is(.infobtn, .symhelp) {
+  color: var(--text-on-band-muted);
+}
+:root .histdata-module .dlband .dl :is(.infobtn, .symhelp):hover,
+:root .histdata-module .dlband .dl .infobtn.on {
+  color: var(--text-on-band);
+}
+:root .histdata-module .dlband .dl .ready {
+  color: var(--text-on-band-muted);
+  font-weight: var(--weight-regular);
+}
+:root .histdata-module .dlband .dl .occ {
+  color: var(--text-on-band-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+}
+/* The composed contract symbol is a ticker: mono, mint. The hint before it stays in UI type. */
+:root .histdata-module .dlband .dl .occ.ok {
+  color: var(--text-on-band-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+/* Warnings and the cost line on the band: amber reads on the dark ground in both themes. */
+:root .histdata-module .dlband .dl .warn,
+:root .histdata-module .dlband .dl .cost.over {
+  color: var(--channel-2);
+  font-size: var(--text-12);
+}
+:root .histdata-module .dlband .dl .cost {
+  color: var(--text-on-band-muted);
+  font-size: var(--text-12);
+}
+:root .histdata-module .dlband .dl .linkbtn {
+  color: var(--text-on-band-accent);
+}
+:root .histdata-module .dlband .dl .ui-error {
+  color: color-mix(in srgb, var(--down) 55%, var(--text-on-band));
+}
+
+/* Dark fields: 38px blocks on the raised band ground, no frame; on focus (or open) the whole
+   block takes the mint share of the ground and scales slightly (focus C). Connector picker,
+   asset type, timeframes, ticker, dates, times and the option builder. */
+:root .histdata-module .dlband .dl :is(.picker > .trigger, .dd > .trigger, .ms-toggle, input:not(.menu-search, [type='checkbox'], [type='radio'])) {
+  box-sizing: border-box;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  outline: none;
+  background: var(--bg-band-raised);
+  color: var(--text-on-band);
+  box-shadow: none;
+  font-size: var(--text-13);
+  color-scheme: dark;
+  caret-color: var(--text-on-band-accent);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .histdata-module .dlband .dl :is(.picker > .trigger, .dd > .trigger, .ms-toggle):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text-on-band) 6%, var(--bg-band-raised));
+}
+:root .histdata-module .dlband .dl :is(.picker > .trigger, .dd > .trigger, .ms-toggle)[aria-expanded='true'],
+:root .histdata-module .dlband .dl .picker:has(> .menu) > .trigger,
+:root .histdata-module .dlband .dl :is(.picker > .trigger, .dd > .trigger, .ms-toggle):focus-visible,
+:root .histdata-module .dlband .dl input:not(.menu-search, [type='checkbox'], [type='radio']):focus {
+  border: none;
+  outline: none;
+  /* The global V2 focus fill (theme/components.css) reads these two tokens: on the band the
+     focus is the mint share of the band ground, with the band ink (same pair as Options). */
+  --focus-bg: color-mix(in srgb, var(--text-on-band-accent) 14%, var(--bg-band-raised));
+  --text-primary: var(--text-on-band);
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale);
+}
+:root .histdata-module .dlband .dl :is(.dd > .trigger, .ms-toggle):disabled {
+  opacity: 0.55;
+  background: var(--bg-band-raised);
+}
+:root .histdata-module .dlband .dl :is(.trigger, .ms-toggle) :is(.caret, svg),
+:root .histdata-module .dlband .dl :is(.cprov, .trigger.placeholder .lbl, .cname.placeholder) {
+  color: var(--text-on-band-muted);
+}
+:root .histdata-module .dlband .dl :is(.trigger, .ms-toggle)[aria-expanded='true'] :is(.caret, svg),
+:root .histdata-module .dlband .dl .picker:has(> .menu) > .trigger .caret {
+  color: var(--text-on-band-accent);
+}
+:root .histdata-module .dlband .dl input::placeholder {
+  color: color-mix(in srgb, var(--text-on-band-muted) 62%, var(--bg-band-raised));
+}
+/* Ticker, dates and times are figures: mono 12.5. */
+:root .histdata-module .dlband .dl :is(.sugg input, .dt input, .oa input) {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .histdata-module .dlband .dl .dt {
+  gap: 6px;
+}
+
+/* Download: the mint button on the band. */
+:root .histdata-module .dlband .dl .actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .histdata-module .dlband .dl .actions button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text-on-band));
+}
+:root .histdata-module .dlband .dl .actions button:focus-visible {
+  outline: none;
+  --focus-bg: color-mix(in srgb, var(--accent) 88%, var(--text-on-band));
+  --text-primary: var(--accent-fg);
+  scale: var(--focus-scale-btn);
+}
+:root .histdata-module .dlband .dl .actions button:disabled {
+  opacity: 0.5;
+}
+
+/* ── Status chips (DATA.md §2.4): mono 11/500, radius 5, no frame. Complete / done up-soft,
+   empty / partial / waiting alert-soft, error down-soft, running mint, the rest neutral. */
+:root .histdata-module :is(.badge, .st)[data-st] {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+  white-space: nowrap;
+  justify-self: start;
+  width: fit-content;
+}
+:root .histdata-module :is(.badge, .st):is([data-st='done'], [data-st='complete']) {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .histdata-module :is(.badge, .st):is([data-st='empty'], [data-st='partial'], [data-st='waiting']) {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .histdata-module :is(.badge, .st)[data-st='error'] {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .histdata-module .badge[data-st='running'] {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .histdata-module :is(.broker, .tabs.seg button, .dlband .dl .actions button, .dlband .dl input, .dlband .dl .trigger, .dlband .dl .ms-toggle) {
+    scale: none !important;
+  }
+}
+@media (max-width: 767px) {
+  :root .histdata-module > header .broker {
+    min-height: 44px;
+  }
+}
+
+/* ══ Step 1: Download (band layout + jobs) ══════════════════════════════════════════════ */
+
+/* Band layout: connector 260, asset type 170, timeframes 150 on the first line; ticker, From,
+   To and Download on the second; warnings, error and cost under both. The form becomes a
+   two-column grid so Download joins the ticker line without moving in the markup. */
+:root .histdata-module .dlband .dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-3);
+  row-gap: 14px;
+}
+:root .histdata-module .dlband .dl > * {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+:root .histdata-module .dlband .dl > .row {
+  gap: var(--space-3);
+}
+:root .histdata-module .dlband .dl > .row:nth-of-type(2) {
+  grid-row: 2;
+  grid-column: 1;
+  align-items: flex-start;
+}
+:root .histdata-module .dlband .dl > .actions {
+  grid-row: 2;
+  grid-column: 2;
+  align-self: start;
+  /* The label line of the fields beside it: 11.5px text plus its 6px gap. */
+  padding-top: 22px;
+}
+:root .histdata-module .dlband .dl > .row:first-of-type > .field:first-child {
+  flex: 0 0 260px;
+  min-width: 0;
+}
+:root .histdata-module .dlband .dl .picker > .trigger {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+:root .histdata-module .dlband .dl > .row:first-of-type > .field.sel:nth-child(2) {
+  width: 170px;
+}
+:root .histdata-module .dlband .dl > .row:first-of-type > .field.sel:nth-child(3) {
+  width: 150px;
+}
+:root .histdata-module .dlband .dl .grow {
+  flex: 1 1 320px;
+}
+:root .histdata-module .dlband .dl .sugg input {
+  width: 100%;
+}
+:root .histdata-module .dlband .dl .dt input[type='date'] {
+  width: 138px;
+}
+:root .histdata-module .dlband .dl .dt input[type='time'] {
+  width: 92px;
+}
+
+/* ── Jobs: one surface. Title and filters on one 46px header line, a hairline under it,
+   the batch line and the jobs edge to edge. */
+:root .histdata-module .card.jobs-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+:root .histdata-module .jobs-card > h2 {
+  padding: 0 var(--space-4);
+}
+:root .histdata-module .jobs-card > .filters {
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 46px;
+  margin: 0;
+  padding: 7px var(--space-4);
+}
+:root .histdata-module .jobs-card > .jobs {
+  grid-column: 1 / -1;
+  gap: 0;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+/* Filters as filled fields (focus C): no frame, the sunken ground, fill + slight scale. */
+:root .histdata-module .jobs-card .filters > .dd {
+  width: auto;
+  min-width: 124px;
+}
+:root .histdata-module .jobs-card .filters :is(.dd > .trigger, input.tk) {
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  outline: none;
+  background: var(--field-bg);
+  color: var(--text-primary);
+  box-shadow: none;
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .histdata-module .jobs-card .filters input.tk {
+  width: 170px;
+}
+:root .histdata-module .jobs-card .filters .dd > .trigger:hover {
+  background: var(--field-bg);
+}
+:root .histdata-module .jobs-card .filters .dd > .trigger[aria-expanded='true'],
+:root .histdata-module .jobs-card .filters .dd > .trigger:focus-visible,
+:root .histdata-module .jobs-card .filters input.tk:focus {
+  border: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .histdata-module .jobs-card .filters .count {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+:root .histdata-module .jobs-card .filters > .btn {
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  box-shadow: none;
+  font-size: var(--text-13);
+}
+:root .histdata-module .jobs-card .filters > .btn:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .histdata-module .jobs-card .empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .histdata-module .jobs-card .sentinel {
+  padding: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* Batch line: icon, "Batch:" in 600, the figure mono, a 4px bar (down-soft track when a job
+   of the batch failed), cancel batch at the right. */
+:root .histdata-module .jobs-card .batch {
+  min-height: 50px;
+  gap: 10px;
+  padding: 0 var(--space-4) 0 18px;
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .histdata-module .jobs-card .batch > svg {
+  color: var(--text-link);
+}
+:root .histdata-module .jobs-card .btxt {
+  gap: 6px;
+  white-space: nowrap;
+}
+:root .histdata-module .jobs-card .blead {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .histdata-module .jobs-card .bfig {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .histdata-module .jobs-card .bwait {
+  color: var(--warn);
+}
+:root .histdata-module .jobs-card .bbar {
+  flex: 0 1 360px;
+  height: 4px;
+  min-width: 60px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+}
+:root .histdata-module .jobs-card .batch.failing .bbar {
+  background: var(--down-bg);
+}
+:root .histdata-module .jobs-card .bfill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--up);
+  transition: width 0.3s ease;
+}
+
+/* One block per job (DATA.md §5 keeps the card per job): on hairlines inside the surface,
+   no frame, no side rail; the status lives in the chip, the bar and the % carry its tone. */
+:root .histdata-module .jobs-card .job {
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-3) 18px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .histdata-module .jobs-card .job::before {
+  content: none;
+}
+:root .histdata-module .jobs-card .job:hover {
+  background: var(--bg-subtle);
+}
+:root .histdata-module .jobs-card .job .head {
+  gap: 10px;
+}
+:root .histdata-module .jobs-card .job .sym {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .histdata-module .jobs-card .job .badge[data-st] {
+  text-transform: uppercase;
+}
+:root .histdata-module .jobs-card .job .tags {
+  gap: 4px;
+}
+:root .histdata-module .jobs-card .job .tag {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 19px;
+}
+/* Job actions (view chart, cancel, restart): 30px ring buttons. */
+:root .histdata-module .jobs-card .job .head > .btn {
+  height: 30px;
+  gap: 6px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .histdata-module .jobs-card .job .head > .btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .histdata-module .jobs-card .job .head > .btn + .btn {
+  margin-left: 0;
+}
+/* Progress: 4px rounded track, the fill in the status tone; a failed job's track down-soft. */
+:root .histdata-module .jobs-card .job .bar {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+}
+:root .histdata-module .jobs-card .job .fill {
+  border-radius: inherit;
+  background: var(--text-link);
+}
+:root .histdata-module .jobs-card .job[data-st='done'] .fill {
+  background: var(--up);
+}
+:root .histdata-module .jobs-card .job:is([data-st='partial'], [data-st='waiting']) .fill {
+  background: var(--channel-2);
+}
+:root .histdata-module .jobs-card .job[data-st='error'] .bar {
+  background: var(--down-bg);
+}
+:root .histdata-module .jobs-card .job[data-st='error'] .fill {
+  background: var(--down);
+}
+:root .histdata-module .jobs-card .job:is([data-st='queued'], [data-st='cancelling'], [data-st='cancelled']) .fill {
+  background: var(--text-muted);
+}
+/* Bars · chunks and the % as plain mono figures (no box). */
+:root .histdata-module .jobs-card .job .sub {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .histdata-module .jobs-card .job .sub .stat {
+  display: inline;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .histdata-module .jobs-card .job .pctval {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .histdata-module .jobs-card .job[data-st='done'] .pctval {
+  color: var(--up);
+}
+:root .histdata-module .jobs-card .job[data-st='error'] .pctval {
+  color: var(--down);
+}
+/* Waiting countdown and error text: soft tinted lines, no frame; the error still copies on
+   click and shows in full on hover. */
+:root .histdata-module .jobs-card .job :is(.wait, .err) {
+  gap: 6px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-12);
+}
+:root .histdata-module .jobs-card .job .wait {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .histdata-module .jobs-card .job .err {
+  background: var(--down-bg);
+  color: var(--down);
+}
+
+@media (max-width: 1100px) {
+  :root .histdata-module .dlband .dl > .row:nth-of-type(2),
+  :root .histdata-module .dlband .dl > .actions {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  :root .histdata-module .dlband .dl > .actions {
+    padding-top: 0;
+  }
+  :root .histdata-module .card.jobs-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .histdata-module .jobs-card > h2 {
+    padding-top: var(--space-3);
+  }
+  :root .histdata-module .jobs-card > .filters {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 767px) {
+  /* Same weight as the desktop width rules above (.field.sel:nth-child), later in the file. */
+  :root .histdata-module .dlband .dl > .row:first-of-type > .field.field:nth-child(n) {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  :root .histdata-module .dlband .dl > .row:nth-of-type(2) > label {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  :root .histdata-module .dlband .dl .dt input[type='date'] {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+  :root .histdata-module .jobs-card .filters :is(.dd, input.tk) {
+    width: calc(50% - 3px);
+    min-width: 0;
+  }
+  :root .histdata-module .jobs-card .bbar {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .histdata-module .jobs-card .filters :is(.dd > .trigger, input.tk) {
+    scale: none !important;
+  }
+}
+
+/* ══ Step 2: Datasets ═══════════════════════════════════════════════════════════════════ */
+
+/* One surface: the filter toolbar with Import, then Reload at the right on the same line
+   (the "Stored datasets" title stays for screen readers only), the table edge to edge. */
+:root .histdata-module .card.ds-card {
+  --ds-sym: 200px;
+  --ds-cols: 56px minmax(0, 150px) minmax(180px, 1fr) 72px 84px 100px 296px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+}
+:root .histdata-module .ds-card > * {
+  grid-column: 1 / -1;
+}
+:root .histdata-module .ds-card > .filters {
+  grid-row: 1;
+  grid-column: 1;
+  gap: 6px;
+  min-height: 56px;
+  margin: 0;
+  padding: 10px 6px 10px var(--space-4);
+}
+:root .histdata-module .ds-card > .card-head {
+  grid-row: 1;
+  grid-column: 2;
+  padding-right: var(--space-4);
+}
+:root .histdata-module .ds-card > .card-head h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+:root .histdata-module .ds-card > .mgr {
+  grid-row: 2;
+  gap: 0;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+
+/* Toolbar: filled fields (focus C, no frame); ticker with its search glyph; Size sort a ring
+   button that turns frost while on; Clear a ghost; count mono; Import and Reload ring buttons. */
+:root .histdata-module .ds-card .filters > .dd {
+  width: auto;
+  min-width: 132px;
+}
+:root .histdata-module .ds-card .filters :is(.dd > .trigger, input.sz),
+:root .histdata-module .ds-card .filters .tkf {
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  outline: none;
+  background: var(--field-bg);
+  color: var(--text-primary);
+  box-shadow: none;
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .histdata-module .ds-card .filters .dd > .trigger:hover {
+  background: var(--field-bg);
+}
+:root .histdata-module .ds-card .filters .tkf {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 170px;
+  color: var(--text-muted);
+}
+:root .histdata-module .ds-card .filters .tkf input.tk {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  box-shadow: none;
+  font: inherit;
+}
+:root .histdata-module .ds-card .filters input.sz {
+  width: 110px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .histdata-module .ds-card .filters .dd > .trigger[aria-expanded='true'],
+:root .histdata-module .ds-card .filters .dd > .trigger:focus-visible,
+:root .histdata-module .ds-card .filters input.sz:focus,
+:root .histdata-module .ds-card .filters .tkf:focus-within {
+  border: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .histdata-module .ds-card .filters .tkf:focus-within > svg {
+  color: var(--field-accent);
+}
+:root .histdata-module .ds-card .filters > :is(.sizesort, .btn),
+:root .histdata-module .ds-card > .card-head .reload {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .histdata-module .ds-card .filters > :is(.sizesort, .btn):hover:not(:disabled),
+:root .histdata-module .ds-card > .card-head .reload:hover {
+  background: var(--bg-subtle);
+}
+:root .histdata-module .ds-card .filters > :is(.sizesort, .btn):focus-visible,
+:root .histdata-module .ds-card > .card-head .reload:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .histdata-module .ds-card .filters > .sizesort.on {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  box-shadow: none;
+}
+/* Clear: a ghost, not a framed button. */
+:root .histdata-module .ds-card .filters > .btn:not(.sizesort, :last-child) {
+  background: transparent;
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+:root .histdata-module .ds-card .filters > .btn:not(.sizesort, :last-child):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .histdata-module .ds-card .filters .count {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+/* Import sits at the right end of the toolbar, next to Reload. */
+:root .histdata-module .ds-card .filters > .btn:last-child {
+  margin-left: auto;
+}
+
+/* Table: a 36px header on the column grid, sunken group rows with their count, then one 48px
+   row per dataset; the ticker sits in the Symbol column beside its first row. */
+:root .histdata-module .ds-card .dshead {
+  display: grid;
+  grid-template-columns: var(--ds-sym) var(--ds-cols);
+  align-items: center;
+  column-gap: var(--space-3);
+  height: 36px;
+  padding-right: var(--space-4);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+}
+:root .histdata-module .ds-card .dshead > :first-child {
+  padding-left: 18px;
+}
+:root .histdata-module .ds-card .dshead .r {
+  text-align: right;
+}
+:root .histdata-module .ds-card .type h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 10px 18px;
+  background: var(--bg-subtle);
+  box-shadow: inset 0 -1px 0 var(--border-subtle), inset 0 1px 0 var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .histdata-module .ds-card .type h3 .gcount {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+:root .histdata-module .ds-card .ticker {
+  display: grid;
+  grid-template-columns: var(--ds-sym) minmax(0, 1fr);
+  column-gap: var(--space-3);
+  margin: 0;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .histdata-module .ds-card .ticker:last-child {
+  box-shadow: none;
+}
+:root .histdata-module .ds-card .tname {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  padding-left: 18px;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .histdata-module .ds-card .sets {
+  gap: 0;
+}
+:root .histdata-module .ds-card .set {
+  grid-template-columns: var(--ds-cols);
+  column-gap: var(--space-3);
+  row-gap: 4px;
+  min-height: 48px;
+  padding: 0 var(--space-4) 0 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--text-13);
+}
+:root .histdata-module .ds-card .set + .set {
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .histdata-module .ds-card .ticker:hover {
+  background: var(--bg-subtle);
+}
+:root .histdata-module .ds-card .set:hover {
+  border: none;
+  background: transparent;
+}
+:root .histdata-module .ds-card .set .tf {
+  justify-self: start;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .histdata-module .ds-card .set .prov {
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .histdata-module .ds-card .set .range {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+:root .histdata-module .ds-card .set .num {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+:root .histdata-module .ds-card .set:hover :is(.prov, .range) {
+  color: inherit;
+}
+:root .histdata-module .ds-card .set .st[data-st] {
+  text-transform: capitalize;
+}
+/* Use in: soft buttons (sunken ground, mint on hover), ⋯ a ghost tile. */
+:root .histdata-module .ds-card .set .acts {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+:root .histdata-module .ds-card .set .go {
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 7px;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .histdata-module .ds-card .set .go:hover {
+  border: none;
+  background: var(--channel-1-bg);
+}
+:root .histdata-module .ds-card .set .go:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .histdata-module .ds-card .set .kebab {
+  width: 30px;
+  height: 30px;
+  margin-left: var(--space-2);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+:root .histdata-module .ds-card .set .kebab:hover,
+:root .histdata-module .ds-card .set .kebab.on {
+  border: none;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .histdata-module .ds-card .set .kebab:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+/* The ⋯ menu: one raised surface, no frame, 32px items, delete in the down colour. */
+:root .histdata-module .ds-card .set .menu {
+  gap: 1px;
+  padding: 6px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-modal);
+}
+:root .histdata-module .ds-card .set .menu button {
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .histdata-module .ds-card .set .menu button:hover {
+  background: var(--bg-sunken);
+}
+:root .histdata-module .ds-card .set .menu button.danger {
+  color: var(--down);
+}
+:root .histdata-module .ds-card .set .menu hr {
+  border-top: 1px solid var(--border-subtle);
+}
+/* Refresh schedule, label and tags: a quiet line under the row, tags as neutral chips. */
+:root .histdata-module .ds-card .set .meta {
+  padding-bottom: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .histdata-module .ds-card .set .meta .rerr {
+  color: var(--down);
+}
+:root .histdata-module .ds-card .set .meta .tag {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 19px;
+}
+:root .histdata-module .ds-card :is(.empty, .export-err) {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .histdata-module .ds-card .export-err {
+  color: var(--down);
+}
+:root .histdata-module .ds-card .sentinel {
+  padding: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* Dataset readout (the shared hover tip, while the datasets list is on screen): dark band
+   ground, mint mono title, labels muted, values mono. */
+:root:root:has(.histdata-module .ds-card .mgr) .tip:has(> ul) {
+  min-width: 240px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-band);
+  box-shadow: var(--shadow-band);
+}
+:root:root:has(.histdata-module .ds-card .mgr) .tip:has(> ul) .ttl {
+  margin-bottom: 4px;
+  color: var(--text-on-band-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+:root:root:has(.histdata-module .ds-card .mgr) .tip:has(> ul) li {
+  gap: var(--space-4);
+  font-size: 11.5px;
+}
+:root:root:has(.histdata-module .ds-card .mgr) .tip:has(> ul) .lab {
+  color: var(--text-on-band-muted);
+}
+:root:root:has(.histdata-module .ds-card .mgr) .tip:has(> ul) .val {
+  color: var(--text-on-band);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+@media (max-width: 1280px) {
+  :root .histdata-module .card.ds-card {
+    --ds-sym: 160px;
+    --ds-cols: 52px minmax(0, 110px) minmax(170px, 1fr) 60px 76px 92px 296px;
+  }
+}
+@media (max-width: 1100px) {
+  :root .histdata-module .card.ds-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .histdata-module .ds-card > .card-head {
+    grid-row: auto;
+    grid-column: 1;
+    justify-content: flex-end;
+    padding: 0 var(--space-4) var(--space-3);
+  }
+  :root .histdata-module .ds-card > .mgr {
+    grid-row: auto;
+  }
+  :root .histdata-module .ds-card .dshead {
+    display: none;
+  }
+  :root .histdata-module .ds-card .ticker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .histdata-module .ds-card .tname {
+    height: auto;
+    padding-top: 10px;
+  }
+  :root .histdata-module .ds-card .set {
+    grid-template-columns: 52px minmax(0, 1fr) auto auto auto;
+    padding: 6px var(--space-4) 10px 18px;
+  }
+  :root .histdata-module .ds-card .set .range {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  :root .histdata-module .ds-card .set .acts {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 767px) {
+  :root .histdata-module .ds-card .filters :is(.dd, .tkf, input.sz) {
+    width: calc(50% - 3px);
+    min-width: 0;
+  }
+  :root .histdata-module .ds-card .filters > .btn:last-child {
+    margin-left: 0;
+  }
+  :root .histdata-module .ds-card .set {
+    display: flex;
+    padding: var(--space-2) var(--space-4) var(--space-2) 18px;
+  }
+  :root .histdata-module .ds-card .set .range {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .histdata-module .ds-card :is(.filters .dd > .trigger, .filters input.sz, .filters .tkf, .filters > .sizesort, .filters > .btn, .reload, .go, .kebab) {
+    scale: none !important;
+  }
+}
+
+/* ══ Step 3: states not in the mockups (shared pieces only) ══════════════════════════════ */
+
+/* Batch: "Cancel the remaining n" as the 30px ring button the job actions use. */
+:root .histdata-module .jobs-card .batch > .btn {
+  height: 30px;
+  gap: 6px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .histdata-module .jobs-card .batch > .btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+/* Disabled job actions (cancelling, busy): the ring stays, the ink fades. */
+:root .histdata-module .jobs-card :is(.job .head, .batch) > .btn:disabled {
+  opacity: 0.55;
+}
+
+/* Empty and filtered-empty lists: one centred muted line inside the surface, no second frame. */
+:root .histdata-module :is(.jobs-card, .ds-card) .empty {
+  padding: var(--space-8) var(--space-4);
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  text-align: center;
+}
+
+/* Imported series: the origin file name, italic as before, in the secondary ink. */
+:root .histdata-module .ds-card .set .prov.imported {
+  color: var(--text-muted);
+}

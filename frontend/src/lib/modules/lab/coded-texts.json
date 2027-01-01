@@ -1,0 +1,37 @@
+{
+  "note": {
+    "key_horizon_moved": "The key horizon {asked} was not measured (longer than half the history, or not among the horizons), so the figures read {h} bars.",
+    "momentum_some": "The 12-1 momentum needs about 13 months of common history: it could not be read here. The shorter lookback returns that exist are shown.",
+    "momentum_none": "The 12-1 momentum needs about 13 months of common history: it could not be read for any asset. The shorter lookback returns that exist are shown.",
+    "condition_never_traded": "The condition fired {n} times and no trade could open.",
+    "closed_at_end": "The last trade was still open on the last bar: it is closed at that close.",
+    "underpowered": "underpowered: {n} trades (under {min}, the statistics are mostly noise)",
+    "rule_too_few_bars": "{asset} has {n} bars in the window: too few for a {hold} bar hold",
+    "rule_not_kept": "A rule built in the Lab is not a Backtest strategy: nothing was kept in the Backtest history.",
+    "scan_unknown_timeframe": "unknown timeframe: {error}",
+    "scan_too_few_bars": "too few closed bars stored",
+    "scan_horizon_left_out": "a horizon longer than half the history is left out",
+    "corr_too_few": "Only {n} common periods: at least {min} are needed for a correlation.",
+    "corr_no_bars": "No bars are stored for this dataset.",
+    "corr_other_provider": "Intraday bars from another provider cannot be aligned: their sessions are anchored differently.",
+    "corr_coarser_clock": "Measured on {tf} periods: the two trade on different calendars (one also trades weekends), so the correlation is read on a clock both share.",
+    "profile_too_few_bars": "Too few bars for a profile: at least {min} are needed.",
+    "all_coarser_clock": "Every correlation is measured on {tf} periods: these assets trade on a different calendar from {ticker} (one also trades weekends).",
+    "not_in_fundamentals": "{ticker} is not stored in Fundamentals: add it there from the company search, then run again."
+  },
+  "exec": {
+    "entry_next_open": "at the open of the bar after the condition bar closes",
+    "exit_after_hold": "at the open of the bar after {hold} bars held, or at the stop or target level when a bar reaches it (at the open when the bar opens past it; the stop first when one bar reaches both); a trade still open on the last bar closes at its close",
+    "one_position": "one at a time, all the equity, compounded; a condition that fires while in a position is not traded, the close of the last held bar included",
+    "adjusted_prices": "adjusted for splits and dividends where the dataset stores an adjusted series, as the Backtest engine trades by default (raw bars otherwise); buy and hold reads the same prices, first close to last close",
+    "backtest_costs": "fee {fee}, spread {spread}, slippage {slippage} on each fill (the Backtest module's defaults)",
+    "why_lab": "the Backtest engine has no exit after a number of bars held and no gap condition, so this rule is computed by the Lab over the stored bars"
+  },
+  "rule": {
+    "events": "too few under {min_n} events with a full window; above or below the baseline when the p-value against it is under {alpha}; no edge otherwise",
+    "signal_scan": "too few under {min_n} hits with a full window; above or below the baseline when the p-value against it is under {alpha}; no edge otherwise",
+    "backtest": "too few under {min_trades} trades in all; beats buy and hold when the mean of the total return minus buy and hold is above 0 and more than half the assets beat it; trails buy and hold in the mirror case; mixed otherwise",
+    "pairs": "too few under {min_periods} common periods; cointegrated when the Engle-Granger p-value is under {alpha}; not cointegrated otherwise",
+    "similar": "too few when no candidate could be scored; else by the closest asset's return correlation (a close match from {close_corr}, a loose one from {loose_corr}), or by its feature distance when correlations are not read (close up to {close_dist}, loose up to {loose_dist})"
+  }
+}

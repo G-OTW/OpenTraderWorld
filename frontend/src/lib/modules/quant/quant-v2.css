@@ -1,0 +1,1046 @@
+/* Quant tools, design V2 shared pieces (QUANT.md §1 to §5). Every rule sits under
+   :root .quant-page (the Quant page). The Options page reuses panel.css and some
+   quant panels; it carries no `.quant-page`, so none of this reaches it. Tokens only; numbers mono tabular; focus is a fill
+   plus a slight scale, never an outline, a border or a halo. The chart style and the tooltip
+   live in charts.js (`quantPalette`), the dataset picker and the metric tiles in their
+   components. */
+
+/* ── Page rhythm: 12px between the blocks, 16px gutter. */
+:root .quant-page.quant-page {
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+:root .quant-page > h1 {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+
+/* ── Header: level-1 tabs as the dark segmented control (one raised surface, hugging its
+   content, the active tab on --bg-active), level-2 tabs under it as the light segmented
+   control (sunken track, raised pill). Never an underline. */
+:root .quant-page > header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+:root .quant-page header .tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .quant-page header .tabs button {
+  flex: none;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page header .tabs button:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .quant-page header .tabs button.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .quant-page header .subtabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  overflow: visible;
+}
+:root .quant-page header .subtabs button {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page header .subtabs button:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .quant-page header .subtabs button.active {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+/* Focus C on every button of the module: the fill changes and the button grows a little. */
+:root .quant-page button:focus-visible {
+  outline: none;
+  box-shadow: none;
+  scale: var(--focus-scale-btn);
+}
+:root .quant-page header :is(.tabs, .subtabs) button:not(.active):focus-visible {
+  background: var(--focus-bg);
+}
+:root .quant-page button.primary {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page button.primary:focus-visible {
+  background: color-mix(in srgb, var(--primary) 88%, var(--primary-fg));
+}
+
+/* ── Template A run bar (`.controls`, `.qp-params`): one surface, one row that wraps; small
+   sentence-case labels above the controls. */
+:root .quant-page :is(.controls, .qp-params) {
+  gap: var(--space-3) var(--space-5);
+  padding: 14px var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .quant-page :is(.ctrl-label, .qp-label) {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+}
+:root .quant-page .ctrl {
+  gap: 6px;
+}
+
+/* Time range: one track (--border), the selected span teal, 14px white handles with a
+   shadow, the dates in mono under their handles. Two native ranges share the track; only
+   their thumbs take the pointer. */
+:root .quant-page .qt-range {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+:root .quant-page .qt-track {
+  position: relative;
+  height: 18px;
+}
+:root .quant-page .qt-track::before {
+  content: '';
+  position: absolute;
+  inset: 7px 0 auto;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+:root .quant-page .qt-sel {
+  position: absolute;
+  top: 7px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--otw-teal-mid);
+}
+:root .quant-page .qt-track input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+:root .quant-page .qt-track input.top {
+  z-index: 2;
+}
+:root .quant-page .qt-track input[type='range']::-webkit-slider-runnable-track {
+  height: 18px;
+  background: transparent;
+}
+:root .quant-page .qt-track input[type='range']::-moz-range-track {
+  height: 18px;
+  background: transparent;
+}
+:root .quant-page .qt-track input[type='range']::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(7 11 13 / 0.12), 0 1px 3px rgb(7 11 13 / 0.3);
+  cursor: pointer;
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: scale var(--dur-fast) ease;
+}
+:root .quant-page .qt-track input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(7 11 13 / 0.12), 0 1px 3px rgb(7 11 13 / 0.3);
+  cursor: pointer;
+  pointer-events: auto;
+}
+:root .quant-page .qt-track input[type='range']:focus {
+  outline: none;
+}
+:root .quant-page .qt-track input[type='range']:focus-visible::-webkit-slider-thumb {
+  background: var(--focus-bg);
+  scale: 1.15;
+}
+:root .quant-page .qt-track input[type='range']:focus-visible::-moz-range-thumb {
+  background: var(--focus-bg);
+}
+:root .quant-page .qt-dates {
+  position: relative;
+  height: 16px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .quant-page .qt-dates > span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+/* The "Full" reset as a small segmented chip: raised while the whole dataset is in use. */
+:root .quant-page .full-btn {
+  height: 22px;
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+}
+:root .quant-page .full-btn:not(:disabled):hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .quant-page .full-btn:disabled {
+  opacity: 1;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+}
+
+/* Confidence: presets on one sunken track (the active one raised), then the custom field
+   with its % inside. */
+:root .quant-page .conf-row {
+  gap: var(--space-2);
+}
+:root .quant-page .conf-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .quant-page .conf-seg .preset {
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page .conf-seg .preset:hover {
+  border: none;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .quant-page .conf-seg .preset.active {
+  border: none;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .quant-page .conf-seg .preset:not(.active):focus-visible {
+  background: var(--focus-bg);
+}
+/* Text choices (the seasonality metric) keep the text face. */
+:root .quant-page .conf-seg.text .preset {
+  font-family: var(--font-sans);
+}
+:root .quant-page .conf-custom {
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page .conf-custom.filled {
+  border: none;
+}
+:root .quant-page .conf-custom:focus-within {
+  border: none;
+  box-shadow: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .quant-page .conf-custom input {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-align: right;
+}
+:root .quant-page .conf-custom input::placeholder {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+:root .quant-page .pct-sign {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+/* ── Result header: `SYMBOL · TF` mono 600, muted meta beside it. */
+:root .quant-page .head {
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-1) 2px 0;
+}
+:root .quant-page .head .title {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .quant-page .head .sub {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* ── Surfaces: blocks and chart cards read as widgets (radius 14, ring, no hairline). */
+/* The Kelly and position size calculators lay out their own template B: their page box is no
+   frame at all. */
+:root .quant-page.quant-page :is(.kelly-wrap, .size-wrap) {
+  max-width: none;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+:root .quant-page :is(.card-box, .block, .picker, .qp-block) {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+/* Detail section heading: title 14/600, one-line description muted. */
+:root .quant-page :is(.block, .qp-block, .picker) > h3 {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .quant-page .qp-hint,
+:root .quant-page :is(.block, .picker) > .muted.small {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  line-height: 1.5;
+}
+
+/* ── Fields: a focus C filled field (36px), numbers in mono right-aligned. */
+:root .quant-page .qp-field {
+  gap: 6px;
+}
+:root .quant-page .qp-field input:not([type='checkbox'], [type='radio'], [type='range']),
+:root .quant-page .qp-field select,
+:root .quant-page .picker-search {
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  caret-color: var(--field-accent);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page .qp-field input:not([type='checkbox'], [type='radio'], [type='range']):focus,
+:root .quant-page .qp-field select:focus,
+:root .quant-page .picker-search:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .quant-page .qp-field input[type='number'] {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Segmented choices inside the tools: one sunken track, the active segment raised. */
+:root .quant-page .qp-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .quant-page .qp-seg button {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page .qp-seg button:hover {
+  border: none;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .quant-page .qp-seg button.active {
+  border: none;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .quant-page .qp-seg button:not(.active):focus-visible {
+  background: var(--focus-bg);
+}
+
+/* ── Metric tiles in a section (`.qp-cards`): a sunken grid split by hairlines; label 12
+   sentence case muted, value mono 20, explanation muted. Loss values carry the down colour
+   and their minus sign; neutral statistics stay in ink. */
+:root .quant-page .qp-cards {
+  gap: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-sunken);
+  /* The outer right and bottom hairlines of the edge tiles are cut off. */
+  clip-path: inset(0 1px 1px 0 round 10px);
+}
+/* Hairlines drawn by each tile (right and bottom), so an incomplete last row stays sunken. */
+:root .quant-page .qp-card {
+  gap: var(--space-1);
+  padding: var(--space-3) 14px;
+  border: none;
+  background: transparent;
+  box-shadow: inset -1px 0 0 var(--border), inset 0 -1px 0 var(--border);
+}
+:root .quant-page .qp-card .k {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .quant-page .qp-card .v {
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+:root .quant-page .qp-card .s {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  line-height: 1.45;
+}
+:root .quant-page .qp-good {
+  color: var(--up);
+}
+:root .quant-page .qp-bad {
+  color: var(--down);
+}
+:root .quant-page .qp-warn {
+  color: var(--warn);
+}
+
+/* ── Tables: header sentence case 11.5 muted (no uppercase, no fill), numbers mono
+   right-aligned, hairline rows. */
+:root .quant-page .qp-table th {
+  height: 34px;
+  padding: 0 var(--space-3);
+  border-bottom: none;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .quant-page .qp-table td {
+  height: 38px;
+  padding: 0 var(--space-3);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .quant-page .qp-table td.num {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .quant-page .qp-table tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
+/* ── Empty state block: subtle ground, frost icon tile, the app's existing sentence. The
+   page-level hints and a tool's lone instruction (`.qp > .qp-hint` alone) take it. */
+:root .quant-page p.hint,
+:root .quant-page .qp > .qp-hint:last-child:only-of-type,
+:root .quant-page .qt-empty {
+  display: block;
+  padding: 30px var(--space-5);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  line-height: 1.5;
+  text-align: center;
+}
+:root .quant-page .qt-empty-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto var(--space-3);
+  border-radius: 12px;
+  background: var(--otw-frost);
+  color: var(--text-link);
+}
+:root:root[data-theme='dark'] .quant-page .qt-empty-ico {
+  background: var(--bg-selected);
+}
+:root .quant-page .qt-empty-t {
+  display: block;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .quant-page .qt-empty-d {
+  display: block;
+  max-width: 460px;
+  margin: 2px auto 0;
+}
+:root .quant-page p.hint .live-link {
+  margin-left: var(--space-1);
+  color: var(--text-link);
+  font-weight: var(--weight-medium);
+}
+
+/* ── Template B (configure then run): a 320px config column (one surface) and the result
+   area beside it. Sections with a small sentence-case label, fields with the unit inside,
+   help text muted 12 under the field, the primary action full width at the bottom.
+     <div class="qt-b">
+       <aside class="qt-config">
+         <div class="qt-sec"><span class="qt-sec-l">Iterations</span>…<p class="qt-help">…</p></div>
+         <label class="qt-fl">Ruin at<span class="qt-in"><input type="number" /><span class="qt-unit">%</span></span></label>
+         <button class="primary qt-run">Run simulation</button>
+       </aside>
+       <main class="qt-result">…</main>
+     </div> */
+:root .quant-page .qt-b {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+:root .quant-page .qt-config {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-1) 0 var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .quant-page .qt-sec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 14px var(--space-4);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .quant-page .qt-sec-l {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-semibold);
+}
+:root .quant-page .qt-help {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  line-height: 1.45;
+}
+:root .quant-page .qt-fl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .quant-page .qt-in {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page .qt-in:focus-within {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .quant-page .qt-in input,
+:root .quant-page .qt-in input:focus {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+:root .quant-page .qt-unit {
+  flex: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+:root .quant-page .qt-run {
+  width: calc(100% - 2 * var(--space-4));
+  margin: var(--space-4) var(--space-4) 0;
+}
+:root .quant-page .qt-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  :root .quant-page .qt-b {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── States: an error hint (down soft) and an insufficient-data hint (warn soft). */
+:root .quant-page .qt-err,
+:root .quant-page .qt-warn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: var(--text-13);
+  line-height: 1.45;
+}
+:root .quant-page .qt-err {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .quant-page .qt-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* ── Step 1, Asset → Risk. Loss values (VaR, ES) in the down colour with their minus;
+   neutral statistics stay in ink. Dates in mono, "still open" as an alert chip. */
+:root .quant-page .qt-loss,
+:root .quant-page .qp-card .v.qt-loss,
+:root .quant-page .qp-table td:is(.qt-loss, .qp-bad) {
+  color: var(--down);
+}
+:root .quant-page .qp-table td.qp-good {
+  color: var(--up);
+}
+:root .quant-page .qp-table td.qp-warn {
+  color: var(--warn);
+}
+:root .quant-page .qp-table td.qt-date {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .quant-page .qt-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+:root .quant-page .qt-chip.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .quant-page .head .sub .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Errors: an inline hint on the down-soft ground (the app's message, still copyable); in the
+   Risk result area it carries a retry. */
+:root .quant-page .ui-error {
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--down-bg);
+  color: var(--down);
+  font-size: var(--text-13);
+}
+:root .quant-page .qt-errbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: var(--space-2);
+  border-radius: 10px;
+  background: var(--down-bg);
+}
+:root .quant-page .qt-errbox .ui-error {
+  flex: 1;
+  min-width: 0;
+  background: none;
+}
+:root .quant-page .qt-retry {
+  flex: none;
+  height: 30px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page .qt-retry:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .quant-page .qt-retry:focus-visible {
+  background: var(--focus-bg);
+}
+
+/* Loading: skeleton blocks in the place of the header, the tiles, the charts and a table. */
+:root .quant-page .qt-skel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+:root .quant-page .qt-skel-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--space-3);
+}
+
+/* ── Step 2, the other Asset tabs. A shared Dropdown in a tool field is the filled field
+   too (focus C); a free-text list of numbers (event horizons) is mono; a state's colour dot
+   keys the regime rows to the chart shading. */
+:root .quant-page .qp-field .dd .trigger {
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page .qp-field .dd .trigger:hover {
+  background: var(--field-bg);
+}
+:root .quant-page .qp-field .dd .trigger:is([aria-expanded='true'], :focus-visible) {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .quant-page .qp-field input.horizons {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .quant-page .qp-card .v:is(.qt-gain, .qp-good) {
+  color: var(--up);
+}
+:root .quant-page .qp-card .v.qp-bad {
+  color: var(--down);
+}
+:root .quant-page .qp-card .v:is(.qp-warn, .qt-warnv) {
+  color: var(--warn);
+}
+/* The page's run bar (dataset, window) and a tool's own parameters read as one run bar: two
+   rows of one surface, a hairline between them. */
+:root .quant-page > .controls:has(+ .qp > .qp-params:first-child) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+:root .quant-page > .controls + .qp {
+  margin-top: calc(-1 * var(--space-3));
+}
+:root .quant-page > .controls + .qp > .qp-params:first-child {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: var(--ring-surface), inset 0 1px 0 var(--border-subtle);
+}
+:root .quant-page > .controls + .controls {
+  margin-top: calc(-1 * var(--space-3));
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: var(--ring-surface), inset 0 1px 0 var(--border-subtle);
+}
+:root .quant-page > .controls:has(+ .controls) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+:root .quant-page .conf-seg {
+  align-self: flex-start;
+}
+:root .quant-page .qt-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+/* A warning inside a section (too few bars, no event) sits on the warn-soft ground. */
+:root .quant-page .qp-hint.qt-warn {
+  align-self: flex-start;
+  font-size: var(--text-12);
+}
+
+/* ── Step 3, Multi-asset. The picked datasets as removable mono chips; correlation,
+   frontier and weight bars in the V2 style (their components); joined headers. */
+:root .quant-page .qt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+:root .quant-page .qt-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-height: 26px;
+  padding: 3px 4px 3px 9px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-sm);
+  background: var(--otw-frost);
+  color: var(--text-link);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root:root[data-theme='dark'] .quant-page .qt-pick {
+  background: var(--bg-selected);
+}
+:root .quant-page .qt-pick button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+:root .quant-page .qt-pick button:hover,
+:root .quant-page .qt-pick button:focus-visible {
+  background: color-mix(in srgb, var(--text-link) 14%, transparent);
+}
+/* Portfolio picker column: the list on the sunken ground, mono rows. */
+:root .quant-page .picker .list {
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .quant-page .picker .chk {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .quant-page .picker .chk:hover {
+  background: var(--bg-subtle);
+}
+:root .quant-page .picker .chk:has(input:checked) {
+  background: var(--bg-surface);
+}
+:root .quant-page .picker h3 .muted {
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+:root .quant-page .picked {
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .quant-page .picked strong {
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Template B on the tool panels (`.qp.qt-b`, steps 5 to 8): the tool's settings become the
+   320px column on the left (sections split by hairlines, 12/600 labels, the primary full width at
+   the bottom) and the result area (`.qt-result`) sits beside it. One column under 900px. */
+:root .quant-page .qp.qt-b {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+:root .quant-page .qt-b > .qp-params {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  padding: var(--space-1) 0 var(--space-4);
+}
+:root .quant-page .qt-b > .qp-params > .qp-field,
+:root .quant-page .qt-b > .qp-params > .qt-sec {
+  flex: none;
+  max-width: none;
+  padding: 14px var(--space-4);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .quant-page .qt-b > .qp-params .qp-label {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-semibold);
+}
+:root .quant-page .qt-b > .qp-params > button.primary {
+  align-self: stretch;
+  width: auto;
+  height: 40px;
+  margin: var(--space-4) var(--space-4) 0;
+}
+:root .quant-page .qt-b > .qt-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+:root .quant-page .qt-result > p.qp-hint:last-child:only-of-type {
+  display: block;
+  padding: 30px var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  line-height: 1.5;
+  text-align: center;
+}
+@container quant-page (max-width: 900px) {
+  :root .quant-page .qp.qt-b {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Step 7, Calculators: a secondary action inside a result (Solve) is a ring button, 36px. */
+:root .quant-page .qp-block .btn {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .quant-page .qp-block .btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .quant-page .qp-block .btn:focus-visible {
+  background: var(--focus-bg);
+}
+
+/* ── Phone: the tab controls wrap inside the screen, labels stay on one line per segment. */
+@media (max-width: 767px) {
+  :root .quant-page.quant-page {
+    padding: var(--space-3);
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  :root .quant-page header .tabs button,
+  :root .quant-page header .subtabs button {
+    min-width: 0;
+    height: 36px;
+    min-height: 36px;
+    white-space: nowrap;
+  }
+  :root .quant-page header .subtabs {
+    display: inline-flex;
+    padding: 2px;
+  }
+  /* Record layout of the list tables: cells size to their content, one hairline per record. */
+  :root .quant-page .qp-table.qp-rows td {
+    height: auto;
+    box-shadow: none;
+  }
+  :root .quant-page .qp-table.qp-rows tbody tr {
+    border-bottom: none;
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+}

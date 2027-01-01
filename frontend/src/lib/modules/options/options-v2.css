@@ -1,0 +1,1135 @@
+/* Options, shared pieces (OPTIONS.md §2). Every rule sits under :root .options-page
+   (the Options page). Tokens only; numbers mono tabular; focus is a fill plus a slight scale,
+   never an outline, a border or a halo. The page header tabs, the payoff chart and the modal
+   shell live in PageHeader, PayoffChart and Modal (`shell`). */
+
+/* ── Page rhythm: 12px between the header and the blocks, as on the mockups. */
+:root .options-page {
+  gap: var(--space-3);
+}
+:root .options-page > .page-header {
+  margin-bottom: 0;
+}
+
+/* ── Surfaces: the quant panel blocks read as widgets (radius 14, ring, no hairline). */
+:root .options-page :is(.qp-params, .qp-block) {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .options-page .qp-params {
+  gap: var(--space-3);
+  padding: 14px var(--space-4);
+}
+
+/* ── Labeled field row: an 11.5px label above a focus C field. */
+:root .options-page .qp-field {
+  gap: 5px;
+}
+:root .options-page .qp-label {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+}
+/* A `.num` field is mono for its input only, the label stays in the text face. */
+:root .options-page .qp-field.num > .qp-label {
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+:root .options-page .qp-field > input:not([type='checkbox'], [type='radio'], [type='range']),
+:root .options-page .qp-field > select {
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  caret-color: var(--field-accent);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .options-page .qp-field > input:focus,
+:root .options-page .qp-field > select:focus {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .options-page .qp-field > input:disabled {
+  color: var(--text-muted);
+}
+:root .options-page .qp-field.num > input,
+:root .options-page .qp-field > input[type='number'] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ── Segmented control (filters, underlying type, sticky strike/delta): one sunken track,
+   borderless segments, the active one raised on the surface. */
+:root .options-page .qp-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .options-page .qp-seg button {
+  min-height: 26px;
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .options-page .qp-seg button:hover {
+  border: none;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .options-page .qp-seg button.active,
+:root .options-page .qp-seg button[aria-pressed='true'] {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .options-page .qp-seg button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+
+/* ── Filter rows: a 110px label column, the controls beside it. */
+:root .options-page .ofilters {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--space-3) var(--space-4);
+  align-items: start;
+}
+:root .options-page .ofilter-label {
+  padding-top: 6px;
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+@media (max-width: 767px) {
+  :root .options-page .ofilters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .options-page .ofilter-label {
+    padding-top: 0;
+  }
+}
+
+/* ── Expiry chips: small mono chips, the selected ones mint (`cm`). */
+:root .options-page .chips .chip {
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .options-page .chips .chip:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .options-page .chips .chip.on {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-weight: var(--weight-semibold);
+}
+:root .options-page .chips .chip:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+
+/* ── Chart tags (payoff drawn in HTML/SVG): mono 10.5, mint for the spot, amber for a BE. */
+:root .otag {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 17px;
+  white-space: nowrap;
+}
+:root .otag.spot {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+:root .otag.be {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* ══ Chain screen (OPTIONS.md §3 Chain) ═════════════════════════════════════════════════════ */
+
+/* ── Source bar: Source select and Underlying as filled fields, Connectors at field height. */
+:root .options-page .qp-params {
+  align-items: flex-end;
+}
+:root .options-page .qp-field.src {
+  flex: 3 1 300px;
+}
+:root .options-page .qp-field.src .dd .trigger {
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .options-page .qp-field.src .dd .trigger:hover {
+  background: var(--field-bg);
+}
+:root .options-page .qp-field.src .dd .trigger:is([aria-expanded='true'], :focus-visible) {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .options-page .qp-field.src .cbtn {
+  height: 36px;
+  border-radius: var(--radius-md);
+}
+/* Underlying type: the segmented track at field height (36px), level with Connectors and Underlying. */
+@media (min-width: 768px) {
+  :root .options-page .qp-params .qp-field.type .qp-seg button {
+    min-height: 32px;
+    height: 32px;
+  }
+}
+:root .options-page .qp-field.up {
+  flex: 2 1 220px;
+  max-width: none;
+}
+:root .options-page .qp-field.up .box input.search {
+  height: 36px;
+  padding: 0 var(--space-8) 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  caret-color: var(--field-accent);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .options-page .qp-field.up .box input.search:focus {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .options-page .qp-field.up .box .qp-good {
+  color: var(--up);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Hero band: underlying, spot, as of, instrument actions, chain actions, dividends. */
+:root .options-page .chainbox {
+  gap: var(--space-3);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+:root .options-page .oband {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 18px 22px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-band);
+  box-shadow: var(--shadow-band);
+  color: var(--text-on-band);
+  /* Token scope of the band (as HeroBand): text, lines and fields resolve on the dark ground. */
+  --text: var(--text-on-band);
+  --text-primary: var(--text-on-band);
+  --muted: var(--text-on-band-muted);
+  --dim: var(--text-on-band-muted);
+  --text-secondary: var(--text-on-band-muted);
+  --text-muted: var(--text-on-band-muted);
+  --text-link: var(--text-on-band-accent);
+  --border: var(--border-band);
+  --border-subtle: var(--border-band);
+  --focus-bg: color-mix(in srgb, var(--text-on-band-accent) 14%, var(--bg-band-raised));
+}
+:root .options-page .oband .meta {
+  align-items: center;
+  gap: 14px;
+}
+:root .options-page .oband .und {
+  color: var(--text-on-band);
+  font-size: var(--text-24);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+:root .options-page .oband .v2o {
+  display: inline-flex;
+}
+:root .options-page .oband .kv {
+  flex-direction: column;
+  line-height: 1.25;
+}
+:root .options-page .oband .kv-l {
+  color: var(--text-on-band-muted);
+  font-size: 11.5px;
+}
+:root .options-page .oband .kv-v {
+  color: var(--text-on-band);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root .options-page .oband .asof {
+  align-self: flex-end;
+  padding-bottom: 3px;
+  color: var(--text-on-band-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  font-variant-numeric: tabular-nums;
+}
+/* Instrument actions (chart, watch, download): 30px raised tiles. */
+:root .options-page .oband .ia {
+  gap: var(--space-1);
+  margin-left: var(--space-2);
+}
+:root .options-page .oband .ia .btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-band-raised);
+  box-shadow: none;
+  color: var(--text-on-band-muted);
+}
+/* Chain actions: settings tile, Refresh raised, Load chain mint primary. */
+:root .options-page .oband .actions {
+  gap: 6px;
+}
+:root .options-page .oband .actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-band-raised);
+  box-shadow: none;
+  color: var(--text-on-band);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .options-page .oband .actions button.icon {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+  color: var(--text-on-band-muted);
+}
+:root .options-page .oband :is(.ia .btn, .actions button):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--bg-band-raised) 80%, var(--text-on-band));
+  color: var(--text-on-band);
+}
+:root .options-page .oband .actions button.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+:root .options-page .oband .actions button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text-on-band));
+  color: var(--accent-fg);
+}
+:root .options-page .oband .actions button:disabled {
+  opacity: 0.55;
+}
+:root .options-page .oband .divs {
+  color: var(--text-on-band);
+  font-size: var(--text-13);
+}
+:root .options-page .oband .divs .qp-muted,
+:root .options-page .oband > .qp-hint {
+  color: var(--text-on-band-muted);
+}
+:root .options-page .oband .use input {
+  accent-color: var(--accent);
+}
+
+/* ── Filter box: a widget, filter rows on a 110px label column, the summary under a hairline. */
+:root .options-page .ofbox {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .options-page .ofbox .filters {
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+}
+:root .options-page .ofbox .filters .qp-label {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .options-page .ofbox .filters .qp-field.wide {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 10px var(--space-4);
+  align-items: start;
+}
+:root .options-page .ofbox .filters .qp-field.wide > .qp-label {
+  grid-row: 1 / span 3;
+  padding-top: 6px;
+}
+:root .options-page .ofbox .filters .qp-field.wide > :not(.qp-label) {
+  grid-column: 2;
+}
+:root .options-page .ofbox .filters .qp-field:not(.wide) {
+  flex: 0 1 auto;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+/* The first inline row starts on the label column, so its segments line up with the chips. */
+:root .options-page .ofbox .filters .qp-field.wide + .qp-field > .qp-label {
+  width: 110px;
+  margin-right: var(--space-1);
+}
+:root .options-page .ofbox .chips {
+  gap: 5px;
+}
+:root .options-page .ofbox .filters input:not([type='checkbox']) {
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .options-page .ofbox .filters input:focus {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .options-page .ofbox > .qp-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-3) var(--space-4);
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .options-page .ofbox > .qp-hint > .info:first-of-type {
+  order: -1;
+}
+@media (max-width: 767px) {
+  :root .options-page .ofbox .filters .qp-field.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .options-page .ofbox .filters .qp-field.wide > :is(.qp-label, :not(.qp-label)) {
+    grid-row: auto;
+    grid-column: 1;
+    padding-top: 0;
+  }
+  :root .options-page .ofbox .filters .qp-field.wide + .qp-field > .qp-label {
+    width: auto;
+  }
+}
+
+/* ── Feed warning: an amber banner, filled, radius 14, no hairline; the exact provider text. */
+:root .options-page .notice {
+  gap: 10px;
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: var(--text-12);
+  line-height: 1.5;
+}
+:root .options-page .notice > svg {
+  flex: none;
+}
+:root .options-page .notice .nhead {
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Chain table: sentence-case 11.5 headers, Calls ▲ | Strike | ▼ Puts, 44px mono rows, strike
+   column on --bg-sunken, expiry group rows, ITM tint, selected row in frost. */
+:root .options-page .chain th {
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+:root .options-page .chain thead tr.sides th {
+  padding-top: var(--space-3);
+  padding-bottom: 0;
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+}
+:root .options-page .chain th.side-c {
+  color: var(--up);
+}
+:root .options-page .chain th.side-p {
+  color: var(--down);
+}
+:root .options-page .chain .glyph {
+  display: inline;
+  margin: 0 3px;
+  font-size: 9px;
+}
+:root .options-page .chain :is(th.strike, th.side-k) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .options-page .chain td {
+  height: 44px;
+  padding: 0 var(--space-4);
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-fast) ease;
+}
+:root .options-page .chain tbody tr:hover {
+  background: transparent;
+}
+:root .options-page .chain td.strike {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .options-page .chain tr.atm td.strike {
+  color: var(--text-link);
+}
+:root .options-page .chain td.col-mid {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .options-page .chain td.itm {
+  background: color-mix(in srgb, var(--channel-1-bg) 45%, transparent);
+}
+:root .options-page .chain tr.sel td:not(.strike) {
+  background: var(--bg-selected);
+}
+:root .options-page .chain td.cell:not(.empty):hover {
+  background: var(--focus-bg);
+}
+:root .options-page .chain .ghead td {
+  height: auto;
+  padding: 0;
+  background: var(--bg-surface);
+  font-family: var(--font-sans);
+}
+:root .options-page .chain .gtoggle {
+  align-items: center;
+  gap: 10px;
+  padding: 10px var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .options-page .chain .gtoggle:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+:root .options-page .chain .gdate {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+:root .options-page .chain .gdte {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+
+/* ── Spot row between the strikes around the spot: a teal line with the spot tag. */
+:root .options-page .chain .spotrow {
+  display: table-row;
+}
+:root .options-page .chain .spotrow td {
+  height: 32px;
+  padding: 0 var(--space-4);
+  background: var(--bg-selected);
+}
+:root .options-page .chain .spotline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+:root .options-page .chain .spotline::before,
+:root .options-page .chain .spotline::after {
+  content: '';
+  flex: 1 1 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--text-link);
+}
+:root .options-page .chain .spottag {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── Chain legend: ITM swatch and the click hint, under a hairline. */
+:root .options-page .chainfoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: 10px var(--space-4);
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .options-page .chainfoot .itmkey {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+:root .options-page .chainfoot .sw {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--channel-1-bg) 45%, transparent);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* ── Open connector, at the right of the feed warning. */
+:root .options-page .notice .nlink {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+  padding: 2px 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--warn);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .options-page .notice .nlink:hover,
+:root .options-page .notice .nlink:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+}
+
+/* ══ Builder screen (OPTIONS.md §3 Builder) ════════════════════════════════════════════════ */
+
+/* ── Widget headings and heads: 14/600 titles, actions at the right. */
+:root .options-page .qp-block h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .options-page .qp-block > .head {
+  min-height: 30px;
+}
+/* Ghost actions in widget heads (+ Call, Add to compare, Save as new): 28px, hover fill. */
+:root .options-page .qp-block > .head button.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .options-page .qp-block > .head button.ghost:hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .options-page .qp-block > .head button.ghost.danger {
+  color: var(--down);
+}
+:root .options-page .qp-block > .head button.ghost:disabled {
+  opacity: 0.5;
+}
+:root .options-page .qp-block > .head button.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .options-page .qp-block > .head button.primary:disabled {
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* ── Parameters: underlying mono 18, spot field, rate · dividend in mono, sliders in teal with
+   the value in bold, sticky strike / delta segments. */
+:root .options-page .qp-params .qp-field.ctx .val {
+  min-height: 36px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  white-space: nowrap;
+}
+:root .options-page .qp-params .qp-field.ctx:first-child .val {
+  font-size: 18px;
+  font-weight: var(--weight-medium);
+}
+:root .options-page .qp-params .qp-field.ctx:has(> input) {
+  flex: 0 0 120px;
+}
+:root .options-page .qp-params .qp-field.ctx {
+  flex: 0 0 auto;
+}
+:root .options-page .qp-params .slider input[type='range'] {
+  margin: 10px 0 0;
+  accent-color: var(--text-link);
+}
+:root .options-page .qp-label .lv {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .options-page .qp-label .lv.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Handbook: outlook glyphs in the filter and on every template; templates as sunken 32px
+   chips, no coloured left border. */
+:root .options-page .hbook .og {
+  display: inline;
+  margin-right: 5px;
+  font-size: 10px;
+}
+:root .options-page .hbook .og.bullish {
+  color: var(--up);
+}
+:root .options-page .hbook .og.bearish {
+  color: var(--down);
+}
+:root .options-page .hbook .og.neutral {
+  color: var(--otw-amber);
+  font-size: 9px;
+}
+:root .options-page .hbook .qp-seg .og {
+  margin-right: 3px;
+  color: inherit;
+}
+:root .options-page .hbook .list {
+  gap: 6px;
+}
+:root .options-page .hbook .tpl {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .options-page .hbook .tpl:hover:not(:disabled) {
+  border: none;
+  background: var(--focus-bg);
+}
+:root .options-page .hbook .tpl:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+}
+
+/* ── Legs: sentence-case headers, filled pickers and fields, the side kept on the first cell. */
+:root .options-page .legs th {
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .options-page .legs td {
+  height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .options-page .legs tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .options-page .legs tbody tr:hover {
+  background: transparent;
+}
+:root .options-page .legs tr.short td:first-child {
+  box-shadow: inset 2px 0 0 var(--down), inset 0 -1px 0 var(--border-subtle);
+}
+:root .options-page .legs tr:not(.short) td:first-child {
+  box-shadow: inset 2px 0 0 var(--up), inset 0 -1px 0 var(--border-subtle);
+}
+:root .options-page .legs input {
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  caret-color: var(--field-accent);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .options-page .legs input:focus {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .options-page .legs .dd .trigger {
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .options-page .legs td:is(:nth-child(2), :nth-child(3)) .dd .trigger {
+  font-family: var(--font-mono);
+}
+:root .options-page .legs .dd .trigger:is([aria-expanded='true'], :focus-visible) {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .options-page .legs td.rm button.icon {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+}
+:root .options-page .legs td.rm button.icon:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .options-page .legsbox > .qp-hint {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+
+/* ── Empty states: the tile version. */
+:root .options-page .legsbox .v2o {
+  display: flex;
+}
+:root .options-page .legsbox .lempty {
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+:root .options-page .legsbox .etile,
+:root .options-page .savedbox .stile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--channel-1-bg);
+  color: var(--text-link);
+}
+:root .options-page .legsbox .etext {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+:root .options-page .legsbox .etext strong {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .options-page .legsbox .esub {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .options-page .legsbox .esub::first-letter {
+  text-transform: uppercase;
+}
+:root .options-page .paybox .payempty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 74px;
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  text-align: center;
+}
+
+/* ── Payoff metrics: one KPI band (net premium, extremes, breakevens, POP, buying power) and a
+   greeks band, cells split by hairlines, mono 20 values, up / down tones. */
+:root .options-page .qp-cards {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  overflow: hidden;
+}
+:root .options-page .qp-card {
+  gap: var(--space-1);
+  padding: 14px var(--space-4);
+  border: none;
+  background: transparent;
+  box-shadow: inset -1px 0 0 var(--border-subtle);
+}
+:root .options-page .qp-card .k {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .options-page .qp-card .v {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+}
+:root .options-page .qp-card .v.qp-good {
+  color: var(--up);
+}
+:root .options-page .qp-card .v.qp-bad {
+  color: var(--down);
+}
+:root .options-page .qp-card .s {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  line-height: 1.35;
+}
+:root .options-page .paybox .notes {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  line-height: 1.7;
+}
+:root .options-page .paybox > .qp-hint:not(.payempty) {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .options-page .paybox .cmp .tag {
+  height: 26px;
+  padding: 0 0 0 var(--space-2);
+  border-radius: 7px;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-size: var(--text-12);
+}
+
+/* ── Saved strategies: rows on the subtle ground with an icon tile, name 13/600, underlying ·
+   legs muted, compare / duplicate / delete icons at the right. */
+:root .options-page .savedbox .list {
+  gap: 2px;
+}
+:root .options-page .savedbox li {
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+:root .options-page .savedbox .stile {
+  width: 32px;
+  height: 32px;
+  margin-right: var(--space-2);
+  border-radius: 9px;
+}
+:root .options-page .savedbox .name {
+  gap: 1px;
+  padding: 0;
+}
+:root .options-page .savedbox .name strong {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .options-page .savedbox li.active .name strong {
+  color: var(--text-link);
+}
+:root .options-page .savedbox .name .qp-muted {
+  font-size: var(--text-12);
+}
+:root .options-page .savedbox li button.icon {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+:root .options-page .savedbox li button.icon:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .options-page .savedbox li button.icon.danger-hover {
+  color: var(--down);
+}
+:root .options-page .savedbox li button.icon.danger-hover:hover {
+  background: var(--down-bg);
+}
+:root .options-page .savedbox li button.icon.on {
+  background: var(--channel-1-bg);
+  color: var(--text-link);
+}
+:root .options-page .qp-params:has(.slider) {
+  gap: var(--space-3) 20px;
+}
+
+/* ══ Shared pieces on the Volatility tab and every other quant panel of the page ══════════════ */
+
+/* ── Section titles of the Volatility tab. */
+:root .options-page .vol h2 {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+/* ── Run button closing a parameter bar: primary, field height. */
+:root .options-page .qp-params > button.primary {
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .options-page .qp-params > button.primary:disabled {
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* ── Plain quant tables: sentence-case 11.5 headers, 40px rows on the subtle line, mono numbers. */
+:root .options-page .qp-table:not(.chain, .legs) th {
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .options-page .qp-table:not(.chain, .legs) td {
+  height: 40px;
+  padding: 0 var(--space-3);
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-size: var(--text-13);
+}
+:root .options-page .qp-table:not(.chain, .legs) td.num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .options-page .qp-table:not(.chain, .legs) tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .options-page .qp-table:not(.chain, .legs) tbody tr:hover {
+  background: var(--bg-subtle);
+}
+:root .options-page .qp-table .qp-bad,
+:root .options-page .qp-card .v.qp-bad {
+  color: var(--down);
+}
+:root .options-page details > summary {
+  padding: var(--space-1) 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* ── A standalone instruction (empty state): the subtle ground, radius 14, no left rule. */
+:root .options-page .qp > .qp-hint:last-child:only-of-type {
+  padding: var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+}

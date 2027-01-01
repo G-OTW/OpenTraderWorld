@@ -1,0 +1,2871 @@
+/* Settings, design V2 (ProjectSpecs SETTINGS.md). Every visual rule sits under
+   :root .settings-module (the page root): outside the page the classes are inert.
+   Tokens only; numbers mono tabular; focus is a fill plus a slight
+   scale, never an outline, a border or a halo. The doubled root class outranks the sections'
+   scoped rules without !important.
+   Not built (SETTINGS.md §5, not approved): the "Search settings" field with its `/` key, the
+   Modules All / Installed / Detached filter, the mockup's Account section wording, the
+   Signature / Environment / Authenticator labels in Background trading, the disabled Vault
+   Delete with a tooltip. */
+
+/* ── Settings page switches. `.sx-v2` exists only in the Settings page (a section title the
+   module modals never show); `.sx-v1` is the label a Settings section title replaces. Outside
+   the Settings page (a module's broker modal) `.sx-v2` is hidden and `.sx-v1` shown. `.sx-wrap`
+   is a grouping box that flattens away. */
+.sx-v2.sx-v2.sx-v2 {
+  display: none;
+}
+:root .settings-module.settings-module .sx-v2 {
+  display: revert;
+}
+:root .settings-module.settings-module .sx-v1 {
+  display: none;
+}
+.sx-wrap {
+  display: contents;
+}
+
+/* ── Page frame: the settings nav replaces the module rail. Page ground, 12px off the header
+   and the window edges, a 252px nav card on the left, the content beside it. */
+:root .settings-module.settings-module {
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) 0;
+  background: var(--bg-page);
+}
+:root .settings-module.settings-module > .rail {
+  align-self: flex-start;
+  width: 252px;
+  max-height: calc(100% - var(--space-3));
+  padding: 10px var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module > .rail h1 {
+  margin: 0;
+  padding: 4px 10px 6px;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .settings-module.settings-module > .rail nav {
+  gap: 0;
+}
+:root .settings-module.settings-module > .rail .group {
+  margin: 0;
+  padding: 14px 10px 6px;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.07em;
+}
+:root .settings-module.settings-module > .rail .nav {
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module > .rail .nav:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module > .rail .nav.active {
+  background: var(--channel-1-bg);
+  box-shadow: inset 3px 0 0 var(--channel-1);
+  color: var(--channel-1-fg);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module > .rail .nav:focus-visible {
+  scale: var(--focus-scale-btn);
+  transform: none;
+}
+:root .settings-module.settings-module > .rail .ico {
+  width: 16px;
+  color: var(--text-muted);
+}
+:root .settings-module.settings-module > .rail .nav:hover .ico {
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module > .rail .nav.active .ico {
+  color: var(--channel-1);
+}
+:root .settings-module.settings-module > .content {
+  padding: 2px 0 var(--space-8);
+}
+:root .settings-module.settings-module > .content > * {
+  max-width: 1180px;
+}
+
+/* ── Page header: H1 22/600, an optional muted mono count on its baseline, one paragraph of
+   muted 13px under it (max 760px), the page's primary action top right. No dark band. */
+:root .settings-module.settings-module .sx-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin: 2px 0 14px;
+}
+:root .settings-module.settings-module .sx-head > .sx-titles {
+  min-width: 0;
+  max-width: 820px;
+}
+:root .settings-module.settings-module .sx-head :is(h1, h2) {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+}
+:root .settings-module.settings-module .sx-count {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+}
+:root .settings-module.settings-module .sx-count .num,
+:root .settings-module.settings-module .sx-count b {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+:root .settings-module.settings-module .sx-desc {
+  max-width: 760px;
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+:root .settings-module.settings-module .sx-head > .sx-actions {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* ── Section card: a white card holding a stack of sections split by the subtle inset line.
+   Cards stack 12px apart. */
+:root .settings-module.settings-module .sx-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .sx-card + .sx-card {
+  margin-top: var(--space-3);
+}
+
+/* Two-column section: 240px title column, controls on the right. */
+:root .settings-module.settings-module .sx-sec {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-4) 32px;
+  padding: 22px 24px;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .sx-sec:last-child,
+:root .settings-module.settings-module .sx-sec:has(+ .sx-foot) {
+  box-shadow: none;
+}
+:root .settings-module.settings-module .sx-sec h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .settings-module.settings-module .sx-sec .sx-d {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .settings-module.settings-module .sx-sec > .sx-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+/* Stacked section (inside a detail pane): title and description on one line, controls below. */
+:root .settings-module.settings-module .sx-sec.st {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: 18px 24px;
+}
+:root .settings-module.settings-module .sx-sec.st > .sx-sec-h {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+:root .settings-module.settings-module .sx-sec.st .sx-d {
+  margin: 0;
+}
+/* Danger zone: always last; the title in the down colour. */
+:root .settings-module.settings-module .sx-sec.danger h3 {
+  color: var(--down);
+}
+
+/* ── Fields: label 12/500 above, a 40px sunken field, hint 11.5 muted below. No border, no
+   ring; focus is the focus fill plus the field scale. */
+:root .settings-module.settings-module .sx-fl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+:root .settings-module.settings-module .sx-lab {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .sx-hint {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+:root .settings-module.settings-module .content :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select) {
+  height: 40px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-sunken);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module .content :where(textarea) {
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-sunken);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .content :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea):focus {
+  border: none;
+  background-color: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+/* A secret field: the input and its eye button in one sunken block. */
+:root .settings-module.settings-module .sx-secret {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 6px 0 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module .sx-secret:focus-within {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .settings-module.settings-module .sx-secret > input.sx-secret-in {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+}
+:root .settings-module.settings-module .sx-secret > input.sx-secret-in:focus {
+  background: transparent;
+  scale: 1;
+}
+.sx-secret {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sx-secret > input {
+  flex: 1;
+  min-width: 0;
+}
+.sx-secret > .sx-ia {
+  position: absolute;
+  right: 4px;
+}
+:root .settings-module.settings-module .sx-secret > .sx-ia {
+  position: static;
+}
+
+/* ── Buttons inside Settings: default = surface + ring (32px, radius 9), primary = --primary,
+   ghost = text, danger stays red text on the down ground. */
+:root .settings-module.settings-module .content :is(.btn, button.primary, button.danger, button.ghost):not(.pill, .solid) {
+  height: 32px;
+  padding: 0 12px;
+  gap: 7px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module .content .btn:not(.primary, .danger, .ghost, .pill, .solid) {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module .content .btn:not(.primary, .danger, .ghost, .pill, .solid):hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .settings-module.settings-module .content button.primary,
+:root .settings-module.settings-module .content .btn.primary {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+}
+:root .settings-module.settings-module .content :is(button.danger, .btn.danger):not(.ghost) {
+  background: var(--down-bg);
+  box-shadow: none;
+  color: var(--down);
+}
+:root .settings-module.settings-module .content :is(button.danger, .btn.danger):not(.ghost):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--down-bg) 80%, var(--down));
+}
+:root .settings-module.settings-module .content :is(button.ghost, .btn.ghost) {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+:root .settings-module.settings-module .content :is(button.ghost, .btn.ghost):hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module .content :is(button.ghost, .btn.ghost).danger {
+  color: var(--down);
+}
+:root .settings-module.settings-module .content :is(.btn, button.primary, button.danger, button.ghost):focus-visible {
+  transform: none;
+  scale: var(--focus-scale-btn);
+}
+/* The footer and header actions are 36px. */
+:root .settings-module.settings-module :is(.sx-foot, .sx-head) :is(.btn, button.primary, button.ghost, button.danger) {
+  height: 36px;
+}
+/* `.sx-dng`: the Danger zone button (down ground, down text, 36px, radius 10). */
+:root .settings-module.settings-module .content .sx-dng.sx-dng.sx-dng {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--down-bg);
+  box-shadow: none;
+  color: var(--down);
+}
+/* `.sx-ia`: a 30px icon action (an eye, a row edit). */
+.sx-ia {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+:root .settings-module.settings-module .sx-ia {
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module .sx-ia:hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module .sx-ia:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Sunken save footer: Discard (ghost) + Save changes (primary), right-aligned on Paper. */
+:root .settings-module.settings-module .sx-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 14px 20px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  margin: 0;
+  background: var(--bg-sunken);
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .sx-foot > .sx-foot-msg {
+  margin-right: auto;
+}
+
+/* ── Notes: 12px radius, icon + text. Neutral Paper, info Frost, success up, warning alert,
+   danger down. */
+:root .settings-module.settings-module .sx-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .settings-module.settings-module .sx-note > svg {
+  flex: none;
+  margin-top: 3px;
+  opacity: 1;
+  transform: none;
+}
+:root .settings-module.settings-module .sx-note.info {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+:root .settings-module.settings-module .sx-note.success {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .settings-module.settings-module .sx-note.warning {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .settings-module.settings-module .sx-note.danger {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .settings-module.settings-module .sx-note strong {
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .sx-note a {
+  color: var(--text-link);
+  font-weight: var(--weight-medium);
+}
+
+/* ── Switch: a 36×20 track, Teal when on, label to the right, hint under it. Applied to a
+   real checkbox (`input.sx-sw`), so keyboard and labels keep working. */
+:root .settings-module.settings-module input[type='checkbox'].sx-sw {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--data-6);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module input[type='checkbox'].sx-sw::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: left var(--dur-fast) ease;
+}
+:root .settings-module.settings-module input[type='checkbox'].sx-sw:checked {
+  background: var(--otw-teal);
+}
+:root:root[data-theme='dark'] .settings-module.settings-module input[type='checkbox'].sx-sw:checked {
+  background: var(--otw-teal-mid);
+}
+:root .settings-module.settings-module input[type='checkbox'].sx-sw:checked::after {
+  left: 18px;
+}
+:root .settings-module.settings-module input[type='checkbox'].sx-sw:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+:root .settings-module.settings-module input[type='checkbox'].sx-sw:focus-visible {
+  scale: var(--focus-scale-btn);
+}
+
+/* ── Status chips (DESIGN.md): mono 11/500, radius 5. cu up, cn neutral, cw warn, cd down. */
+:root .settings-module.settings-module .sx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+:root .settings-module.settings-module .sx-chip.cu {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .settings-module.settings-module .sx-chip.cn {
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+}
+:root .settings-module.settings-module .sx-chip.cw {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .settings-module.settings-module .sx-chip.cd {
+  background: var(--down-bg);
+  color: var(--down);
+}
+
+/* ── Selectable chips: Paper pill; selected = Frost + a 1px Teal inset at 25%. */
+:root .settings-module.settings-module .sx-ch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module .sx-ch:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module .sx-ch.on {
+  background: var(--channel-1-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--otw-teal) 25%, transparent);
+  color: var(--channel-1-fg);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Key chip (`.kc`): a vault key or a token, mono 11.5 on Paper. */
+:root .settings-module.settings-module .sx-kc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 6px;
+  background: var(--bg-sunken);
+  color: var(--channel-1-fg);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+/* ── Facts: a small muted label over a 13/500 value; numbers mono. */
+:root .settings-module.settings-module .sx-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) 28px;
+  margin: 0;
+}
+:root .settings-module.settings-module .sx-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+:root .settings-module.settings-module .sx-facts :is(dt, .sx-fact-l) {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .settings-module.settings-module .sx-facts :is(dd, .sx-fact-v) {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+
+/* ── Master-detail: a 300px list card (Add on top, rows with a status dot, a 13/600 name, a
+   muted sub-line, a lock when the row can trade), the detail card(s) on the right. Selected
+   row = Frost + the Teal inset accent, like the nav. */
+:root .settings-module.settings-module .sx-md {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+:root .settings-module.settings-module .sx-md > .sx-md-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .sx-md-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module .sx-md-row:hover {
+  background: var(--bg-sunken);
+}
+:root .settings-module.settings-module .sx-md-row.active {
+  background: var(--channel-1-bg);
+  box-shadow: inset 3px 0 0 var(--channel-1);
+}
+:root .settings-module.settings-module .sx-md > .sx-md-detail {
+  min-width: 0;
+}
+/* Desktop: the list card and the detail card are two blocks that scroll apart. The list card
+   sticks to the top of the page scroller at viewport height; only its rows scroll, the Add
+   button and the search stay in place. */
+@media (min-width: 768px) {
+  :root .settings-module.settings-module .sx-md {
+    gap: var(--space-4);
+  }
+  :root .settings-module.settings-module .sx-md > .sx-md-list {
+    position: sticky;
+    top: 0;
+    max-height: calc(100dvh - 120px);
+    overflow: hidden;
+  }
+  :root .settings-module.settings-module .sx-md > .sx-md-list > .list {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+  }
+}
+
+/* ── Tables: 50px rows on the subtle divider, header 11.5/500 muted, first column 600, row
+   actions as 30px icon buttons at the far right. */
+:root .settings-module.settings-module .sx-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .sx-tbl th {
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  white-space: nowrap;
+}
+:root .settings-module.settings-module .sx-tbl td {
+  height: 50px;
+  padding: 0 12px;
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+:root .settings-module.settings-module .sx-tbl tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .settings-module.settings-module .sx-tbl tbody tr:hover td {
+  background: var(--bg-subtle);
+}
+:root .settings-module.settings-module .sx-tbl :is(th, td):first-child {
+  padding-left: 20px;
+}
+
+/* ── Phone: the nav keeps its drop-down selector, cards and sections go one column. */
+@media (max-width: 767px) {
+  :root .settings-module.settings-module {
+    gap: 0;
+    padding: 0;
+  }
+  :root .settings-module.settings-module > .rail {
+    width: 100%;
+    max-height: min(55dvh, 440px);
+    border-radius: 0;
+  }
+  :root .settings-module.settings-module > .content {
+    padding: var(--space-3) var(--space-3) calc(var(--space-4) + 64px);
+  }
+  :root .settings-module.settings-module .sx-sec {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: 18px var(--space-4);
+  }
+  :root .settings-module.settings-module .sx-md {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .settings-module.settings-module .sx-head {
+    flex-wrap: wrap;
+  }
+}
+
+/* ── Flattening: the grouping boxes add no box of their own outside the Settings page. */
+.sx-card,
+.sx-sec,
+.sx-sec > .sx-body {
+  display: contents;
+}
+
+/* ── Step 1: Account. Card 1: Username, Password (New + Confirm with eye buttons), Current
+   password, then the sunken footer (Discard, Save changes). Card 2: Log out on the down ground.
+   Section titles use the app's labels (the mockup's "The name you sign in with", "Confirm it's
+   you" and "Session" are not approved). */
+:root .settings-module.settings-module .content .form:has(> .sx-card) {
+  gap: 0;
+}
+:root .settings-module.settings-module .acc-w1 {
+  max-width: 420px;
+}
+:root .settings-module.settings-module .acc-w2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 620px;
+}
+:root .settings-module.settings-module .acc-msg {
+  padding: 0 24px 14px;
+}
+:root .settings-module.settings-module .acc-msg .ok {
+  color: var(--up);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .acc-discard,
+:root .settings-module.settings-module .acc-session .sx-dng {
+  display: inline-flex;
+}
+:root .settings-module.settings-module .acc-session {
+  margin-top: var(--space-3);
+}
+:root .settings-module.settings-module .email-row .email {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+.field > .sx-secret {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+@media (max-width: 600px) {
+  :root .settings-module.settings-module .acc-w2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Step 2: Modules. Header "Modules" with the installed count beside it, the description, a
+   search field (name and description), then the modules A to Z as a two-column card grid:
+   38px Frost icon tile, name + status chip, one-line description, Detach (red text) or Install
+   on the right. The All / Installed / Detached filter is not approved and not built. */
+:root .settings-module.settings-module .mods {
+  max-width: 1180px;
+}
+:root .settings-module.settings-module .mods > .head {
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 2px 0 0;
+}
+:root .settings-module.settings-module .mods > .head h2 {
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+}
+:root .settings-module.settings-module .mods > .head .total {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .mods > p.muted.small {
+  max-width: 820px;
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+:root .settings-module.settings-module .mods-tools {
+  display: flex;
+  margin: 14px 0 10px;
+}
+:root .settings-module.settings-module .mods-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(380px, 100%);
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module .mods-search:focus-within {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .settings-module.settings-module .mods-search:focus-within svg {
+  color: var(--field-accent);
+}
+:root .settings-module.settings-module .content .mods-search input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+}
+:root .settings-module.settings-module .content .mods-search input:focus {
+  background: transparent;
+  scale: 1;
+}
+:root .settings-module.settings-module .mods .list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+:root .settings-module.settings-module .mods .list li {
+  display: grid;
+  grid-template-columns: 38px auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 14px 14px 14px 16px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .mods .list li.none {
+  display: block;
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+}
+:root .settings-module.settings-module .mods .list .ico {
+  grid-row: 1 / 3;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  border-radius: 11px;
+  background: var(--channel-1-bg);
+  color: var(--channel-1);
+}
+:root .settings-module.settings-module .mods .list .label {
+  display: contents;
+}
+:root .settings-module.settings-module .mods .list .name {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .mods .list .desc {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+:root .settings-module.settings-module .mods .list .badge {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+}
+:root .settings-module.settings-module .mods .list li > button {
+  grid-column: 4;
+  grid-row: 1 / 3;
+}
+:root .settings-module.settings-module .mods .list li > button.ghost.danger {
+  padding: 0 8px;
+  color: var(--down);
+}
+@media (max-width: 900px) {
+  :root .settings-module.settings-module .mods .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Shared: the themed picker (Dropdown) and plain fields inside Settings sit on the sunken
+   ground like every field: 40px, no frame; an open picker shows the focus fill. */
+:root .settings-module.settings-module .content .dd .trigger {
+  height: 40px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .content .dd .trigger:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .settings-module.settings-module .content .dd .trigger[aria-expanded='true'] {
+  background: var(--field-bg-focus);
+}
+
+/* ── Step 3: Brokers. Header, then the master-detail: the account list card (Add account on
+   top, rows with the status dot, name, "provider · modules · Trading", a lock when the row can
+   trade) and the detail card: name + provider, the reach as chips, API docs top right, the
+   key note (real bold), the broker facts, then stacked sections Name, Modules, the broker's
+   settings, API keys (vault hint, one row per key, Test connection) and the Danger zone. Below,
+   the "Risk and kill switch" card: Kill switch top right, Halts in force, Halt policy. */
+:root .settings-module.settings-module .bk-section {
+  gap: var(--space-3);
+}
+:root .settings-module.settings-module .bk-section > .sx-head {
+  margin-bottom: 0;
+}
+:root .settings-module.settings-module .bk-section > .sx-desc {
+  margin: -8px 0 2px;
+}
+:root .settings-module.settings-module .bk-section .sx-md > .left {
+  gap: 4px;
+  padding: var(--space-2);
+  border-right: none;
+}
+:root .settings-module.settings-module .bk-section .addbtn {
+  height: 36px;
+  margin-bottom: 4px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module .bk-section .addbtn:hover,
+:root .settings-module.settings-module .bk-section .addbtn.active {
+  background: var(--bg-subtle);
+}
+:root .settings-module.settings-module .bk-section .addbtn:focus-visible {
+  scale: var(--focus-scale-btn);
+}
+:root .settings-module.settings-module .bk-section .list {
+  gap: 2px;
+}
+:root .settings-module.settings-module .bk-section .sx-md-row .dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  background: var(--down);
+}
+:root .settings-module.settings-module .bk-section .sx-md-row .dot.ok {
+  background: var(--up);
+}
+:root .settings-module.settings-module .bk-section .sx-md-row .nm {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .bk-section .sx-md-row .prov {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .settings-module.settings-module .bk-section .bk-lock {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-muted);
+}
+:root .settings-module.settings-module .bk-section .sx-md-detail {
+  gap: var(--space-3);
+}
+:root .settings-module.settings-module .bk-section .bk-card .bk-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px 10px;
+}
+:root .settings-module.settings-module .bk-section .bk-top .head {
+  gap: 8px;
+}
+:root .settings-module.settings-module .bk-section .bk-top .name {
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .settings-module.settings-module .bk-section .bk-top .provlbl {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .bk-section .bk-top .docs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module .bk-section .bk-top .docs:hover {
+  background: var(--bg-subtle);
+}
+:root .settings-module.settings-module .bk-section .bk-reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: -4px;
+}
+:root .settings-module.settings-module .bk-section .bk-reach .sx-chip {
+  font-family: var(--font-sans);
+  text-transform: none;
+}
+:root .settings-module.settings-module .bk-section .readonly.sx-note {
+  max-width: none;
+  color: var(--text-secondary);
+}
+:root .settings-module.settings-module .bk-section .readonly.sx-note strong {
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module .bk-section .bk-top .rate {
+  max-width: none;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.5;
+}
+/* Name, the broker's settings: a 40px field with its own Save next to it. */
+:root .settings-module.settings-module .bk-section .fldrow {
+  gap: 8px;
+}
+:root .settings-module.settings-module .bk-section .fldrow > input {
+  flex: 1;
+  max-width: 440px;
+}
+:root .settings-module.settings-module .bk-section .fldrow > .btn {
+  height: 40px;
+}
+:root .settings-module.settings-module .bk-section .chips {
+  gap: 8px;
+}
+:root .settings-module.settings-module .bk-section .chip.sx-ch.implied {
+  border: none;
+}
+:root .settings-module.settings-module .bk-section .chip.sx-ch.trade {
+  margin-left: 0;
+}
+:root .settings-module.settings-module .bk-section .chip.sx-ch.trade.on {
+  background: var(--warn-bg);
+  box-shadow: none;
+  color: var(--warn);
+}
+:root .settings-module.settings-module .bk-section .settings.box {
+  gap: var(--space-3);
+  max-width: 520px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+:root .settings-module.settings-module .bk-section .settings .fld {
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .bk-section .settings .help {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+  line-height: 1.45;
+}
+:root .settings-module.settings-module .bk-section .settings .setactions {
+  margin-top: 2px;
+}
+/* API keys: the vault hint reads as the section's description; one row per key. */
+:root .settings-module.settings-module .bk-section .vaulthint {
+  margin: -4px 0 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .bk-section .vaulthint a {
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .bk-section .secrets {
+  gap: 10px;
+}
+:root .settings-module.settings-module .bk-section .secret {
+  align-items: center;
+  gap: 8px;
+}
+:root .settings-module.settings-module .bk-section .secret :is(.state, .sname, .btn) {
+  margin-top: 0;
+}
+:root .settings-module.settings-module .bk-section .secret .sname {
+  width: auto;
+  min-width: 96px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .bk-section .secret .state {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  width: 58px;
+  color: var(--down);
+  font-size: 11.5px;
+}
+:root .settings-module.settings-module .bk-section .secret .state.set {
+  color: var(--up);
+}
+:root .settings-module.settings-module .bk-section .secret .state.plugged {
+  color: var(--text-link);
+}
+:root .settings-module.settings-module .bk-section .secret .btn {
+  height: 38px;
+}
+:root .settings-module.settings-module .bk-section .secret .btn.danger {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--down);
+}
+:root .settings-module.settings-module .bk-section .secret .picker .btn {
+  height: 38px;
+}
+:root .settings-module.settings-module .bk-section .secret .picker .dd .trigger {
+  height: 38px;
+}
+:root .settings-module.settings-module .bk-section .secret .picker a.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+:root .settings-module.settings-module .bk-section .secret .picker a.icon:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module .bk-section .setactions > .btn.ghost {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module .bk-section .testout {
+  font-size: 12.5px;
+  color: var(--up);
+}
+:root .settings-module.settings-module .bk-section .testout.bad {
+  color: var(--warn);
+}
+:root .settings-module.settings-module .bk-section .dangerzone {
+  margin: 0;
+}
+:root .settings-module.settings-module .bk-section .sx-md-detail > .ui-error,
+:root .settings-module.settings-module .bk-section .sx-md-detail > :is(p, div):last-child:not(.sx-card) {
+  margin: 0;
+}
+:root .settings-module.settings-module .bk-section .sx-md-detail > .note {
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+}
+/* Add account: the same card, the form stacked in it, Cancel / Create in the sunken footer. */
+:root .settings-module.settings-module .bk-section .addform.sx-card {
+  gap: var(--space-3);
+  max-width: none;
+  padding: 22px 24px 0;
+}
+:root .settings-module.settings-module .bk-section .addform h3 {
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .bk-section .addform > .fld,
+:root .settings-module.settings-module .bk-section .addform > .settings,
+:root .settings-module.settings-module .bk-section .addform > .secrets {
+  max-width: 520px;
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .bk-section .addform .secret .sname {
+  min-width: 96px;
+}
+:root .settings-module.settings-module .bk-section .addform > .sx-foot {
+  margin: 6px -24px 0;
+}
+
+/* Risk and kill switch: its own card; header row (title, hint, Kill switch), then two-column
+   sections. No halt = the success note; the policy's current period sits in its description. */
+:root .settings-module.settings-module .bk-section .risk {
+  gap: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .bk-section .risk .rhead {
+  padding: 22px 24px 8px;
+}
+:root .settings-module.settings-module .bk-section .risk .rhead h3 {
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .settings-module.settings-module .bk-section .risk .rhead .hint {
+  max-width: 720px;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  line-height: 1.5;
+}
+:root .settings-module.settings-module .bk-section .risk .killout {
+  padding: 0 24px 8px;
+}
+:root .settings-module.settings-module .bk-section .risk .block {
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+:root .settings-module.settings-module .bk-section .risk .halts li {
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .bk-section .risk .halts .mono {
+  font-size: 12px;
+}
+:root .settings-module.settings-module .bk-section .risk .rk-ico {
+  display: inline-flex;
+  margin-top: 1px;
+}
+:root .settings-module.settings-module .bk-section .risk .pgrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 620px;
+}
+:root .settings-module.settings-module .bk-section .risk .fld {
+  gap: 6px;
+}
+:root .settings-module.settings-module .bk-section .risk .fld > span {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .bk-section .risk .check {
+  gap: 10px;
+  margin-top: 4px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .bk-section .risk .check.off {
+  opacity: 1;
+}
+:root .settings-module.settings-module .bk-section .risk .rk-swhint {
+  margin: -6px 0 0 46px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .settings-module.settings-module .bk-section .risk > .ui-error {
+  margin: 0 24px 16px;
+}
+@media (max-width: 767px) {
+  :root .settings-module.settings-module .bk-section .risk .pgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+:root .settings-module.settings-module .bk-section .risk .hint.sx-note {
+  max-width: none;
+  color: var(--up);
+}
+
+/* ── Step 4: broker trading sections, inside the detail card: experimental note (warn), Live
+   trading (state chip, facts, lock-off note, Turn on as the primary), Background trading
+   (state, signatures with the IN FORCE chip, Turn off), Orders (stat facts in mono, refused in
+   the down colour, Risk limits and Cancel all orders), Paper account. Each block loses its own
+   frame: the stacked section is the frame. The mockup's Signature / Environment / Authenticator
+   labels are not approved: the signature rows keep the app's text. */
+:root .settings-module.settings-module .bk-card :is(.live, .bg, .paper, .orders).box {
+  gap: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+:root .settings-module.settings-module .bk-card .experimental.sx-note {
+  border: none;
+}
+:root .settings-module.settings-module .bk-card .experimental.sx-note strong {
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .bk-card :is(.live, .bg) .head {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+:root .settings-module.settings-module .bk-card :is(.live, .bg) .title,
+:root .settings-module.settings-module .bk-card :is(.paper, .orders) > .sname {
+  width: auto;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .settings-module.settings-module .bk-card :is(.live, .bg) .state {
+  margin-left: 0;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+  text-transform: uppercase;
+}
+:root .settings-module.settings-module .bk-card .live .state.on {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .settings-module.settings-module .bk-card .bg .state.on {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .settings-module.settings-module .bk-card :is(.live, .bg, .paper) .hint {
+  max-width: none;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .settings-module.settings-module .bk-card .live .facts {
+  gap: var(--space-3) 28px;
+}
+:root .settings-module.settings-module .bk-card .live .facts dt {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .settings-module.settings-module .bk-card .live .facts dd {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .bk-card .live .facts dd.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .settings-module.settings-module .bk-card .live .facts dd.ok {
+  color: var(--text-link);
+}
+:root .settings-module.settings-module .bk-card .live .facts dd.bad {
+  color: var(--warn);
+}
+:root .settings-module.settings-module .bk-card .live :is(.lock-off, .untested) {
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .settings-module.settings-module .bk-card .live .canary {
+  color: var(--warn);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .bk-card .live .badge.e2d {
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+}
+/* Turn on live trading is the section's one primary action (SETTINGS.md §3). */
+:root .settings-module.settings-module .content .bk-card .live .actions .btn.danger {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+}
+:root:root:not([data-theme='dark']) .settings-module .bk-card .live .actions .btn.danger :where(svg) {
+  color: var(--accent);
+}
+:root .settings-module.settings-module .content .bk-card .bg .actions .btn.danger {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--primary-fg);
+}
+:root .settings-module.settings-module .bk-card .bg .history {
+  gap: 6px;
+}
+:root .settings-module.settings-module .bk-card .bg .history li {
+  gap: 14px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .bk-card .bg .history .link {
+  color: var(--text-link);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .settings-module.settings-module .bk-card .bg .history .muted {
+  color: var(--text-secondary);
+}
+:root .settings-module.settings-module .bk-card .bg .history .tag {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--up-bg);
+  color: var(--up);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+  text-transform: uppercase;
+}
+/* Orders: the stats as facts, mono 20 tabular, refused in the down colour. */
+:root .settings-module.settings-module .bk-card .orders .metrics {
+  gap: var(--space-3) 28px;
+}
+:root .settings-module.settings-module .bk-card .orders .metrics dt {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .settings-module.settings-module .bk-card .orders .metrics dd {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-number);
+}
+:root .settings-module.settings-module .bk-card .orders .metrics dd.bad {
+  color: var(--down);
+}
+:root .settings-module.settings-module .bk-card .orders .setactions {
+  margin-top: 4px;
+}
+/* Paper account: summary, funded line, cash moves, history. */
+:root .settings-module.settings-module .bk-card .paper .cash {
+  gap: 8px;
+}
+:root .settings-module.settings-module .bk-card .paper .cash input {
+  max-width: 180px;
+}
+:root .settings-module.settings-module .bk-card .paper .note {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .bk-card .paper .history summary {
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  cursor: pointer;
+}
+:root .settings-module.settings-module .bk-card .paper .history .when {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Step 5: Vault. Header with New vault (primary) top right, the description with the key
+   examples in key chips and the tracking note, search, then the vault table in one card: Vault
+   (sortable, 600), Keys as key chips "name · n", Usage (no limit muted; a bar + used / max when
+   capped), In use (count, or the UNUSED chip), Edit and Delete as 30px icon buttons. Delete stays
+   disabled (40%) with its tooltip while a module uses the vault, and keeps the app's two-click
+   confirmation (the label shows while armed). */
+:root .settings-module.settings-module .vt > .head {
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+:root .settings-module.settings-module .vt > .head h2 {
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+}
+:root .settings-module.settings-module .content .vt > .head button.primary {
+  height: 36px;
+  border: none;
+  letter-spacing: 0;
+}
+:root:root:not([data-theme='dark']) .settings-module .vt > .head button.primary :where(svg) {
+  color: var(--accent);
+}
+:root .settings-module.settings-module .vt > p.muted.small {
+  max-width: 820px;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  line-height: 1.6;
+}
+:root .settings-module.settings-module .vt-kc {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--channel-1-fg);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 20px;
+}
+:root .settings-module.settings-module .content .vt > .search {
+  max-width: 340px;
+  margin-top: 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .vt .tablewrap {
+  margin: 12px 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .vt .sx-tbl th {
+  padding: 10px 12px 8px;
+}
+:root .settings-module.settings-module .vt .sx-tbl td {
+  border-bottom: none;
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module .vt .sx-tbl .strong {
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .vt .sort {
+  gap: 3px;
+}
+:root .settings-module.settings-module .vt .sort svg {
+  color: var(--text-link);
+}
+:root .settings-module.settings-module .vt .chips {
+  gap: 6px;
+}
+:root .settings-module.settings-module .vt .chip.sx-kc {
+  border: none;
+}
+:root .settings-module.settings-module .vt-usage {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .settings-module.settings-module .vt-usage.none {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+:root .settings-module.settings-module .vt-bar.sx-v2 {
+  display: inline-block;
+  position: relative;
+  width: 68px;
+  height: 4px;
+  margin-right: 10px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-sunken);
+  vertical-align: middle;
+}
+:root .settings-module.settings-module .vt-bar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--otw-teal-mid);
+}
+:root .settings-module.settings-module .vt-inuse {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+:root .settings-module.settings-module .vt .actions {
+  width: 1%;
+  padding-right: 12px;
+}
+:root .settings-module.settings-module .content .vt button.ghost.vt-act {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+:root .settings-module.settings-module .content .vt button.ghost.vt-act:hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module .content .vt button.ghost.vt-act.danger:hover:not(:disabled) {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .settings-module.settings-module .content .vt button.ghost.vt-act:disabled {
+  opacity: 0.4;
+}
+:root .settings-module.settings-module .vt .vt-act:not(.armed) .vt-lbl {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+:root .settings-module.settings-module .content .vt button.ghost.vt-act.armed {
+  width: auto;
+  padding: 0 10px;
+  gap: 6px;
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .settings-module.settings-module .vt .notes.sx-note {
+  display: flex;
+  margin: 0;
+  padding: 12px 14px 12px 30px;
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .vt .sx-tbl th:nth-child(4) {
+  text-align: right;
+}
+
+/* ── Steps 6+: the remaining pages share one page skin. The page title (the section's first h2,
+   or the h2 in its head row) is the 22/600 H1, the paragraph under it the muted description;
+   cards stack 12px apart; messages sit above a card's footer. */
+:root .settings-module.settings-module .content > .section > h2:first-child,
+:root .settings-module.settings-module .content > .section > .head:first-child :is(h2, h1),
+:root .settings-module.settings-module .content > .section > header:first-child :is(h2, h1) {
+  margin: 2px 0 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+  text-transform: none;
+}
+:root .settings-module.settings-module .content > .section > :is(h2:first-child, .head:first-child) + p:is(.muted, .lead) {
+  max-width: 760px;
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+:root .settings-module.settings-module .content > .section > p + :is(.sx-card, form),
+:root .settings-module.settings-module .content > .section > h2:first-child + :is(.sx-card, form) {
+  margin-top: 14px;
+}
+:root .settings-module.settings-module .content > .section > .sx-card + :is(.sx-card, form) {
+  margin-top: var(--space-3);
+}
+:root .settings-module.settings-module .sx-msg {
+  padding: 0 24px 14px;
+}
+:root .settings-module.settings-module .sx-msg .ok {
+  margin: 0;
+  color: var(--up);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .sx-discard {
+  display: inline-flex;
+}
+/* A switch row inside a section: the switch, then its label. */
+:root .settings-module.settings-module .sx-sec :is(label.toggle, label.toggle-field) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  cursor: pointer;
+}
+
+/* ── Step 6: Appearance and Defaults: two-column sections, Defaults ends in the sunken footer
+   (Discard puts the loaded values back, Save). Language saves on its own, in its own card. */
+:root .settings-module.settings-module .content > .section:has(> .sx-card) {
+  max-width: 1180px;
+}
+:root .settings-module.settings-module .content > .section .block:has(> label.toggle) {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+:root .settings-module.settings-module .df-w {
+  max-width: 420px;
+}
+:root .settings-module.settings-module .content > .section form.form:has(> .sx-card) {
+  gap: 0;
+  max-width: none;
+}
+:root .settings-module.settings-module .content .field.lang.df-w {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+/* ── Step 7: Security. Page title, then one card: every block (Social sign-in, Two-factor
+   authentication, Trading lock, Active sessions, Request timeout) is a two-column row, its
+   header (title + lead) on the left, its controls on the right, rows split by the subtle line.
+   Status lines read as chips (on = up, off = warn); sessions as a table; Revoke stays red. */
+:root .settings-module.settings-module .sec {
+  gap: 0;
+}
+:root .settings-module.settings-module .sec > .sx-head {
+  margin-bottom: 14px;
+}
+:root .settings-module.settings-module .sec > .sec-card {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .sec-card > header {
+  grid-column: 1;
+  padding: 22px 32px 22px 24px;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .sec-card > :not(header) {
+  grid-column: 2;
+  min-width: 0;
+}
+:root .settings-module.settings-module .sec-card > header h2 {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .settings-module.settings-module .sec-card > header .lead {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .settings-module.settings-module .sec-card > .card,
+:root .settings-module.settings-module .sec-card > :not(header) {
+  gap: 10px;
+  padding: 22px 24px 22px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .sec-card > :nth-last-child(1),
+:root .settings-module.settings-module .sec-card > header:nth-last-child(2) {
+  box-shadow: none;
+}
+:root .settings-module.settings-module .sec-card .state {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .sec-card .state.on {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .settings-module.settings-module .sec-card .row:has(> .state) {
+  justify-content: space-between;
+}
+:root .settings-module.settings-module .sec-card .muted.small {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+:root .settings-module.settings-module .sec-card :is(.uri, .secret) {
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+:root .settings-module.settings-module .sec-card .enroll {
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .sec-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .sec-card th {
+  padding: 0 12px 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+:root .settings-module.settings-module .sec-card td {
+  height: 44px;
+  padding: 0 12px 0 0;
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .sec-card td.mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .sec-card .badge {
+  margin-left: 6px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--up-bg);
+  color: var(--up);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 19px;
+  text-transform: uppercase;
+}
+:root .settings-module.settings-module .sec-card .row > input[type='number'] {
+  width: 120px;
+  font-family: var(--font-mono);
+}
+@media (max-width: 900px) {
+  :root .settings-module.settings-module .sec > .sec-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .settings-module.settings-module .sec-card > :is(header, :not(header)) {
+    grid-column: 1;
+  }
+  :root .settings-module.settings-module .sec-card > header {
+    padding: 18px 16px 4px;
+    box-shadow: none;
+  }
+  :root .settings-module.settings-module .sec-card > :not(header) {
+    padding: 8px 16px 18px;
+  }
+}
+:root .settings-module.settings-module .sec-card .row > span.muted {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+
+/* ── Step 8: Network. One card: Mode (the four exposure choices as selectable rows: Frost +
+   Teal inset when picked) and the chosen mode's fields, then the sunken footer (Discard puts the
+   loaded values back, Save). The restart notice after a save is the warning note with the
+   commands. Saving still goes through the same call and validation. */
+:root .settings-module.settings-module .content > .section:has(> form .modes) {
+  max-width: 1180px;
+}
+:root .settings-module.settings-module .content form:has(.modes) {
+  gap: 0;
+  margin-top: 14px;
+}
+:root .settings-module.settings-module .modes {
+  gap: 6px;
+  max-width: 620px;
+  margin: 0;
+  padding: 0;
+}
+:root .settings-module.settings-module .modes .mode {
+  gap: 12px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-sunken);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .settings-module.settings-module .modes .mode:hover {
+  background: var(--bg-subtle);
+}
+:root .settings-module.settings-module .modes .mode.sel {
+  background: var(--channel-1-bg);
+  box-shadow: inset 3px 0 0 var(--channel-1);
+}
+:root .settings-module.settings-module .modes .mode input {
+  accent-color: var(--otw-teal);
+}
+:root .settings-module.settings-module .modes .mode-label {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .modes .mode.sel .mode-label {
+  color: var(--channel-1-fg);
+}
+:root .settings-module.settings-module .modes .mode-hint {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+:root .settings-module.settings-module .sx-sec:has(.modes) + .sx-sec .sx-body {
+  max-width: 620px;
+}
+:root .settings-module.settings-module .sx-sec .field > span {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .sx-sec .field > small {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+:root .settings-module.settings-module .content .restart.sx-note {
+  display: block;
+  max-width: 1180px;
+  margin-top: var(--space-3);
+  padding: 14px 16px;
+  border: none;
+}
+:root .settings-module.settings-module .sx-msg .err {
+  color: var(--down);
+  font-size: var(--text-13);
+}
+
+/* ── Step 9: Data connectors: the Brokers master-detail (the section carries `.bk-section`), plus
+   the list's search + A-Z sort, the usage pie on capped rows, the keyless / live tags as chips,
+   the test sample table and the usage limit block. */
+:root .settings-module.settings-module .cn-section .filter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+:root .settings-module.settings-module .content .cn-section .filter input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+}
+:root .settings-module.settings-module .cn-section .sortbtn {
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+}
+:root .settings-module.settings-module .cn-section .bk-top .tag {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 19px;
+  text-transform: uppercase;
+}
+:root .settings-module.settings-module .cn-section .bk-top .tag.live {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .settings-module.settings-module .cn-section .rate.live {
+  color: var(--up);
+}
+:root .settings-module.settings-module .cn-section .sample {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+:root .settings-module.settings-module .cn-section :is(.limitbox, .limit) {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+:root .settings-module.settings-module .cn-section .limitbox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+:root .settings-module.settings-module .cn-section .limit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+:root .settings-module.settings-module .cn-section .usage {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .content .cn-section .limit .num {
+  width: 110px;
+  font-family: var(--font-mono);
+}
+:root .settings-module.settings-module .cn-section .sx-md-detail > .sx-card .note {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* ── Steps 10-11: Market sessions and Exchanges. Header with its action top right (36px ring
+   button), description, then one card: sessions as 50px rows (name 600, times and days mono,
+   Edit / Delete), the session form as a card of its own; exchanges as a table card with the
+   search and the All / Open / Closed segmented filter above it, code mono with the status dot,
+   holidays as mono chips. */
+:root .settings-module.settings-module :is(.ms-section, .ex-section) > .head {
+  align-items: center;
+}
+:root .settings-module.settings-module .content :is(.ms-section, .ex-section) > .head .btn {
+  height: 36px;
+  padding: 0 12px;
+}
+:root .settings-module.settings-module .ms-section {
+  max-width: 1180px;
+}
+:root .settings-module.settings-module .ms-section > .list {
+  margin-top: 14px;
+  padding: 4px 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .ms-section > .list > li {
+  min-height: 50px;
+  gap: 18px;
+  padding: 6px 12px 6px 20px;
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .ms-section > .list > li:last-child {
+  box-shadow: none;
+}
+:root .settings-module.settings-module .ms-section > .list .name {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .ms-section > .list > li > .muted {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .settings-module.settings-module .ms-section .form {
+  margin-top: 14px;
+  padding: 18px 24px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .ms-section .list .form {
+  margin: 6px 0;
+  box-shadow: none;
+  background: var(--bg-subtle);
+}
+:root .settings-module.settings-module .ms-section .form .f {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .ms-section .day {
+  height: 30px;
+  padding: 0 11px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .ms-section .day.on {
+  background: var(--channel-1-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--otw-teal) 25%, transparent);
+  color: var(--channel-1-fg);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .ms-section .form input[type='time'] {
+  font-family: var(--font-mono);
+}
+
+:root .settings-module.settings-module .ex-section {
+  max-width: 1180px;
+}
+:root .settings-module.settings-module .ex-section .callout {
+  max-width: 820px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .ex-section .callout a {
+  color: var(--text-link);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .ex-section .filters {
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+:root .settings-module.settings-module .content .ex-section .filters .search {
+  max-width: 340px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .ex-section .seg {
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .settings-module.settings-module .ex-section .seg button {
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .ex-section .seg button.on {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .ex-section table {
+  width: 100%;
+  overflow: hidden;
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .ex-section th {
+  padding: 10px 12px 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+:root .settings-module.settings-module .ex-section td {
+  padding: 10px 12px;
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  vertical-align: top;
+}
+:root .settings-module.settings-module .ex-section tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .settings-module.settings-module .ex-section tr.home td {
+  background: var(--bg-selected);
+}
+:root .settings-module.settings-module .ex-section tr.home td:first-child {
+  box-shadow: inset 3px 0 0 var(--otw-teal), inset 0 -1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .ex-section td.code {
+  padding-left: 20px;
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .ex-section .dot {
+  background: var(--text-muted);
+}
+:root .settings-module.settings-module .ex-section .dot.open {
+  background: var(--up);
+}
+:root .settings-module.settings-module .ex-section td .name {
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .ex-section td:nth-child(3) > div:first-child {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .settings-module.settings-module .ex-section .chip {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 19px;
+}
+:root .settings-module.settings-module .ex-section .chip.half {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .settings-module.settings-module .ex-section .warn {
+  color: var(--warn);
+}
+
+/* ── Step 11: Notifications: the channel master-detail (the section carries `.bk-section`): the
+   list card starts with the add-by-kind buttons; the detail card holds the name, kind, tags, the
+   enable switch, Test, then stacked sections Modules, Settings, the secret, Danger zone. The two
+   browser sounds sit in their own card as two-column sections. */
+:root .settings-module.settings-module .nt-section .addlbl {
+  padding: 4px 4px 2px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .nt-section .kinds {
+  gap: 6px;
+  margin-bottom: 6px;
+}
+:root .settings-module.settings-module .nt-section .kind {
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .nt-section .kind:hover {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+:root .settings-module.settings-module .nt-section .sx-md-row .dot.warn {
+  background: var(--otw-amber);
+}
+:root .settings-module.settings-module .nt-section .sx-md-row .sub {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .settings-module.settings-module .nt-section .bk-top .tag {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 19px;
+  text-transform: uppercase;
+}
+:root .settings-module.settings-module .nt-section .bk-top .tag.bad {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .settings-module.settings-module .nt-section .bk-top .kindlbl {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .nt-section .bk-top .onoff {
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .nt-section .testbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .nt-section .warnline {
+  color: var(--warn);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .nt-section .test {
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .nt-section .test.ok {
+  color: var(--up);
+}
+:root .settings-module.settings-module .nt-section .test.bad {
+  color: var(--down);
+}
+:root .settings-module.settings-module .nt-section .bk-card .form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 620px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+:root .settings-module.settings-module .nt-section .bk-card .form .sname {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .nt-section .nt-sounds {
+  margin-top: var(--space-3);
+}
+:root .settings-module.settings-module .nt-section .sound {
+  gap: 8px;
+  max-width: 520px;
+}
+:root .settings-module.settings-module .nt-section .sound .btn {
+  height: 40px;
+}
+
+/* ── Shared by MCP, Backup, Update, Network: a command block is the Abyss code block in both
+   themes (mono 12.5, its own sideways scroll), Copy a raised button on it. Notes lists read as
+   the neutral note. */
+:root .settings-module.settings-module .content .block:has(> pre) {
+  margin: 4px 0;
+  border: none;
+  border-radius: 12px;
+  background: var(--otw-abyss);
+}
+:root .settings-module.settings-module .content .block:has(> pre) > pre {
+  color: var(--text-on-band);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+:root .settings-module.settings-module .content .block:has(> pre) > .copy {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-band-raised);
+  color: var(--text-on-band);
+  font-size: var(--text-12);
+}
+:root .settings-module.settings-module .content .block:has(> pre) > .copy:hover {
+  color: var(--text-on-band-accent);
+}
+:root .settings-module.settings-module .content ul.notes {
+  margin: 4px 0 0;
+  padding: 12px 14px 12px 30px;
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* ── Step 12: MCP. Header with the gateway switch, description, the off notice as the warning
+   note, then four cards: Access tokens (search, table, New token), Call log, Connect an agent
+   (client tabs as a segmented control, the command block, notes), OAuth sign-in (its switch). */
+:root .settings-module.settings-module .mcp-section {
+  max-width: 1180px;
+}
+:root .settings-module.settings-module .mcp-section > .head {
+  align-items: center;
+}
+:root .settings-module.settings-module .mcp-section .switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .mcp-section .banner {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .mcp-section > .mcp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: var(--space-3);
+  padding: 18px 24px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .mcp-section > .mcp-card > :not(button, .head, .tabs) {
+  align-self: stretch;
+}
+:root .settings-module.settings-module .mcp-section > .mcp-card > .oauth-head {
+  margin: 0;
+}
+:root .settings-module.settings-module .mcp-card h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .settings-module.settings-module .mcp-card > p.muted.small {
+  margin: -4px 0 4px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+:root .settings-module.settings-module .mcp-card > .head {
+  align-self: stretch;
+}
+:root .settings-module.settings-module .content .mcp-card > .search {
+  max-width: 340px;
+}
+:root .settings-module.settings-module .mcp-card .tablewrap {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+:root .settings-module.settings-module .mcp-card :is(table) th {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .settings-module.settings-module .mcp-card :is(table) td {
+  height: 44px;
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .mcp-card .tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+}
+:root .settings-module.settings-module .mcp-card .tab {
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .mcp-card .tab.active {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Step 13: External control, Speech & shortcut, Voice commands. These pages already read as
+   cards: the V2 skin swaps their frames for the surface ring (radius 14), the boxed on/off
+   checkboxes for switches, uppercase table heads for sentence case, the info banners for the
+   notes, and drops the second frame around the notes list (one control, one frame). */
+:root .settings-module.settings-module :is(.xc-section, .vo-section, .vc-section) {
+  max-width: 1180px;
+}
+:root .settings-module.settings-module :is(.xc-section, .vo-section, .vc-section) > header.head .heading .muted.small {
+  max-width: 760px;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+:root .settings-module.settings-module :is(.xc-section, .vo-section, .vc-section) > header.head h2 {
+  margin-top: 2px;
+}
+:root .settings-module.settings-module :is(.xc-section, .vo-section) .switch {
+  gap: 10px;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module :is(.xc-section, .vo-section, .vc-section) :is(.card, .bindings-card, .list-card, .how) {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module :is(.xc-section, .vo-section, .vc-section) .card-head h3 {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module :is(.xc-section, .vo-section, .vc-section) .card-head h3 .count {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+}
+:root .settings-module.settings-module :is(.xc-section, .vo-section, .vc-section) :is(.notes-card, .banner) {
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+:root .settings-module.settings-module :is(.xc-section, .vo-section, .vc-section) .banner {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .settings-module.settings-module .content :is(.xc-section, .vo-section, .vc-section) .notes-card ul.notes {
+  margin: 0;
+  padding: 0 0 0 16px;
+  border-radius: 0;
+  background: transparent;
+}
+:root .settings-module.settings-module :is(.xc-section, .vo-section, .vc-section) :is(.notes-icon, .banner-icon, .how-icon) {
+  border: none;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-link);
+}
+:root .settings-module.settings-module :is(.xc-section, .vc-section) .tablewrap {
+  overflow-x: auto;
+  border: none;
+}
+:root .settings-module.settings-module :is(.xc-section, .vc-section) th {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .settings-module.settings-module :is(.xc-section, .vc-section) td {
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .xc-section .ttl input {
+  width: 72px;
+  height: 36px;
+  font-family: var(--font-mono);
+}
+:root .settings-module.settings-module .vc-section .mini-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .vo-section :is(.engine, .mode-card, .shortcut-card) {
+  border: none;
+  box-shadow: none;
+}
+:root .settings-module.settings-module .vo-section kbd,
+:root .settings-module.settings-module .vc-section kbd {
+  border: none;
+  border-radius: 4px;
+  background: var(--bg-kbd);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+/* ── Step 14: Manage data, Chart cache, Versioning, Backup & restore. Manage data: the size total
+   mono, search on the surface, the module and system tables as cards (50px rows, mono counts and
+   sizes, Clean as text, Wipe on the down ground). Chart cache and Versioning: the setting rows
+   in one card with switches. Backup: the scope / action tabs, 14/600 sub-titles, commands as the
+   Abyss code block, the status and the security notes as notes. */
+:root .settings-module.settings-module :is(.dm-section, .rw-section, .bu-section) {
+  max-width: 1180px;
+}
+:root .settings-module.settings-module .dm-section > .head .total {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .dm-section > .head .total strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .content .dm-section > .search {
+  max-width: 340px;
+  margin: 14px 0 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .dm-section table.tbl {
+  overflow: hidden;
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .dm-section table.tbl th {
+  padding: 10px 12px 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .settings-module.settings-module .dm-section table.tbl td {
+  height: 50px;
+  padding: 0 12px;
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .dm-section table.tbl :is(th, td):first-child {
+  padding-left: 20px;
+}
+:root .settings-module.settings-module .dm-section table.tbl td:first-child {
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .dm-section table.tbl tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .settings-module.settings-module .dm-section table.tbl td.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .settings-module.settings-module .dm-section .row-actions .link {
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .dm-section .row-actions .link:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .settings-module.settings-module .dm-section .row-actions .link.danger {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .settings-module.settings-module .dm-section h3.sub {
+  margin: 20px 0 10px;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+:root .settings-module.settings-module .rw-section > .rows {
+  gap: 0;
+  margin-top: 14px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .rw-section > .rows > .row {
+  margin: 0;
+  padding: 20px 24px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .rw-section > .rows > .row:last-child {
+  box-shadow: none;
+}
+:root .settings-module.settings-module .rw-section > .rows > .row :is(strong, b, .label, .title) {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .rw-section > .rows .muted.small {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .settings-module.settings-module .rw-section .switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .rw-section .dd {
+  min-width: 200px;
+}
+:root .settings-module.settings-module .bu-section h3 {
+  margin: 22px 0 6px;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .bu-section > p.muted,
+:root .settings-module.settings-module .bu-section p.muted {
+  max-width: 820px;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  line-height: 1.55;
+}
+:root .settings-module.settings-module .bu-section :is(p, li) code {
+  padding: 0 5px;
+  border: none;
+  border-radius: 4px;
+  background: var(--bg-kbd);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+:root .settings-module.settings-module .bu-section :is(.note, .status) {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+:root .settings-module.settings-module .bu-section .status.ok {
+  background: var(--up-bg);
+  box-shadow: none;
+  color: var(--up);
+}
+:root .settings-module.settings-module .bu-section .status:is(.warn, .bad, .stale, .failed) {
+  background: var(--warn-bg);
+  box-shadow: none;
+  color: var(--warn);
+}
+:root .settings-module.settings-module .bu-section :is(.note, .status) strong {
+  color: inherit;
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .bu-section .sub-tabs {
+  margin-top: 10px;
+}
+
+/* ── Step 15: Update app, Logs, API rate, Credits, About. Versions in mono; Update reads like
+   Backup (sub-titles, Abyss commands, notes); Logs and API rate: the toolbar above, the table
+   as a card with sentence-case heads, mono dates and counts; Credits: the Manage data table
+   card; About: the links list and the share block as cards. The legal pages (Terms, Licence,
+   Risk disclosure) keep their own reading layout, already on the V2 tokens. */
+:root .settings-module.settings-module :is(.up-section, .ab-section) .version {
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module :is(.up-section, .ab-section) .version strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+}
+:root .settings-module.settings-module .up-section .check {
+  font-size: var(--text-13);
+}
+:root .settings-module.settings-module .up-section .check.ok {
+  color: var(--up);
+}
+:root .settings-module.settings-module :is(.lg-section, .rt-section, .ab-section) {
+  max-width: 1180px;
+}
+:root .settings-module.settings-module :is(.lg-section .logwrap, .rt-section .tablewrap) {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module :is(.lg-section, .rt-section) th {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .settings-module.settings-module :is(.lg-section, .rt-section) td {
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+:root .settings-module.settings-module .lg-section td:first-child,
+:root .settings-module.settings-module .rt-section td:nth-child(5) {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+:root .settings-module.settings-module .lg-section .toolbar {
+  gap: 8px;
+}
+:root .settings-module.settings-module .content .lg-section .toolbar .search,
+:root .settings-module.settings-module .content .lg-section .dd .trigger {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .content .lg-section .dd .trigger:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .settings-module.settings-module .content .lg-section .dd .trigger[aria-expanded='true'] {
+  background: var(--field-bg-focus);
+}
+:root .settings-module.settings-module .rt-section h3 {
+  margin: 20px 0 10px;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+:root .settings-module.settings-module .ab-section :is(.links, .share) {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .settings-module.settings-module .ab-section .links li {
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .settings-module.settings-module .ab-section .links li:last-child {
+  box-shadow: none;
+}
+:root .settings-module.settings-module .ab-section .share-actions :is(button, a) {
+  border: none;
+  box-shadow: var(--ring-surface);
+}
+/* Legal pages inside Settings: the document title takes the Settings H1 (22/600). */
+:root .settings-module.settings-module .legal-document .document-head :is(h1, h2) {
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}

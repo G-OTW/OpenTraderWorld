@@ -1,0 +1,1066 @@
+/* Subscriptions, design V2 (SUBSCRIPTIONS.md). Every rule sits under
+   :root .subs-module.
+   Tokens only; numbers mono tabular; focus is a fill plus a slight scale, never an outline, a
+   border or a halo. Not built (SUBSCRIPTIONS.md §5, not approved): the band layout with a large
+   This month and three divided KPI cells, hatched projected bars with the "Projected at today's
+   prices" marker, the duplicate-platform nudge, the category colour square in the table chip, the
+   "soon" alert colour under the next billing date. */
+
+/* The band ground and shadow are read here, outside the dark scope, so the light theme keeps its
+   own band colour. */
+:root .subs-module.subs-module {
+  --subs-band-bg: var(--bg-band);
+  --subs-band-shadow: var(--shadow-band);
+  padding: var(--space-3);
+  gap: var(--space-3);
+}
+
+/* ── Module header: 22/600 title, 13 subtitle; Display as one framed control with its label
+   inside, Budgets and alerts on the surface ring, Add subscription primary. 36px controls. */
+:root .subs-module .page-header .row {
+  align-items: center;
+}
+:root .subs-module .page-header h1 {
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+:root .subs-module .page-header .titles p {
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .subs-module .page-header .actions {
+  align-items: center;
+  gap: 6px;
+}
+:root .subs-module .cur-select {
+  height: 36px;
+  gap: 0;
+  padding: 0 0 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .subs-module .cur-select:is(:focus-within, :has(.trigger[aria-expanded='true'])) {
+  position: relative;
+  z-index: var(--z-dropdown);
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .subs-module .cur-select > .lbl {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .subs-module .cur-select .dd {
+  min-width: 0;
+}
+:root .subs-module.subs-module .cur-select .trigger {
+  height: 36px;
+  gap: 6px;
+  padding: 0 10px 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .subs-module.subs-module .cur-select .trigger:is(:hover, :focus-visible, [aria-expanded='true']) {
+  background: transparent;
+  transform: none;
+  filter: none;
+}
+:root .subs-module .page-header .actions > :is(button.ghost, .rem-icon, button.primary) {
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .subs-module .page-header .actions > :is(button.ghost, .rem-icon) {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+}
+:root .subs-module .page-header .actions > button.ghost {
+  gap: var(--space-2);
+  padding: 0 14px;
+}
+:root .subs-module .page-header .actions > .rem-icon {
+  width: 36px;
+  padding: 0;
+  color: var(--text-secondary);
+}
+:root .subs-module .page-header .actions > :is(button.ghost, .rem-icon):hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .subs-module .page-header .actions > button.primary {
+  gap: var(--space-2);
+  padding: 0 14px;
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+/* Light theme: the plus takes the mint on the dark primary; on the mint primary (dark theme) it
+   stays the label ink. */
+:root:not([data-theme='dark']) .subs-module .page-header .actions > button.primary svg {
+  color: var(--text-on-band-accent);
+}
+:root .subs-module .page-header .actions > :is(button.ghost, .rem-icon, button.primary):focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  scale: var(--focus-scale-btn);
+}
+:root .subs-module .page-header .actions > :is(button.ghost, .rem-icon):focus-visible {
+  background: var(--focus-bg);
+}
+
+/* ── Band: the header block on the dark band (radius 18, band shadow). The composition stays the
+   current one (This month with its change and caption, then the three tiles): the large figure
+   with three divided cells is not approved (§5). The block carries `.otw-scope-dark`; the text,
+   line and focus tokens point at the on-band values. */
+:root .subs-module.subs-module .headline {
+  padding: 18px 18px 18px 22px;
+  border-radius: var(--radius-xl);
+  background: var(--subs-band-bg);
+  box-shadow: var(--subs-band-shadow);
+  color: var(--text-on-band);
+  align-items: center;
+  --text: var(--text-on-band);
+  --text-primary: var(--text-on-band);
+  --muted: var(--text-on-band-muted);
+  --dim: var(--text-on-band-muted);
+  --faint: var(--text-on-band-muted);
+  --text-secondary: var(--text-on-band-muted);
+  --text-muted: var(--text-on-band-muted);
+  --text-link: var(--text-on-band-accent);
+  --border: var(--border-band);
+  --border-subtle: var(--border-band);
+  --bg-subtle: var(--bg-band-raised);
+  --focus-bg: color-mix(in srgb, var(--text-on-band-accent) 14%, var(--bg-band-raised));
+}
+:root .subs-module .headline .eyebrow {
+  color: var(--text-on-band-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .subs-module .headline .figure {
+  color: var(--text-on-band);
+}
+:root .subs-module .headline .change {
+  gap: 6px;
+}
+/* Change vs last month: a mono chip, the sign in the text (the arrow goes), the tone on its own
+   16% ground (costs: up reads in the down colour). */
+:root .subs-module .headline .change .delta {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--text-on-band);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .subs-module .headline .change .delta svg {
+  display: none;
+}
+:root .subs-module .headline .change .delta.up {
+  background: color-mix(in srgb, var(--up) 16%, transparent);
+  color: var(--up);
+}
+:root .subs-module .headline .change .delta.down {
+  background: color-mix(in srgb, var(--down) 16%, transparent);
+  color: var(--down);
+}
+:root .subs-module .headline .change .delta.unknown {
+  background: none;
+  padding: 0;
+  font-size: var(--text-12);
+  color: var(--text-on-band-muted);
+}
+:root .subs-module .headline :is(.vs, .caption) {
+  color: var(--text-on-band-muted);
+  font-size: var(--text-12);
+}
+/* The three tiles stay tiles: the raised band ground, no frame. */
+:root .subs-module.subs-module .headline .tiles {
+  gap: var(--space-2);
+}
+:root .subs-module.subs-module .headline .tiles .statcard {
+  gap: 2px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-band-raised);
+}
+:root .subs-module .headline .statcard .label {
+  color: var(--text-on-band-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .subs-module.subs-module .headline .statcard .value {
+  margin-top: 1px;
+  color: var(--text-on-band);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+:root .subs-module .headline .statcard .hint {
+  color: var(--text-on-band-muted);
+  font-size: 11.5px;
+}
+:root .subs-module .headline .notes li {
+  color: var(--warn);
+}
+
+/* ── Toolbar: views on a ring track (icons, the active one on the dark active fill), search and
+   pickers as 36px surfaces on the ring, the count mono on the right. */
+:root .subs-module .toolbar {
+  gap: var(--space-2);
+}
+:root .subs-module.subs-module .toolbar .seg {
+  align-self: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .subs-module.subs-module .toolbar .seg button {
+  gap: 6px;
+  height: 30px;
+  padding: 0 var(--space-3);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .subs-module.subs-module .toolbar .seg button:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .subs-module.subs-module .toolbar .seg button.on {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+  font-weight: var(--weight-semibold);
+}
+:root .subs-module.subs-module .toolbar .seg button:focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+}
+:root .subs-module.subs-module .toolbar .search {
+  flex: 1 1 300px;
+  max-width: 360px;
+  height: 36px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .subs-module.subs-module .toolbar .search:focus-within {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .subs-module.subs-module .toolbar .search input {
+  background: transparent;
+}
+:root .subs-module .toolbar .search input::placeholder {
+  color: var(--text-muted);
+}
+:root .subs-module.subs-module .toolbar .dd .trigger {
+  height: 36px;
+  gap: 6px;
+  padding: 0 10px 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .subs-module.subs-module .toolbar .dd .trigger:hover {
+  background: var(--bg-subtle);
+}
+:root .subs-module.subs-module .toolbar .dd .trigger:is(:focus-visible, [aria-expanded='true']) {
+  transform: none;
+  filter: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .subs-module.subs-module .toolbar > button.ghost {
+  height: 30px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .subs-module.subs-module .toolbar > button.ghost:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .subs-module.subs-module .toolbar .count {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+
+/* Loading: the band placeholder takes the band radius. */
+:root .subs-module .sk-page {
+  gap: var(--space-3);
+}
+
+@media (max-width: 767px) {
+  :root .subs-module.subs-module .toolbar .search {
+    max-width: none;
+  }
+  :root .subs-module .page-header .actions > :is(button.ghost, .rem-icon, button.primary),
+  :root .subs-module .cur-select,
+  :root .subs-module.subs-module .cur-select .trigger,
+  :root .subs-module.subs-module .toolbar .dd .trigger,
+  :root .subs-module.subs-module .toolbar .search {
+    height: 44px;
+  }
+  :root .subs-module .page-header .actions > .rem-icon {
+    width: 44px;
+  }
+  :root .subs-module.subs-module .toolbar .seg button {
+    min-height: 38px;
+  }
+}
+
+/* ══ Step 1: List view ══ */
+
+/* ── Cards: the chart card and the calendar / empty panels on the surface ring, radius 14. */
+:root .subs-module.subs-module .panel {
+  padding: 14px 16px 16px 18px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .subs-module .panel .cf-head {
+  align-items: center;
+  min-height: 32px;
+}
+:root .subs-module .panel .cf-title {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .subs-module .panel .cf-sub {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .subs-module .panel .cf-actions {
+  gap: 6px;
+}
+/* Chart toggles: sunken track, the picked option a raised white pill (DESIGN §5, inside widgets). */
+:root .subs-module.subs-module .panel .seg {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+}
+:root .subs-module.subs-module .panel .seg button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .subs-module.subs-module .panel .seg button:hover {
+  color: var(--text-primary);
+}
+:root .subs-module.subs-module .panel .seg button.on {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--ring-surface);
+}
+:root .subs-module.subs-module .panel .seg button:focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+
+/* ── Nudge: the rating prompt on the warn ground. */
+:root .subs-module.subs-module .banner {
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: var(--text-13);
+}
+:root .subs-module.subs-module .banner svg {
+  color: var(--warn);
+}
+:root .subs-module.subs-module :is(.banner, .list-head) .btn.sm {
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .subs-module.subs-module .list-head .btn.sm {
+  height: 32px;
+  gap: 7px;
+}
+:root .subs-module.subs-module :is(.banner, .list-head) .btn.sm:hover {
+  background: var(--bg-subtle);
+}
+:root .subs-module.subs-module :is(.banner, .list-head) .btn.sm:focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+
+/* ── Table card: the Group by category switch row over the table, one surface. */
+:root .subs-module.subs-module .list-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: hidden;
+}
+:root .subs-module.subs-module .list-head {
+  margin: 0;
+  padding: 12px 16px 12px 18px;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .subs-module.subs-module .list-head .check {
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+/* The switch of Backtest settings. */
+:root .subs-module.subs-module .list-head .check input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--data-6);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .subs-module.subs-module .list-head .check input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-on-band);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: left var(--dur-fast) ease;
+}
+:root .subs-module.subs-module .list-head .check input:checked {
+  background: var(--field-accent);
+}
+:root .subs-module.subs-module .list-head .check input:checked::after {
+  left: 16px;
+}
+:root .subs-module.subs-module .list-head .check input:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+  filter: brightness(0.93);
+}
+:root .subs-module.subs-module .list-card .table-wrap {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ── Table: sentence-case sans headers (the sorted one with a teal arrow), 54px rows on subtle
+   hairlines, 30px monogram, mono figures with their sans line under, sentence-case category
+   chip, mono status chips, read-only stars. */
+:root .subs-module.subs-module .list th {
+  height: auto;
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .subs-module.subs-module .list :is(th, td):first-child {
+  padding-left: 18px;
+}
+:root .subs-module.subs-module .list .sortable {
+  gap: 4px;
+  border-radius: 5px;
+}
+:root .subs-module.subs-module .list .sortable svg {
+  color: var(--text-link);
+}
+:root .subs-module.subs-module .list .sortable:focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+:root .subs-module.subs-module .list td {
+  height: 54px;
+  padding: 0 12px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .subs-module.subs-module .list tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .subs-module.subs-module .list tr.dim {
+  opacity: 0.55;
+}
+:root .subs-module.subs-module .list .name-wrap {
+  gap: 10px;
+}
+:root .subs-module.subs-module .list .mono-tile {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+}
+:root .subs-module.subs-module .list .name {
+  font-size: var(--text-13);
+}
+:root .subs-module.subs-module .list .sub {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .subs-module.subs-module .list .fig {
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+:root .subs-module.subs-module .list tr > td:nth-child(4) .fig {
+  font-weight: var(--weight-medium);
+}
+:root .subs-module.subs-module .list .under {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+/* The original amount under the monthly equivalent is a figure: mono. */
+:root .subs-module.subs-module .list tr > td:nth-child(4) .under {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .subs-module.subs-module .list .cat-cell .badge {
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 24px;
+  text-transform: none;
+}
+:root .subs-module.subs-module .list .status .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+}
+:root .subs-module.subs-module .list .status .badge.amber {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+:root .subs-module.subs-module .list .status .badge.red {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .subs-module.subs-module .list .faint {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .subs-module.subs-module .list .dots {
+  gap: 1px;
+}
+:root .subs-module.subs-module .list .star {
+  display: inline-flex;
+  padding: 1px;
+  color: var(--data-6);
+}
+:root .subs-module.subs-module .list .star.on {
+  color: var(--otw-amber);
+}
+:root .subs-module.subs-module .list .star.on svg {
+  fill: currentColor;
+}
+:root .subs-module.subs-module .list .act {
+  gap: 2px;
+}
+:root .subs-module.subs-module .list .act :is(button.icon, a.icon) {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+:root .subs-module.subs-module .list .act :is(button.icon, a.icon):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .subs-module.subs-module .list .act .danger-hover:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .subs-module.subs-module .list .act :is(button.icon, a.icon):focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  background: var(--focus-bg);
+  scale: var(--focus-scale-btn);
+}
+
+@media (max-width: 900px) {
+  :root .subs-module.subs-module .list td {
+    height: auto;
+    padding: 0;
+    box-shadow: none;
+  }
+  :root .subs-module.subs-module .list :is(th, td):first-child {
+    padding-left: 0;
+  }
+  :root .subs-module.subs-module .list tbody tr {
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+    border-bottom: none;
+  }
+  :root .subs-module.subs-module .list thead tr {
+    border-bottom: none;
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+  :root .subs-module.subs-module .list thead th {
+    padding: 0;
+    box-shadow: none;
+  }
+  :root .subs-module.subs-module .list .sortable {
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--bg-sunken);
+  }
+  :root .subs-module.subs-module .list .act :is(button.icon, a.icon) {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 767px) {
+  :root .subs-module.subs-module :is(.banner, .list-head) .btn.sm {
+    height: 44px;
+  }
+}
+
+/* ══ Step 2: Calendar, Worth it?, grouped list, dialogs and states (not in the mockups: the
+   same tokens and shared pieces) ══ */
+
+/* ── Grouped list: a category header row (12.5/600 name, mono meta) on an inset hairline. */
+:root .subs-module.subs-module .list tr.group th {
+  height: auto;
+  padding: 16px 12px 6px 18px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: var(--weight-semibold);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .subs-module.subs-module .list tr.group .g-name {
+  color: var(--text-primary);
+  font-size: 12.5px;
+}
+:root .subs-module.subs-module .list tr.group .g-meta {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+}
+:root .subs-module.subs-module .list .empty-row {
+  height: 96px;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+
+/* ── Calendar: month nav as ring tiles, the month total mono, a hairline grid without an outer
+   frame, sentence-case weekdays, mono day numbers, today on the active fill, billings as chips. */
+:root .subs-module .cal .bar {
+  gap: var(--space-2);
+}
+:root .subs-module.subs-module .cal .btn.pill {
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .subs-module.subs-module .cal .btn.pill.square {
+  width: 32px;
+}
+:root .subs-module.subs-module .cal .btn.pill:hover {
+  background: var(--bg-subtle);
+}
+:root .subs-module.subs-module .cal .btn:focus-visible {
+  transform: none;
+  filter: none;
+  scale: var(--focus-scale-btn);
+}
+:root .subs-module .cal .title {
+  min-width: 140px;
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .subs-module .cal .total .lbl {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .subs-module .cal .total .fig {
+  font-size: 15px;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+}
+:root .subs-module.subs-module .cal .bar .btn.sm {
+  height: 32px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .subs-module.subs-module .cal .bar .btn.sm:hover {
+  background: var(--bg-subtle);
+}
+:root .subs-module.subs-module .cal .grid {
+  border: none;
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .subs-module.subs-module .cal .row + .row {
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .subs-module.subs-module .cal :is(.day + .day, .wd + .wd) {
+  border-left: none;
+  box-shadow: inset 1px 0 0 var(--border-subtle);
+}
+:root .subs-module.subs-module .cal .wd {
+  padding: 8px 8px 6px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .subs-module.subs-module .cal .day {
+  min-height: 88px;
+  padding: 6px;
+  gap: 3px;
+}
+:root .subs-module.subs-module .cal .day.out {
+  background: var(--bg-subtle);
+}
+:root .subs-module.subs-module .cal .day.over {
+  background: var(--warn-bg);
+}
+:root .subs-module.subs-module .cal .n {
+  min-width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: var(--text-11);
+}
+:root .subs-module.subs-module .cal .day.out .n {
+  color: var(--text-muted);
+}
+:root .subs-module.subs-module .cal .n.today {
+  border: none;
+  background: var(--bg-active);
+  color: var(--text-on-active);
+}
+:root .subs-module.subs-module .cal .ev {
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--bg-sunken);
+  font-size: var(--text-11);
+  line-height: 1.45;
+}
+:root .subs-module.subs-module .cal .ev .name {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+:root .subs-module.subs-module .cal .ev .amt {
+  color: var(--text-secondary);
+}
+:root .subs-module.subs-module .cal .note {
+  color: var(--text-muted);
+}
+:root .subs-module.subs-module .cal .swatch {
+  border: none;
+  border-radius: 3px;
+  background: var(--warn-bg);
+  box-shadow: inset 0 0 0 1px var(--otw-amber);
+}
+
+/* ── Worth it?: the ranking as a table card (as the list), stars for the score, the review tag
+   as a warn chip. */
+:root .subs-module.subs-module .worth .table-wrap {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .subs-module.subs-module .worth th {
+  height: auto;
+  padding: 10px 12px 8px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .subs-module.subs-module .worth td {
+  height: 50px;
+  padding: 0 12px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .subs-module.subs-module .worth tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .subs-module.subs-module .worth :is(th, td):first-child {
+  padding-left: 18px;
+}
+:root .subs-module.subs-module .worth td.num {
+  font-size: 12.5px;
+}
+:root .subs-module.subs-module .worth .rank {
+  color: var(--text-muted);
+}
+:root .subs-module.subs-module .worth .who {
+  gap: 10px;
+}
+:root .subs-module.subs-module .worth .mono-tile {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+}
+:root .subs-module.subs-module .worth .strong {
+  font-weight: var(--weight-semibold);
+}
+:root .subs-module.subs-module .worth .dots {
+  gap: 1px;
+}
+:root .subs-module.subs-module .worth .star {
+  display: inline-flex;
+  padding: 1px;
+  color: var(--data-6);
+}
+:root .subs-module.subs-module .worth .star.on {
+  color: var(--otw-amber);
+}
+:root .subs-module.subs-module .worth .star.on svg {
+  fill: currentColor;
+}
+:root .subs-module.subs-module .worth .of {
+  color: var(--text-muted);
+}
+:root .subs-module.subs-module .worth .flag .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+}
+:root .subs-module.subs-module .worth .note {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .subs-module.subs-module .worth .link {
+  color: var(--text-link);
+  font-weight: var(--weight-medium);
+}
+/* The empty ranking sits on a card like the other views. */
+:root .subs-module.subs-module .worth > .ui-empty {
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+
+/* ── Loading: the placeholders take the band and card radii. */
+:root .subs-module .sk-page > .stack:first-child .bone {
+  border-radius: var(--radius-xl);
+}
+:root .subs-module .sk-page > .stack:nth-child(2) .bone {
+  border-radius: var(--radius-lg);
+}
+
+/* ── Dialogs (Add / Edit, Budgets, Details, Rate now, Cancel). They render outside the module
+   box, so their content carries `.subs-dlg`. The shared V2 Modal and fields stay as they are;
+   uppercase 10px labels become 12 sentence case, the segmented
+   frequency and the 1 to 5 scores take the sunken track with the raised pill. */
+:root .subs-dlg :is(.row.head, dt, .fold summary) {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .subs-dlg .fold summary:hover {
+  color: var(--text-primary);
+}
+:root .subs-dlg dd {
+  font-size: var(--text-13);
+}
+:root .subs-dlg :is(.seg, .scores) {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+}
+:root .subs-dlg :is(.seg, .scores) button {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .subs-dlg .scores button {
+  min-width: 32px;
+  padding: 0;
+  font-size: var(--text-12);
+}
+:root .subs-dlg :is(.seg, .scores) button:hover {
+  color: var(--text-primary);
+}
+:root .subs-dlg :is(.seg button.on, .scores button.on) {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--ring-surface);
+}
+:root .subs-dlg :is(.seg, .scores) button:focus-visible {
+  outline: none;
+  transform: none;
+  filter: none;
+  scale: var(--focus-scale-btn);
+}
+:root .subs-dlg :is(.row, li) {
+  border-bottom-color: var(--border-subtle);
+}
+:root .subs-dlg :is(.actions, .fold) {
+  border-top-color: var(--border-subtle);
+}
+:root .subs-dlg.facts {
+  border-bottom-color: var(--border-subtle);
+}
+:root .subs-dlg :is(.hint, .legend) {
+  color: var(--text-muted);
+}
+:root .subs-dlg .budgets .fig,
+:root .subs-dlg .fig {
+  font-size: 12.5px;
+}
+:root .subs-dlg .row:not(.head) .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--down-bg);
+  color: var(--down);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+}
+
+@media (max-width: 767px) {
+  :root .subs-module.subs-module .cal .btn.pill,
+  :root .subs-module.subs-module .cal .bar .btn.sm {
+    height: 44px;
+  }
+  :root .subs-module.subs-module .cal .btn.pill.square {
+    width: 44px;
+  }
+  :root .subs-module.subs-module .cal .day {
+    min-height: 56px;
+    padding: 3px;
+  }
+  :root .subs-dlg :is(.seg, .scores) button {
+    min-height: 44px;
+  }
+}

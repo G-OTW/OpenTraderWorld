@@ -1,0 +1,1288 @@
+/* Mailbox, design V2 shared pieces (MAILBOX.md §2). Every rule sits under
+   :root .mailbox-page (the Mailbox page). Tokens only; numbers mono tabular; focus is a fill plus a slight scale (the
+   fill comes from theme/components.css), never an outline, a border or a halo. The segmented
+   page tabs live in Tabs (`seg`) and PageHeader (`inline`). */
+
+/* ── Page rhythm: 12px around and between the header and the panes, as on the mockups. */
+:root .mailbox-page.mailbox-page {
+  padding: var(--space-3);
+  gap: var(--space-3);
+  color: var(--text-primary);
+}
+:root .mailbox-page > .page-header {
+  margin-bottom: 0;
+}
+:root .mailbox-page > .page-header h1 {
+  font-size: var(--fs-page-title);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+:root .mailbox-page > .page-header .titles > p {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+:root .mailbox-page > .page-header .inline {
+  margin-left: 10px;
+}
+:root .mailbox-page > .page-header .actions {
+  align-self: center;
+}
+
+/* Header counts: mono tabular, the unread figure in the primary ink. */
+:root .mailbox-page .mb-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root .mailbox-page .mb-num.lead {
+  color: var(--text-primary);
+}
+
+/* ── Pending senders: a warn chip beside Fetch now (it opens the Mail view). */
+:root .mailbox-page .mb-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .mb-pending:hover {
+  background: color-mix(in srgb, var(--warn-bg) 80%, var(--warn));
+}
+:root .mailbox-page .mb-pending:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+
+/* Fetch now: the 36px ring button of the mockup. */
+:root .mailbox-page > .page-header .actions > .btn {
+  height: 36px;
+}
+
+@media (max-width: 767px) {
+  :root .mailbox-page.mailbox-page {
+    min-width: 0;
+    overflow-x: clip;
+  }
+  :root .mailbox-page > .page-header .inline {
+    margin-left: 0;
+  }
+}
+
+/* ══ Step 1: Mail (MAILBOX.md §3 Mail) ═══════════════════════════════════════════════
+   One surface split in three panes by hairlines: folders and senders (250px), the list
+   (360px), the reader. Every rule is prefixed `.mail` so it outranks the component's own. */
+:root .mailbox-page .mail {
+  grid-template-columns: 250px 360px minmax(0, 1fr);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+}
+:root .mailbox-page .mail :is(.side, .list) {
+  border-right: none;
+  box-shadow: inset -1px 0 0 var(--border-subtle);
+}
+
+/* ── Folders: 32px rows, radius 9, the active one in frost; unread counts as frost chips. */
+:root .mailbox-page .mail .cats {
+  gap: 1px;
+  padding: var(--space-2);
+  border-bottom: none;
+}
+:root .mailbox-page .mail :is(.cat, .sender) {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .mail :is(.cat, .sender):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mailbox-page .mail .cat.active {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-weight: var(--weight-semibold);
+  box-shadow: none;
+}
+:root .mailbox-page .mail :is(.cat, .sender) .count {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+
+/* ── Mailbox filter: a 34px filled field, no frame (focus C on open). */
+:root .mailbox-page .mail .accountpick {
+  margin: 0 10px 10px;
+}
+:root .mailbox-page .mail .accountpick .trigger {
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .mailbox-page .mail .accountpick .trigger:hover {
+  background: var(--field-bg-focus);
+}
+
+/* ── New senders: a warn-soft panel, each sender on its own surface card. */
+:root .mailbox-page .mail .pending {
+  margin: 0 10px 10px;
+  padding: var(--space-3);
+  border: none;
+  border-radius: 12px;
+  background: var(--warn-bg);
+}
+:root .mailbox-page .mail .pending h3 {
+  gap: 6px;
+  color: var(--warn);
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .mailbox-page .mail .pending .pcount {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .mailbox-page .mail .pending > p {
+  margin: var(--space-1) 0 0;
+  color: var(--warn);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+:root .mailbox-page .mail .pendrow {
+  margin-top: 10px;
+  padding: 10px;
+  border-top: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+}
+:root .mailbox-page .mail .pendrow strong {
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .mailbox-page .mail .pendrow .who span {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .mailbox-page .mail .pendactions {
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+:root .mailbox-page .mail .pendactions button {
+  height: 24px;
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .mail .pendactions button:hover {
+  background: var(--bg-subtle);
+}
+:root .mailbox-page .mail .pendactions .mute {
+  margin-left: auto;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+:root .mailbox-page .mail .pendactions .mute:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+
+/* ── Senders: a hairline above, the title, domains in mono, the selected one on the sunken
+   fill (the frost belongs to the folder). */
+:root .mailbox-page .mail .senders {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--space-1) var(--space-2) 10px;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .mailbox-page .mail .sendertitle {
+  margin: 0;
+  padding: var(--space-2) 10px var(--space-1);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+}
+:root .mailbox-page .mail .sender.active {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .mailbox-page .mail .domain {
+  margin: 0;
+  padding: var(--space-2) 10px 2px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .mailbox-page .mail .none {
+  padding: var(--space-2) 10px;
+  color: var(--text-muted);
+}
+
+/* ── List bar: search as a filled field (focus C), Unread / starred / mark all read as
+   32px fill tiles, pressed in frost. */
+:root .mailbox-page .mail .listbar {
+  gap: 6px;
+  padding: 10px var(--space-3);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .mailbox-page .mail .search input {
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  caret-color: var(--field-accent);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .mail .search input:focus {
+  outline: none;
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+}
+:root .mailbox-page .mail .listbar .chip {
+  height: 32px;
+  border: none;
+  border-radius: 9px;
+  background: var(--field-bg);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .mail .listbar .chip.sq {
+  width: 32px;
+}
+:root .mailbox-page .mail .listbar .chip:hover {
+  background: var(--field-bg-focus);
+  color: var(--text-primary);
+}
+:root .mailbox-page .mail .listbar .chip.active {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+
+/* ── Sender header (a sender picked): name, mono address, category, notify, delete. */
+:root .mailbox-page .mail .senderhead {
+  padding: 10px var(--space-3) 10px var(--space-4);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .mailbox-page .mail .senderhead strong {
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+}
+:root .mailbox-page .mail .senderhead .addr {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+:root .mailbox-page .mail .senderacts .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+:root .mailbox-page .mail .senderacts .icon:hover {
+  background: var(--bg-sunken);
+  color: var(--down);
+}
+:root .mailbox-page .mail .senderacts .icon.bell:is(:hover, .on) {
+  color: var(--text-link);
+}
+
+/* ── Message rows: sender 12 muted with the age in mono at the right, subject 13.5/500
+   (600 and a teal dot when unread), one-line preview, the star at rest at 35%. The
+   selected row is frost with a 3px teal inset line. */
+:root .mailbox-page .mail li {
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .mailbox-page .mail .row {
+  position: relative;
+  padding: 11px 44px 11px var(--space-4);
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) ease;
+}
+:root .mailbox-page .mail .row:hover {
+  background: var(--bg-subtle);
+}
+:root .mailbox-page .mail .row.active {
+  background: var(--channel-1-bg);
+  box-shadow: inset 3px 0 0 var(--text-link);
+}
+:root .mailbox-page .mail .row:focus-visible {
+  scale: 1;
+}
+:root .mailbox-page .mail .meta {
+  align-items: baseline;
+  margin-right: -30px;
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .mailbox-page .mail .when {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-variant-numeric: tabular-nums;
+}
+:root .mailbox-page .mail .subject {
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: var(--weight-medium);
+}
+:root .mailbox-page .mail .row.unread .subject,
+:root .mailbox-page .mail .row.unread .from {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .mailbox-page .mail .udot {
+  position: absolute;
+  top: 17px;
+  left: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-link);
+}
+:root .mailbox-page .mail .snippet {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .mailbox-page .mail .icons {
+  right: 44px;
+  bottom: 11px;
+}
+:root .mailbox-page .mail .starbtn {
+  top: auto;
+  right: 12px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  opacity: 0.35;
+  transition: opacity var(--dur-fast) ease, background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .mail li:hover .starbtn,
+:root .mailbox-page .mail .starbtn:focus-visible {
+  opacity: 1;
+}
+:root .mailbox-page .mail .starbtn:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mailbox-page .mail .starbtn.on {
+  color: var(--channel-2);
+  opacity: 1;
+}
+:root .mailbox-page .mail .starbtn.on :where(svg) {
+  fill: currentColor;
+}
+
+/* ── Reader: back, subject 18/600 with the category chip, sender · mono address · mono
+   date, a 30px ghost action bar (Delete in the down ink at the right), and the message
+   on a light sheet over the subtle ground (MessageReader builds the sheet in its frame). */
+:root .mailbox-page .mail .reader header {
+  padding: var(--space-4) 22px 0;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .mailbox-page .mail .reader .back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+:root .mailbox-page .mail .reader .back:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+/* The subject, its chip and the sender line flow in the header row: the chip sits right
+   after the subject, the sender line wraps under both, aligned with the subject. */
+:root .mailbox-page .mail .reader .top {
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  row-gap: 0;
+}
+:root .mailbox-page .mail .reader .back {
+  margin-right: var(--space-1);
+}
+:root .mailbox-page .mail .reader .who {
+  display: contents;
+}
+:root .mailbox-page .mail .reader h2 {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+:root .mailbox-page .mail .reader .who p {
+  order: 3;
+  flex: 1 1 100%;
+  margin-top: 3px;
+  padding-left: 42px;
+  gap: 5px;
+  color: var(--text-primary);
+  font-size: 12.5px;
+}
+:root .mailbox-page .mail .reader .who strong {
+  font-weight: var(--weight-semibold);
+}
+:root .mailbox-page .mail .reader :is(.addr, time) {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .mailbox-page .mail .reader .dot {
+  color: var(--chart-zero);
+  opacity: 1;
+}
+/* The category: a neutral chip, sentence case, no frame. */
+:root .mailbox-page .mail .reader .top > .badge {
+  order: 2;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+  text-transform: none;
+}
+:root .mailbox-page .mail .reader .actions {
+  gap: 2px;
+  margin: 0 -4px 0 32px;
+  padding: 10px 0;
+}
+:root .mailbox-page .mail .reader .actions .btn {
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .mailbox-page .mail .reader .actions .btn:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mailbox-page .mail .reader .actions .btn.danger {
+  color: var(--down);
+}
+:root .mailbox-page .mail .reader .actions .btn.danger:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .mailbox-page .mail .reader .menu {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-modal);
+}
+:root .mailbox-page .mail .reader .menu button {
+  border-radius: 7px;
+  font-size: var(--text-13);
+}
+:root .mailbox-page .mail .reader .menu button:hover {
+  background: var(--bg-sunken);
+}
+:root .mailbox-page .mail .reader .notice {
+  margin: 0 0 10px 42px;
+  color: var(--up);
+}
+:root .mailbox-page .mail .reader .imgbar {
+  margin: 0 0 10px 42px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+:root .mailbox-page .mail .reader .attachments {
+  margin: 0 0 10px 42px;
+  gap: 6px;
+}
+:root .mailbox-page .mail .reader .attachments a {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mailbox-page .mail .reader .attachments a:hover {
+  background: var(--field-bg-focus);
+}
+:root .mailbox-page .mail .reader .attachments .size {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+}
+:root .mailbox-page .mail .reader .body {
+  background: var(--bg-subtle);
+}
+:root .mailbox-page .mail .placeholder {
+  color: var(--text-muted);
+}
+
+/* Narrow screens: the pane widths follow the component's own steps. */
+@media (max-width: 1200px) {
+  :root .mailbox-page .mail {
+    grid-template-columns: 220px 320px minmax(0, 1fr);
+  }
+}
+@media (max-width: 980px) {
+  :root .mailbox-page .mail {
+    grid-template-columns: 1fr 1fr;
+  }
+  :root .mailbox-page .mail .side {
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+}
+@media (max-width: 700px) {
+  :root .mailbox-page .mail .list {
+    box-shadow: none;
+  }
+  :root .mailbox-page .mail :is(.cat, .sender) {
+    min-height: 44px;
+  }
+  :root .mailbox-page .mail .listbar .chip,
+  :root .mailbox-page .mail .search input {
+    height: 44px;
+  }
+  :root .mailbox-page .mail .listbar .chip.sq {
+    width: 44px;
+  }
+  :root .mailbox-page .mail .starbtn {
+    right: 0;
+    bottom: auto;
+    top: 0;
+    width: 44px;
+    height: 44px;
+  }
+  :root .mailbox-page .mail .meta {
+    margin-right: 0;
+  }
+  :root .mailbox-page .mail .reader .actions,
+  :root .mailbox-page .mail .reader :is(.notice, .imgbar, .attachments) {
+    margin-left: 0;
+  }
+  :root .mailbox-page .mail .reader .who p {
+    padding-left: 0;
+  }
+}
+
+/* ══ Step 2: Store (MAILBOX.md §3 Store) ═════════════════════════════════════════════
+   Topic segmented control with mono counts, a framed search with focus C, Add a newsletter;
+   newsletter cards on the surface, still shelved by domain (the card grid without domain
+   headers is not approved). */
+:root .mailbox-page .store {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+:root .mailbox-page .store .bar {
+  gap: var(--space-2);
+  margin-bottom: 0;
+}
+
+/* ── Topics: one sunken track, the active segment raised on the surface. */
+:root .mailbox-page .store .topics {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+}
+:root .mailbox-page .store .topics button {
+  height: 26px;
+  gap: 5px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .store .topics button:hover {
+  color: var(--text-primary);
+}
+:root .mailbox-page .store .topics button.active {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .mailbox-page .store .topics .n {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-regular);
+}
+
+/* ── Search: the wrapper owns the frame and the focus fill, the input inside is bare. */
+:root .mailbox-page .store .right {
+  gap: 6px;
+}
+:root .mailbox-page .store .searchwrap {
+  box-sizing: border-box;
+  gap: var(--space-2);
+  width: 240px;
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .store .searchwrap:focus-within {
+  background: var(--field-bg-focus);
+  scale: var(--focus-scale);
+  color: var(--field-accent);
+}
+:root .mailbox-page .store .searchwrap input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  caret-color: var(--field-accent);
+}
+:root .mailbox-page .store .searchwrap input:focus {
+  outline: none;
+  background: transparent;
+  scale: 1;
+}
+:root .mailbox-page .store .searchwrap input::-webkit-search-cancel-button {
+  appearance: none;
+}
+:root .mailbox-page .store .right > .btn {
+  height: 36px;
+}
+
+/* ── Domain shelves: mono domain, neutral mono count. */
+:root .mailbox-page .store .group {
+  margin-bottom: var(--space-2);
+}
+:root .mailbox-page .store .group h3 {
+  gap: 6px;
+  margin: 0 0 var(--space-2) 2px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .mailbox-page .store .group h3 .count {
+  padding: 0 5px;
+  border: none;
+  border-radius: 5px;
+  background: var(--bg-kbd);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  line-height: 17px;
+}
+
+/* ── Cards: three columns, surface radius 14 with the ring, name 14/600, the topic as a
+   neutral chip, description 13, a footer with the subscription state, Open, edit, delete. */
+:root .mailbox-page .store .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+:root .mailbox-page .store .card {
+  gap: 0;
+  padding: var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .mailbox-page .store .card header {
+  align-items: center;
+  gap: 10px;
+}
+:root .mailbox-page .store .card h4 {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .mailbox-page .store .card .topic {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+:root .mailbox-page .store .card .desc {
+  margin: var(--space-3) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.5;
+}
+:root .mailbox-page .store .card footer {
+  gap: 6px;
+  padding-top: 14px;
+}
+/* Subscription first, then Open, as on the mockup. */
+:root .mailbox-page .store .card .sub {
+  order: -1;
+  height: 28px;
+  gap: 5px;
+  padding: 0 9px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .store .card .sub:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mailbox-page .store .card .sub.on {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .mailbox-page .store .card .sub.on:hover {
+  background: color-mix(in srgb, var(--up-bg) 80%, var(--up));
+}
+:root .mailbox-page .store .card .open {
+  height: 30px;
+  gap: 6px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .store .card .open:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mailbox-page .store .card .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+:root .mailbox-page .store .card .icon:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mailbox-page .store .card .icon.danger {
+  color: var(--down);
+}
+:root .mailbox-page .store .card .icon.danger:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+
+@media (max-width: 1100px) {
+  :root .mailbox-page .store .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  :root .mailbox-page .store .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .mailbox-page .store .topics {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  :root .mailbox-page .store .searchwrap {
+    flex: 1 1 100%;
+    width: auto;
+    height: 44px;
+  }
+  :root .mailbox-page .store .topics button {
+    height: 36px;
+  }
+}
+
+/* ══ Step 3: Mailboxes (MAILBOX.md §3 Mailboxes) ═════════════════════════════════════
+   Title with the read-only promise, settings tile and Connect a mailbox; mailbox cards in
+   three columns: name, mono address and host, status chip, sunken key / values, the error
+   box, then Test, Fetch now, Edit, Pause / Resume and the delete tile. */
+:root .mailbox-page .boxes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+:root .mailbox-page .boxes .head {
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-bottom: 0;
+}
+:root .mailbox-page .boxes .head h2 {
+  color: var(--text-primary);
+  font-size: var(--text-16);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+/* The promise stays plain text (the frost note is not approved). */
+:root .mailbox-page .boxes .head p {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+:root .mailbox-page .boxes .headacts {
+  gap: 6px;
+}
+:root .mailbox-page .boxes .headacts > .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .boxes .headacts > .icon:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+:root .mailbox-page .boxes .headacts > .btn {
+  height: 36px;
+}
+
+/* ── Cards. */
+:root .mailbox-page .boxes .accounts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+:root .mailbox-page .boxes .acct {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .mailbox-page .boxes .acct header {
+  align-items: flex-start;
+  gap: 10px;
+}
+:root .mailbox-page .boxes .acct .who {
+  min-width: 0;
+}
+:root .mailbox-page .boxes .acct h3 {
+  color: var(--text-primary);
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+:root .mailbox-page .boxes .acct header p {
+  margin-top: 1px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+}
+:root .mailbox-page .boxes .acct header p .em {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .mailbox-page .boxes .acct header p .sep {
+  display: none;
+}
+:root .mailbox-page .boxes .acct header p .hp {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+/* Status: a mono uppercase chip, toned by state (error down, paused neutral, working up,
+   pending and sign-in needed warn). */
+:root .mailbox-page .boxes .acct header > .badge {
+  flex: none;
+  margin-left: auto;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  line-height: 19px;
+  text-transform: uppercase;
+}
+:root .mailbox-page .boxes .acct header > .badge.red {
+  background: var(--down-bg);
+  color: var(--down);
+}
+:root .mailbox-page .boxes .acct header > .badge.green {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .mailbox-page .boxes .acct header > .badge.amber {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+/* Key / values on the subtle ground, values in mono. */
+:root .mailbox-page .boxes .acct dl {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 10px;
+  margin: var(--space-3) 0 0;
+  padding: 10px var(--space-3);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+:root .mailbox-page .boxes .acct dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+:root .mailbox-page .boxes .acct dt {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .mailbox-page .boxes .acct dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+/* The last error: a down-soft box, the server's message in mono. */
+:root .mailbox-page .boxes .acct .err {
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--down-bg);
+  color: var(--down);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+:root .mailbox-page .boxes .acct .err :where(svg) {
+  flex: none;
+  margin-top: 2px;
+}
+:root .mailbox-page .boxes .acct .result {
+  margin: var(--space-2) 0 0;
+  color: var(--up);
+  font-size: var(--text-12);
+}
+:root .mailbox-page .boxes .acct .result.bad {
+  color: var(--down);
+}
+/* Actions: Test as a 30px ring button, the rest as 30px ghosts, the delete tile at the right. */
+:root .mailbox-page .boxes .acct footer {
+  gap: 2px;
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+:root .mailbox-page .boxes .acct footer > .btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .mailbox-page .boxes .acct footer > .btn.ghost {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+:root .mailbox-page .boxes .acct footer > .btn.ghost:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mailbox-page .boxes .acct footer > .btn:not(.ghost, .primary) {
+  margin-right: 4px;
+  border: none;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+}
+:root .mailbox-page .boxes .acct footer > .btn:not(.ghost, .primary):hover {
+  background: var(--bg-subtle);
+}
+/* Only Test keeps the ring: Fetch now reads as a ghost, as the other card actions. */
+:root .mailbox-page .boxes .acct footer > .btn:not(.ghost, .primary) ~ .btn:not(.ghost, .primary) {
+  margin-right: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+:root .mailbox-page .boxes .acct footer > .btn:not(.ghost, .primary) ~ .btn:not(.ghost, .primary):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mailbox-page .boxes .acct footer > .del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--down);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .boxes .acct footer > .del:hover {
+  background: var(--down-bg);
+}
+
+@media (max-width: 1100px) {
+  :root .mailbox-page .boxes .accounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  :root .mailbox-page .boxes .accounts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .mailbox-page .boxes .acct footer > :is(.btn, .del) {
+    min-height: 40px;
+  }
+}
+
+/* ══ Step 4: states not in the mockups (shared components only) ══════════════════════
+   The forms open in the shared V2 modal shell (Modal `shell`) with the shared Input, Select,
+   VaultPicker and EmptyState; only the module's own pieces inside are restyled here. */
+
+/* ── Connect wizard, provider step: fill tiles, no frame; the sign-in tag as a chip. */
+:root .mailbox-page .modal .lead,
+:root .mailbox-page .modal .note,
+:root .mailbox-page .modal .vhint {
+  color: var(--text-muted);
+}
+:root .mailbox-page .modal .lead {
+  font-size: var(--text-13);
+}
+:root .mailbox-page .modal .presets {
+  gap: 6px;
+}
+:root .mailbox-page .modal .preset {
+  min-height: 40px;
+  padding: 6px var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .mailbox-page .modal .preset:hover:not(:disabled) {
+  border: none;
+  background: var(--field-bg-focus);
+}
+:root .mailbox-page .modal .preset:focus-visible {
+  scale: var(--focus-scale-btn);
+}
+:root .mailbox-page .modal .preset .tag.no {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+
+/* ── Connect / edit form: the field rows are plain grids (the settings row frame does not
+   apply to them), notes on the subtle ground without a frame. */
+:root .mailbox-page .modal .form > .row {
+  padding: 0;
+  border-bottom: none;
+  cursor: auto;
+}
+:root .mailbox-page .modal :is(.setupnote, .oauthlead) {
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+}
+:root .mailbox-page .modal .oauthlead a,
+:root .mailbox-page .modal .lead a {
+  color: var(--text-link);
+}
+:root .mailbox-page .modal .redirect code {
+  padding: 2px var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+:root .mailbox-page .modal .redirect button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 7px;
+  color: var(--text-secondary);
+}
+:root .mailbox-page .modal .redirect button:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .mailbox-page .modal .oauthlead .warn {
+  color: var(--warn);
+}
+:root .mailbox-page .modal .vlabel {
+  color: var(--text-secondary);
+}
+
+/* ── Settings: one row per setting split by hairlines, no box around the rows (the dialog
+   is the frame); retention days in mono. */
+:root .mailbox-page .modal .rows {
+  border: none;
+  background: transparent;
+}
+/* Setting rows (MODALS.md §4): label and hint on the left, the control at the right edge
+   (the form's two-column .row grid must not apply here). */
+:root .mailbox-page .modal .rows > .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .mailbox-page .modal .rows > .row:last-child {
+  box-shadow: none;
+}
+:root .mailbox-page .modal .rows .lbl {
+  color: var(--text-primary);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .mailbox-page .modal .rows .lbl em {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: var(--weight-regular);
+}
+:root .mailbox-page .modal .rows .days {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+:root .mailbox-page .modal .rows .days input {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Sign-in (OAuth) dialog: the device code as a mono key on the sunken fill. */
+:root .mailbox-page .modal .code code {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+:root .mailbox-page .modal .cta {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-fg);
+}

@@ -1,0 +1,915 @@
+/* Editor, design V2 (EDITOR.md). Every rule sits under :root .editor-module, so
+   the Editor component embedded in other modules (Mindset) is not touched. Tokens only; numbers mono tabular; focus is a fill
+   plus a slight scale, never an outline, a border or a halo. The doubled module class beats the
+   components' scoped rules of the same weight. */
+
+/* ── Step 0: two panes, full height. Documents tree 264px and the editor (all the rest), both
+   floating surfaces (radius 16, ring), 12px around and between them. */
+:root .editor-module.editor-module {
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3);
+  box-sizing: border-box;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .sidebar,
+:root .editor-module.editor-module .workarea {
+  border: none;
+  border-radius: calc(var(--radius-lg) + 2px);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  overflow: hidden;
+}
+:root .editor-module.editor-module .workarea {
+  min-height: 0;
+}
+/* The no-document state sits in the middle of the editor pane. */
+:root .editor-module .placeholder {
+  min-height: 0;
+  padding: var(--space-6);
+}
+
+/* Phone: one column, the tree folds under its selector; both panes keep their surface. */
+@media (max-width: 767px) {
+  :root .editor-module.editor-module {
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+  :root .editor-module.editor-module .mobile-selector {
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    box-shadow: var(--ring-surface);
+    color: var(--text-primary);
+    font-weight: var(--weight-semibold);
+  }
+  :root .editor-module.editor-module .sidebar {
+    border: none;
+  }
+}
+
+/* ── Step 1: documents tree. "DOCUMENTS" small caps label with the 30px icon buttons at its
+   right (Expand all, Collapse all, New folder, New document, New table), 34px rows (chevron
+   column for folders, type icon, name with ellipsis), the open document in frost, 600, teal
+   icon. Row actions (flag, rename, delete, folder creates) stay on hover as 24px icon tiles. */
+:root .editor-module.editor-module .tree-head {
+  padding: var(--space-3) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: none;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-11);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+:root .editor-module .head-actions {
+  display: inline-flex;
+  align-items: center;
+}
+:root .editor-module.editor-module .doctree .act {
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+}
+:root .editor-module.editor-module .doctree .act:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .doctree .act:focus-visible {
+  background: var(--focus-bg);
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .tree-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-2) var(--space-2);
+}
+:root .editor-module.editor-module .doctree .row {
+  gap: 6px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+:root .editor-module.editor-module .doctree .row:hover {
+  background: var(--bg-sunken);
+}
+:root .editor-module.editor-module .doctree .row:hover .label {
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .doctree .row.selected {
+  background: var(--channel-1-bg);
+}
+:root .editor-module.editor-module .doctree .label {
+  gap: 6px;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: var(--text-13);
+}
+:root .editor-module.editor-module .doctree .row.selected .label,
+:root .editor-module.editor-module .doctree .row.selected .title {
+  color: var(--channel-1-fg);
+  font-weight: var(--weight-semibold);
+}
+:root .editor-module.editor-module .doctree .ico {
+  color: var(--text-muted);
+}
+:root .editor-module.editor-module .doctree .row.selected .ico {
+  color: var(--text-link);
+}
+:root .editor-module.editor-module .doctree .twisty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 14px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+:root .editor-module.editor-module .doctree .twisty:hover {
+  color: var(--text-primary);
+}
+/* Keyboard focus: the row label and chevron take the focus fill, the global rule scales them. */
+:root .editor-module.editor-module .doctree .label:focus-visible,
+:root .editor-module.editor-module .doctree .twisty:focus-visible {
+  background: var(--focus-bg);
+  transform: none;
+  filter: none;
+}
+:root .editor-module.editor-module .doctree .row:has(> .label:focus-visible) {
+  background: var(--focus-bg);
+  scale: var(--focus-scale);
+}
+:root .editor-module.editor-module .doctree .rename {
+  height: 26px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--field-bg-focus);
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .editor-module.editor-module .doctree .empty {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .editor-module.editor-module .doctree .row.drop-inside {
+  background: var(--channel-1-bg);
+  outline-color: var(--text-link);
+}
+:root .editor-module.editor-module .doctree .drop-before.active,
+:root .editor-module.editor-module .doctree .tree-body.drop-root {
+  outline-color: var(--text-link);
+}
+:root .editor-module.editor-module .doctree .drop-before.active {
+  background: var(--text-link);
+}
+/* Flag palette: a floating surface with the pop shadow, swatches without a frame. */
+:root .editor-module.editor-module .doctree .flag-menu {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-pop), var(--ring-surface);
+}
+:root .editor-module.editor-module .doctree .flag-dot {
+  border: none;
+}
+:root .editor-module.editor-module .doctree .flag-dot:hover,
+:root .editor-module.editor-module .doctree .flag-dot:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+:root .editor-module.editor-module .doctree .flag-dot.none {
+  background: var(--bg-sunken);
+}
+/* Row actions show on hover, with the flag palette open, or while the keyboard is in the row;
+   a mouse click on the name no longer leaves them over it. */
+@media (min-width: 768px) {
+  :root .editor-module.editor-module .doctree .row:focus-within .actions {
+    display: none;
+  }
+  :root .editor-module.editor-module .doctree .row:hover .actions,
+  :root .editor-module.editor-module .doctree .row.menu-open .actions,
+  :root .editor-module.editor-module .doctree .row:has(:focus-visible) .actions {
+    display: flex;
+  }
+}
+
+/* Desktop sizes only: the phone keeps its 44px rows and labelled action grid. */
+@media (min-width: 768px) {
+  :root .editor-module.editor-module .doctree .act {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+  }
+  :root .editor-module.editor-module .doctree .row {
+    height: 34px;
+    padding-right: var(--space-1);
+  }
+  :root .editor-module.editor-module .doctree .row .actions .act {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+  }
+}
+
+/* ── Step 2: toolbar. One row at the top of the editor pane (wraps when narrow), a hairline
+   under it; 30px icon buttons radius 8 in groups split by 1px dividers; active = frost + 600.
+   Size is a sunken 30px field; page width and the save status sit at the right. */
+:root .editor-module.editor-module .toolbar {
+  gap: 1px;
+  row-gap: var(--space-1);
+  padding: var(--space-2) 10px;
+  border-bottom: none;
+  background: var(--bg-surface);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .editor-module.editor-module .toolbar > button,
+:root .editor-module.editor-module .toolbar .menu-wrap > button,
+:root .editor-module.editor-module .toolbar-status > button {
+  gap: 5px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1;
+  white-space: nowrap;
+}
+:root .editor-module.editor-module .toolbar > button:hover,
+:root .editor-module.editor-module .toolbar .menu-wrap > button:hover,
+:root .editor-module.editor-module .toolbar-status > button:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .toolbar > button.active,
+:root .editor-module.editor-module .toolbar .menu-wrap > button.active {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-weight: var(--weight-semibold);
+}
+:root .editor-module.editor-module .toolbar > button:focus-visible,
+:root .editor-module.editor-module .toolbar .menu-wrap > button:focus-visible,
+:root .editor-module.editor-module .toolbar-status > button:focus-visible {
+  background: var(--focus-bg);
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .toolbar .sep {
+  flex: 0 0 1px;
+  height: 20px;
+  margin: 0 6px;
+  background: var(--border);
+}
+/* The divider before the right-hand group has nothing after it on the row. */
+:root .editor-module.editor-module .toolbar .sep:has(+ .toolbar-status) {
+  display: none;
+}
+:root .editor-module.editor-module .toolbar .swatch-ico {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  border-bottom: none;
+}
+:root .editor-module.editor-module .toolbar .swatch-ico::after {
+  content: '';
+  width: 12px;
+  height: 2px;
+  margin-top: 2px;
+  background: currentColor;
+}
+/* Size: the shared Dropdown trigger as a 30px sunken field, no frame. */
+:root .editor-module.editor-module .toolbar .font-size {
+  width: auto;
+  margin: 0 2px;
+}
+:root .editor-module.editor-module .toolbar .font-size .trigger {
+  min-width: 72px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 8px 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .editor-module.editor-module .toolbar .font-size .trigger:focus-visible {
+  background: var(--field-bg-focus);
+}
+/* Colour and highlight menus: a pop surface without border. */
+:root .editor-module.editor-module .toolbar .popover {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-pop), var(--ring-surface);
+}
+:root .editor-module.editor-module .toolbar .popover .swatch {
+  border-color: transparent;
+  border-radius: var(--radius-sm);
+}
+:root .editor-module.editor-module .toolbar .popover .swatch:hover,
+:root .editor-module.editor-module .toolbar .popover .swatch:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+:root .editor-module.editor-module .toolbar .popover .swatch.reset {
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+:root .editor-module.editor-module .toolbar .popover .recent,
+:root .editor-module.editor-module .toolbar .popover .pending {
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .editor-module.editor-module .toolbar .popover .recent-label {
+  color: var(--text-muted);
+  font-size: var(--text-11);
+}
+:root .editor-module.editor-module .toolbar .popover .pending-btn {
+  border: none;
+  background: var(--bg-sunken);
+}
+:root .editor-module.editor-module .toolbar .popover .pending-btn.ok:hover {
+  background: var(--up-bg);
+  color: var(--up);
+}
+/* Right-hand group: page width, then the save status in 12px (saved in the up ink, failed in
+   the down ink; no dot, the dot is a proposal). */
+:root .editor-module.editor-module .toolbar-status {
+  gap: 6px;
+}
+:root .editor-module.editor-module .toolbar-status .width-toggle.active {
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: var(--weight-regular);
+}
+:root .editor-module.editor-module .save-state {
+  margin-left: 0;
+  padding: 0 6px;
+  border: none;
+  color: var(--up);
+  font-size: var(--text-12);
+}
+:root .editor-module.editor-module .save-state[data-state='saving'] {
+  color: var(--text-muted);
+}
+:root .editor-module.editor-module .save-state[data-state='error'] {
+  color: var(--down);
+}
+
+/* ── Step 3: document page. A centred 760px column with 44px on top; the title row keeps the
+   title and its actions side by side (moving them above the title is a proposal): title
+   38/600, Save version as the secondary button, history with its mono count, Export and Info as
+   30px icon buttons. Content on the editorial scale: paragraphs 16 / 1.7, H1 28/600. */
+:root .editor-module.editor-module .scroll {
+  padding: 44px var(--space-8) 0;
+}
+:root .editor-module.editor-module .column:not(.wide) {
+  max-width: 760px;
+}
+:root .editor-module.editor-module .title-row {
+  gap: 2px;
+  margin: 0 0 26px;
+}
+:root .editor-module.editor-module .doc-title {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0 var(--space-3) 0 0;
+  padding: 2px 0 4px;
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 38px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+}
+:root .editor-module.editor-module .doc-title:focus {
+  background: transparent;
+}
+:root .editor-module.editor-module .doc-title::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+/* Title row actions: 30px icon buttons; Save version is the secondary (ring) button. */
+:root .editor-module.editor-module .title-row .vctl {
+  gap: 2px;
+}
+:root .editor-module.editor-module .title-row .vbtn,
+:root .editor-module.editor-module .title-row .submit-btn,
+:root .editor-module.editor-module .title-row .info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  line-height: 1;
+}
+:root .editor-module.editor-module .title-row .vbtn:hover,
+:root .editor-module.editor-module .title-row .vbtn.on,
+:root .editor-module.editor-module .title-row .submit-btn:hover,
+:root .editor-module.editor-module .title-row .info-btn:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .title-row .vbtn:focus-visible,
+:root .editor-module.editor-module .title-row .submit-btn:focus-visible,
+:root .editor-module.editor-module .title-row .info-btn:focus-visible {
+  background: var(--focus-bg);
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .title-row .vbtn:not([aria-label]) {
+  gap: 7px;
+  margin-right: var(--space-1);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+:root .editor-module.editor-module .title-row .vbtn:not([aria-label]):hover {
+  background: var(--bg-subtle);
+}
+:root .editor-module.editor-module .title-row .vbtn:not([aria-label]):focus-visible {
+  background: var(--focus-bg);
+}
+:root .editor-module.editor-module .title-row .vbtn .count {
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+/* Content styles. */
+:root .editor-module.editor-module .prose .tiptap {
+  color: var(--text-primary);
+  font-size: var(--text-16);
+  line-height: 1.7;
+}
+:root .editor-module.editor-module .prose .tiptap p {
+  margin: 0 0 14px;
+}
+:root .editor-module.editor-module .prose .tiptap h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-28);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+:root .editor-module.editor-module .prose .tiptap h2 {
+  margin: var(--space-2) 0 14px;
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+:root .editor-module.editor-module .prose .tiptap h3 {
+  margin: var(--space-2) 0 var(--space-3);
+  font-size: 18px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+:root .editor-module.editor-module .prose .tiptap :is(h1, h2, h3):not(:first-child) {
+  margin-top: var(--space-6);
+}
+:root .editor-module.editor-module .prose .tiptap :is(ul, ol) {
+  margin: 0 0 14px;
+}
+:root .editor-module.editor-module .prose .tiptap li p {
+  margin: 0;
+}
+:root .editor-module.editor-module .prose .tiptap ul[data-type='taskList'] li > label {
+  padding-top: 0.25em;
+}
+:root .editor-module.editor-module .prose .tiptap blockquote {
+  margin: 0 0 14px;
+  padding-left: var(--space-4);
+  border-left: none;
+  box-shadow: inset 3px 0 0 var(--border);
+  color: var(--text-secondary);
+}
+:root .editor-module.editor-module .prose .tiptap code {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+:root .editor-module.editor-module .prose .tiptap pre {
+  margin: 0 0 14px;
+  padding: var(--space-4);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+:root .editor-module.editor-module .prose .tiptap pre code {
+  padding: 0;
+  background: transparent;
+}
+:root .editor-module.editor-module .prose .tiptap .otw-code-copy {
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+}
+:root .editor-module.editor-module .prose .tiptap .otw-code-copy.done {
+  background: var(--up-bg);
+  color: var(--up);
+}
+:root .editor-module.editor-module .prose .tiptap a {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+:root .editor-module.editor-module .prose .tiptap mark:not([style]) {
+  background: var(--channel-1-bg);
+}
+:root .editor-module.editor-module .prose .tiptap img {
+  border-radius: var(--radius-md);
+}
+:root .editor-module.editor-module .prose .tiptap .otw-img-toolbar {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-pop), var(--ring-surface);
+}
+:root .editor-module.editor-module .prose .tiptap .otw-video figcaption {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .editor-module.editor-module .prose .tiptap p.is-editor-empty:first-child::before {
+  color: var(--text-muted);
+}
+
+@media (max-width: 767px) {
+  :root .editor-module.editor-module .scroll {
+    padding: var(--space-6) var(--space-4) 0;
+  }
+  :root .editor-module.editor-module .doc-title {
+    flex: 1 0 100%;
+    margin-right: 0;
+    font-size: var(--text-24);
+  }
+  :root .editor-module.editor-module .title-row .submit-btn,
+  :root .editor-module.editor-module .title-row .info-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ── Step 4: screens not in the mockups, on the same tokens and shared pieces. */
+
+/* Version preview bar: a frost strip with an inset hairline over the read-only page. */
+:root .editor-module.editor-module .preview-bar {
+  min-height: 46px;
+  padding: var(--space-2) 10px var(--space-2) var(--space-4);
+  border-bottom: none;
+  background: var(--channel-1-bg);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--channel-1-fg);
+  font-size: var(--text-13);
+}
+:root .editor-module.editor-module .preview-bar .pv-note {
+  color: var(--text-secondary);
+}
+:root .editor-module.editor-module .preview-bar button {
+  height: 30px;
+}
+:root .editor-module.editor-module .ver-err {
+  padding: var(--space-2) var(--space-4) 0;
+}
+
+/* Info popover: a pop surface without border, labels muted, dates mono tabular. */
+:root .editor-module.editor-module .info-pop {
+  min-width: 260px;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-pop), var(--ring-surface);
+}
+:root .editor-module.editor-module .info-row {
+  align-items: baseline;
+  padding: 6px 0;
+  font-size: var(--text-12);
+}
+:root .editor-module.editor-module .info-row + .info-row {
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+:root .editor-module.editor-module .info-row span {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+:root .editor-module.editor-module .info-row strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-medium);
+}
+
+/* Version history modal (rendered inside the module): the search as a sunken field, the list
+   on hairlines without a frame, dates mono, Current as a frost chip, the previewed version
+   marked like a selected row (subtle fill + 3px teal inset). */
+:root .editor-module.editor-module [role='dialog'] .search {
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .editor-module.editor-module [role='dialog'] .search:focus-within {
+  background: var(--field-bg-focus);
+  color: var(--field-accent);
+  scale: var(--focus-scale);
+}
+:root .editor-module.editor-module [role='dialog'] .search input,
+:root .editor-module.editor-module [role='dialog'] .search input:focus {
+  background: transparent;
+}
+:root .editor-module.editor-module [role='dialog'] .list {
+  border: none;
+  border-radius: 0;
+}
+:root .editor-module.editor-module [role='dialog'] .list .row {
+  border-bottom: none;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .editor-module.editor-module [role='dialog'] .list .row:last-child {
+  box-shadow: none;
+}
+:root .editor-module.editor-module [role='dialog'] .list .row:hover {
+  background: var(--bg-subtle);
+}
+:root .editor-module.editor-module [role='dialog'] .list .row.active {
+  background: var(--bg-selected);
+  box-shadow: inset 3px 0 0 var(--otw-teal);
+}
+:root .editor-module.editor-module [role='dialog'] .list .main {
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-md);
+}
+:root .editor-module.editor-module [role='dialog'] .list .main:focus-visible {
+  background: var(--focus-bg);
+  transform: none;
+}
+:root .editor-module.editor-module [role='dialog'] .list .when {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+:root .editor-module.editor-module [role='dialog'] .list .current-tag {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-11);
+  line-height: 19px;
+}
+:root .editor-module.editor-module [role='dialog'] .list .note {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .editor-module.editor-module [role='dialog'] .list .del {
+  margin: 0 var(--space-1);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+}
+:root .editor-module.editor-module [role='dialog'] .list .del:hover {
+  background: var(--down-bg);
+  color: var(--down);
+}
+
+/* Table documents: title row like a page, views as a segmented control, the grid on
+   hairlines with sentence-case column names, lanes and cards as surfaces. */
+:root .editor-module.editor-module .db-title-bar {
+  padding: 44px var(--space-8) 0;
+}
+:root .editor-module.editor-module .db-title-bar .vbtn,
+:root .editor-module.editor-module .db-title-bar .vbtn:not([aria-label]) {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .editor-module.editor-module .db-title-bar .vbtn:not([aria-label]) {
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+:root .editor-module.editor-module .db-title-bar .vbtn:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .db-title-bar .vbtn .count {
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+:root .editor-module.editor-module .db-save-state {
+  top: var(--space-3);
+  right: var(--space-4);
+}
+:root .editor-module.editor-module .db {
+  padding: var(--space-6) var(--space-8) 25vh;
+}
+:root .editor-module.editor-module .db .view-tabs {
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border-bottom: none;
+}
+/* Table / Kanban / Gallery read as one segmented control: adjacent buttons on the sunken
+   track (a 2px track-coloured edge stands in for the track padding), the active one raised. */
+:root .editor-module.editor-module .db .view-tabs {
+  gap: 0;
+}
+:root .editor-module.editor-module .db .view-tabs > button:not(.width-toggle) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 2px solid var(--bg-sunken);
+  border-radius: 0;
+  background: var(--bg-sunken);
+  background-clip: padding-box;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .editor-module.editor-module .db .view-tabs > button:not(.width-toggle):first-child {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+:root .editor-module.editor-module .db .view-tabs > button:not(.width-toggle):has(+ .width-toggle) {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+:root .editor-module.editor-module .db .view-tabs > button:not(.width-toggle).active {
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .editor-module.editor-module .db .view-tabs > button:focus-visible {
+  background: var(--focus-bg);
+}
+:root .editor-module.editor-module .db .width-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+:root .editor-module.editor-module .db .width-toggle:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .db :is(.loading, .empty) {
+  color: var(--text-muted);
+  font-size: var(--text-13);
+}
+:root .editor-module.editor-module .db table {
+  border-radius: var(--radius-lg);
+}
+:root .editor-module.editor-module .db :is(th, td) {
+  border-color: var(--border-subtle);
+}
+:root .editor-module.editor-module .db th {
+  background: var(--bg-subtle);
+}
+:root .editor-module.editor-module .db .colname {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .editor-module.editor-module .db .colname:hover {
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .db tr:hover td {
+  background: var(--bg-subtle);
+}
+:root .editor-module.editor-module .db :is(.add-row, .add-card) {
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+}
+:root .editor-module.editor-module .db :is(.add-row, .add-card):hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .editor-module.editor-module .db .add-card {
+  min-height: 0;
+}
+:root .editor-module.editor-module .db .grid > .add-card {
+  background: var(--bg-subtle);
+  box-shadow: var(--ring-surface);
+}
+:root .editor-module.editor-module .db .lane {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-sunken);
+}
+:root .editor-module.editor-module .db .lane.over {
+  outline-color: var(--text-link);
+}
+:root .editor-module.editor-module .db .lane-head .count {
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-variant-numeric: tabular-nums;
+}
+:root .editor-module.editor-module .db .card {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .editor-module.editor-module .db .card:hover {
+  box-shadow: var(--shadow-hover), var(--ring-surface);
+}
+:root .editor-module.editor-module .db .card-title {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+:root .editor-module.editor-module .db .card-field {
+  color: var(--text-muted);
+}
+:root .editor-module.editor-module .db .hint {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+/* Column menu: the floating panel loses its border, the type tiles their frame. */
+:root .editor-module.editor-module .db .panel {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-pop), var(--ring-surface);
+}
+:root .editor-module.editor-module .db .panel .label {
+  font-size: var(--text-11);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+}
+:root .editor-module.editor-module .db .panel .type {
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) {
+  :root .editor-module.editor-module .db-title-bar {
+    padding: var(--space-6) var(--space-4) 0;
+  }
+  :root .editor-module.editor-module .db {
+    padding: var(--space-4) var(--space-4) 25vh;
+  }
+}
+:root .editor-module.editor-module .db .panel .type.active {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+  font-weight: var(--weight-semibold);
+}

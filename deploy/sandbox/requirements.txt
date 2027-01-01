@@ -1,0 +1,8 @@
+# Packages every Lab code run has. Extra ones go in requirements-extra.txt.
+pandas
+numpy
+scipy
+statsmodels
+scikit-learn
+matplotlib
+pyarrow

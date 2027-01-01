@@ -1,0 +1,48 @@
+name: 🔌 Connector request
+description: Ask for a broker, exchange or data provider that OpenTraderWorld does not support yet
+title: "[Connector] "
+labels: ["connector"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [list of supported connectors](https://g-otw.github.io/OpenTraderWorld/config/connectors) and the [brokers page](https://g-otw.github.io/OpenTraderWorld/config/brokers) first. If someone already asked for the same one, add a 👍 to that issue instead.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The broker, exchange or data provider.
+      placeholder: e.g. Saxo Bank
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Broker
+        - Crypto exchange
+        - Market data provider
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: use
+    attributes:
+      label: What do you want to do with it?
+      options:
+        - label: Price charts and historical data
+        - label: Import my trades into the journal
+        - label: Track my portfolio
+        - label: Place orders (paper or live)
+  - type: input
+    id: api
+    attributes:
+      label: Link to its API documentation
+      description: Leave empty if you don't know.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I have an account and can test a first version

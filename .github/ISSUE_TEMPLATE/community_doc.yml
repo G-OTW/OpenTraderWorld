@@ -1,0 +1,32 @@
+name: 📚 Community doc
+description: Suggest a guide, or report a mistake in an existing one
+title: "[Doc] "
+labels: ["docs"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Want to publish your own guide?** No issue needed: write it in the **Editor** module and click **Submit for publication**. It is reviewed, then appears in every install under **Community Docs**.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options:
+        - A mistake in an existing guide
+        - An idea for a new guide
+    validations:
+      required: true
+  - type: input
+    id: guide
+    attributes:
+      label: Guide title or link
+      description: For a new idea, the title you would give it.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What is wrong and what it should say, or what the new guide should explain.
+    validations:
+      required: true

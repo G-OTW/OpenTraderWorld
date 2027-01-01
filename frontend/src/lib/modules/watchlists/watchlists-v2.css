@@ -1,0 +1,1010 @@
+/* Watchlists, design V2 shared pieces (WATCHLIST.md §2). Every rule sits under
+   :root .watchlists-module. Tokens only; numbers mono tabular; focus is a fill plus a slight scale (the fill
+   comes from theme/components.css). Doubled module class where a component's scoped rule has
+   the same weight otherwise. */
+
+/* ── Module frame: floating sidebar and the list, 12px apart. */
+:root .watchlists-module.watchlists-module {
+  padding: var(--space-3);
+  gap: var(--space-3);
+  color: var(--text-primary);
+}
+:root .watchlists-module .split {
+  gap: var(--space-3);
+}
+
+/* ── Watchlists sidebar: 212px floating surface, sentence-case title with a ghost add,
+   34px rows, mono count, synced icon, the active list in frost. */
+:root .watchlists-module .rail {
+  flex: 0 0 212px;
+  box-sizing: border-box;
+  gap: 2px;
+  padding: var(--space-2);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  top: 0;
+}
+:root .watchlists-module .railhead {
+  margin: var(--space-1) 6px 6px 10px;
+  padding: 0;
+  border: none;
+}
+:root .watchlists-module .raillbl {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .watchlists-module .railhead .icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+:root .watchlists-module .railhead .icon:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .watchlists-module .railitem {
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .watchlists-module .railitem:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .watchlists-module .railitem.active {
+  background: var(--otw-frost);
+  color: var(--accent-fg);
+  font-weight: var(--weight-semibold);
+}
+:root .watchlists-module .rmeta {
+  gap: 6px;
+}
+:root .watchlists-module .rcount {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: var(--weight-regular);
+}
+:root .watchlists-module .synced {
+  color: var(--text-muted);
+}
+:root .watchlists-module .railitem.active .synced {
+  color: var(--text-link);
+}
+/* Dark: the active list sits on the teal of the active fill, the frost tint of the light
+   theme has no dark twin (as the journal categories). */
+:root:root[data-theme='dark'] .watchlists-module .railitem.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+}
+:root:root[data-theme='dark'] .watchlists-module .railitem.active :is(.rcount, .synced) {
+  color: var(--text-on-band-accent);
+}
+@media (max-width: 1180px) {
+  :root .watchlists-module .rail {
+    flex: none;
+  }
+  :root .watchlists-module .railitem {
+    border: none;
+  }
+}
+
+/* ── Page header: status chips, 22/600 title, description, ring buttons, primary add. */
+:root .watchlists-module .wl-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+:root .watchlists-module .wl-chip.on {
+  background: var(--channel-1-bg);
+  color: var(--channel-1-fg);
+}
+:root .watchlists-module .page-header h1 {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+:root .watchlists-module .page-header .desc {
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+:root .watchlists-module .page-header .desc:hover {
+  color: var(--text-primary);
+}
+:root .watchlists-module .page-header .actions {
+  gap: 6px;
+}
+:root .watchlists-module .updated {
+  color: var(--text-muted);
+}
+:root .watchlists-module.watchlists-module :is(.page-header .actions .btn:not(.primary), .page-header .actions .cbtn) {
+  height: 32px;
+  gap: 7px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root .watchlists-module.watchlists-module :is(.page-header .actions .btn:not(.primary), .page-header .actions .cbtn):hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+:root .watchlists-module.watchlists-module .page-header .actions .btn.primary {
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+:root:root:not([data-theme='dark']) .watchlists-module .page-header .actions .btn.primary :where(svg) {
+  color: var(--accent);
+}
+/* Settings, rename and delete stay three separate icon buttons (the grouped bar is not
+   approved): 32px ghost tiles, delete turns red on hover. */
+:root .watchlists-module .iconset {
+  gap: 2px;
+}
+:root .watchlists-module .iconset .icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+:root .watchlists-module .iconset .icon:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+}
+:root .watchlists-module .iconset .icon.lit {
+  color: var(--text-link);
+}
+:root .watchlists-module .iconset .icon.danger:hover {
+  color: var(--down);
+}
+
+/* ── View toolbar: segmented views (global `.tabs.seg`), filter field with focus C, Mark
+   news read ghost; right: auto-refresh switch, interval, API warning icon, source, columns. */
+:root .watchlists-module .controls {
+  gap: var(--space-2);
+}
+:root .watchlists-module .views {
+  margin-right: 0;
+}
+:root .watchlists-module.watchlists-module .filterbox.solo-field {
+  width: 200px;
+  min-height: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .watchlists-module.watchlists-module .filterbox.solo-field:focus-within {
+  background: var(--field-bg-focus);
+  box-shadow: none;
+}
+:root .watchlists-module .filterbox.solo-field > svg {
+  position: static;
+}
+:root .watchlists-module .filterbox.solo-field .filter {
+  height: 32px;
+  padding: 0;
+  font-size: var(--text-13);
+}
+:root .watchlists-module .controls .btn.ghost {
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+}
+:root .watchlists-module .controls .btn.ghost:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+:root .watchlists-module .sync {
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-13);
+}
+/* Switch: 32x18 track, 14px knob, teal when on (the backtest `.bt-sw` look). */
+:root .watchlists-module .wl-sw {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--data-6);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .watchlists-module .wl-sw::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-on-band);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: left var(--dur-fast) ease;
+}
+:root .watchlists-module .wl-sw:checked {
+  background: var(--field-accent);
+}
+:root .watchlists-module .wl-sw:checked::after {
+  left: 16px;
+}
+:root .watchlists-module .wl-sw:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+/* Interval and source: one framed control each, the picker borderless inside it. The
+   interval sits on the field fill with its clock; the source on the surface with its label. */
+:root .watchlists-module .interval {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-width: 0;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 0 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--text-muted);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .watchlists-module .interval.source {
+  width: auto;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .watchlists-module .interval:has(.trigger:disabled) {
+  opacity: 0.55;
+}
+/* The focus scale makes the box a stacking context: lift it so its open list stays above
+   the table below. */
+:root .watchlists-module .interval:is(:focus-within, :has(.trigger[aria-expanded='true'])) {
+  position: relative;
+  z-index: var(--z-dropdown);
+  background: var(--field-bg-focus);
+  box-shadow: none;
+  scale: var(--focus-scale);
+}
+:root .watchlists-module .interval .dd {
+  min-width: 0;
+}
+:root .watchlists-module.watchlists-module .interval .dd .trigger {
+  height: 32px;
+  gap: 6px;
+  padding: 0 10px 0 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-13);
+}
+:root .watchlists-module.watchlists-module .interval .dd .trigger:is(:hover, [aria-expanded='true']) {
+  background: transparent;
+}
+:root .watchlists-module.watchlists-module .interval.source .dd .trigger {
+  max-width: 220px;
+  font-weight: var(--weight-semibold);
+}
+:root .watchlists-module .srclbl {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+/* API limits: a warn icon beside the source picker, the full text on hover; the custom
+   source variant opens Settings → API rate tracking. */
+:root .watchlists-module .ratewarn-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  cursor: help;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .watchlists-module a.ratewarn-ic {
+  cursor: pointer;
+}
+:root .watchlists-module .ratewarn-ic:is(:hover, :focus-visible) {
+  outline: none;
+  background: color-mix(in srgb, var(--warn-bg) 80%, var(--warn));
+  scale: var(--focus-scale-btn);
+}
+/* Column picker: a 34px ring tile. */
+:root .watchlists-module .controls .picker > .icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--ring-surface);
+}
+:root .watchlists-module .controls .picker > .icon:is(:hover, .on) {
+  background: var(--bg-subtle);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .watchlists-module :is(.interval, .ratewarn-ic, .wl-sw, .filterbox.solo-field) {
+    scale: none !important;
+  }
+}
+@media (max-width: 900px) {
+  :root .watchlists-module.watchlists-module .filterbox.solo-field {
+    flex: 1 1 200px;
+    width: auto;
+    height: 44px;
+  }
+  :root .watchlists-module .interval {
+    flex: 1 1 140px;
+  }
+}
+
+/* ════════ Step 1: Table ════════ */
+/* The card: Upcoming strip on top, the table under it, one surface. */
+:root .watchlists-module .tablecard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .watchlists-module .strip {
+  gap: 10px;
+  padding: 10px var(--space-4);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  font-size: 12.5px;
+}
+:root .watchlists-module .striplbl,
+:root .watchlists-module .wtbl .badge.evt,
+:root .watchlists-module .striprow .badge {
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+  letter-spacing: 0;
+}
+:root .watchlists-module .striplbl {
+  text-transform: uppercase;
+}
+:root .watchlists-module .wtbl .badge.evt {
+  font-size: 10.5px;
+  line-height: 17px;
+  text-transform: none;
+}
+:root .watchlists-module .stripnote {
+  color: var(--text-muted);
+}
+:root .watchlists-module .tablewrap {
+  max-height: max(420px, calc(100vh - 300px));
+}
+/* Header: sentence case 11.5/500, sticky on the surface. */
+:root .watchlists-module .wtbl th {
+  height: 36px;
+  padding: 0 10px;
+  background: var(--bg-surface);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .watchlists-module .wtbl th.symth {
+  padding-left: var(--space-4);
+}
+:root .watchlists-module .wtbl .sort:hover,
+:root .watchlists-module .wtbl .caret.active {
+  color: var(--text-primary);
+}
+/* Rows: 52px, hairline dividers, hover on the subtle ground, selection on the selected
+   tint (no ring). */
+:root .watchlists-module .wtbl td {
+  height: 52px;
+  padding: 0 10px;
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+:root .watchlists-module .wtbl tbody tr:last-child td {
+  box-shadow: none;
+}
+:root .watchlists-module .wtbl td.num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .watchlists-module .wtbl tbody tr:not(.sechead):hover td {
+  background: var(--bg-subtle);
+}
+:root .watchlists-module .wtbl tbody tr.sel td {
+  background: var(--bg-selected);
+}
+:root .watchlists-module .wtbl tbody tr.sel {
+  outline: none;
+}
+:root .watchlists-module .wtbl .na {
+  color: var(--text-muted);
+}
+/* Symbol cell: ticker 13.5/600, news chip with its icon, name · exchange, source icon. */
+:root .watchlists-module .symtd {
+  padding-left: var(--space-4);
+}
+:root .watchlists-module .symrow {
+  gap: 6px;
+}
+:root .watchlists-module .sym {
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: var(--weight-semibold);
+}
+:root .watchlists-module .subtle {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 16px;
+  max-width: 240px;
+}
+:root .watchlists-module .newsb {
+  height: 19px;
+  gap: 4px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--neutral-chip-bg);
+  color: var(--neutral-chip);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .watchlists-module .newsb:is(:hover, :focus-visible) {
+  outline: none;
+  background: var(--border);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+}
+:root .watchlists-module .srcic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .watchlists-module .srcic.pinned {
+  color: var(--text-link);
+}
+:root .watchlists-module .srcic:is(:hover, :focus-visible) {
+  outline: none;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  scale: var(--focus-scale-btn);
+}
+/* Price, changes (sign + colour, no arrows), 52-week tick, RSI chip. */
+:root .watchlists-module .wtbl .price {
+  font-weight: var(--weight-medium);
+}
+:root .watchlists-module .wtbl .delta {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+:root .watchlists-module .wtbl .range .track {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--border);
+}
+:root .watchlists-module .wtbl .range .mark {
+  width: 2px;
+  height: 10px;
+  margin: -5px 0 0 -1px;
+  border-radius: 1px;
+  background: var(--text-primary);
+}
+:root .watchlists-module .rsi.rsichip {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: var(--text-11);
+  font-weight: var(--weight-medium);
+  line-height: 19px;
+}
+/* Targets, notes, row actions: same behaviour, V2 inks. */
+:root .watchlists-module .tlbl {
+  color: var(--text-muted);
+}
+:root .watchlists-module .note {
+  color: var(--text-secondary);
+}
+:root .watchlists-module .addnote {
+  color: var(--text-muted);
+}
+:root .watchlists-module .actions .icon {
+  border-radius: 7px;
+  color: var(--text-muted);
+}
+:root .watchlists-module .actions .icon:is(:hover, :focus-visible) {
+  outline: none;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+:root .watchlists-module .actions .bell.armed {
+  color: var(--text-link);
+}
+:root .watchlists-module .actions .bell.armed :where(svg) {
+  fill: currentColor;
+}
+:root .watchlists-module .actions .rowact.danger:hover {
+  color: var(--down);
+}
+/* Section header: sentence case on the subtle ground. */
+:root .watchlists-module .sechead td {
+  height: 32px;
+  padding: 0 var(--space-4);
+  background: var(--bg-subtle);
+}
+:root .watchlists-module .secbtn {
+  color: var(--text-secondary);
+}
+:root .watchlists-module .secname {
+  font-size: var(--text-12);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .watchlists-module .seccount {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+/* Flag filter chips: 28px tiles, the active one filled. */
+:root .watchlists-module .flagchip {
+  border: none;
+  border-radius: 8px;
+}
+:root .watchlists-module .flagchip:hover {
+  background: var(--bg-surface);
+}
+:root .watchlists-module .flagchip.on {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+@media (max-width: 900px) {
+  :root .watchlists-module .strip {
+    flex-wrap: wrap;
+  }
+  :root .watchlists-module .wtbl thead tr {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: none;
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+  :root .watchlists-module .wtbl thead th {
+    box-shadow: none;
+  }
+  :root .watchlists-module .wtbl .sort,
+  :root .watchlists-module .wtbl .sort.numeric {
+    border: none;
+    background: var(--bg-sunken);
+    border-radius: 8px;
+  }
+  :root .watchlists-module .wtbl tbody tr {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: none;
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+  :root .watchlists-module .wtbl tbody td {
+    height: auto;
+    padding: 0;
+    box-shadow: none;
+  }
+  :root .watchlists-module .wtbl tbody td[data-label]::before {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+
+/* ════════ Steps 2 to 4: Heatmap, Compare, Correlation ════════ */
+/* Each view is one card: the window / period control and its sentence on top. */
+:root .watchlists-module :is(.heat, .cmp, .corr) {
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+:root .watchlists-module :is(.heat, .cmp, .corr) > .bar {
+  gap: 10px;
+}
+/* Period / window: segmented track, the active pill raised on the surface. */
+:root .watchlists-module :is(.heat, .cmp, .corr) > .bar > .seg {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+}
+:root .watchlists-module.watchlists-module :is(.heat, .cmp, .corr) > .bar > .seg .chip {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .watchlists-module.watchlists-module :is(.heat, .cmp, .corr) > .bar > .seg .chip:hover {
+  color: var(--text-primary);
+}
+:root .watchlists-module.watchlists-module :is(.heat, .cmp, .corr) > .bar > .seg .chip.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--ring-surface);
+}
+:root .watchlists-module.watchlists-module :is(.heat, .cmp, .corr) > .bar > .seg .chip:focus-visible {
+  outline: none;
+  background: var(--bg-surface);
+  scale: var(--focus-scale-btn);
+}
+:root .watchlists-module :is(.heat, .cmp, .corr) > .bar .note {
+  color: var(--text-muted);
+  font-size: var(--text-12);
+}
+/* Not covered list: hairline above, sentence-case label. */
+:root .watchlists-module :is(.cmp, .corr) .nc {
+  border-top: none;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  color: var(--text-muted);
+}
+:root .watchlists-module :is(.cmp, .corr) .nc .lbl {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .watchlists-module :is(.cmp, .corr) .ncrow b {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+}
+
+/* Heatmap tiles: square corners (user decision), ticker top left, the signed change and
+   the size caption at the bottom; fill = up / down tint (opacity from the move), neutral
+   at 0. Hover / focus darken the tile slightly and lift it, no ring. */
+:root .watchlists-module .heat .tile {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 0;
+  outline: none;
+  color: var(--text-primary);
+  text-align: left;
+  transition: filter var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .watchlists-module .heat .tile:is(.lit, :focus-visible) {
+  outline: none;
+  z-index: 1;
+  filter: brightness(0.96);
+  scale: 1.01;
+}
+:root:root[data-theme='dark'] .watchlists-module .heat .tile:is(.lit, :focus-visible) {
+  filter: brightness(1.15);
+}
+:root .watchlists-module .heat .tile .sym {
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+:root .watchlists-module .heat .tile .chg {
+  margin-top: auto;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+}
+:root .watchlists-module .heat .tile .chg.up {
+  color: var(--up);
+}
+:root .watchlists-module .heat .tile .chg.dn {
+  color: var(--down);
+}
+:root .watchlists-module .heat .tile .unk {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+:root .watchlists-module .heat .tile.big .sym {
+  font-size: 20px;
+}
+:root .watchlists-module .heat .tile.big .chg {
+  font-size: 24px;
+}
+
+/* Compare: the legend as pill buttons, sorted by performance, each with its signed %. */
+:root .watchlists-module .cmp .chart-legend.inline {
+  gap: 6px;
+}
+:root .watchlists-module .cmp .chart-legend .entry {
+  height: 30px;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .watchlists-module .cmp .chart-legend button.entry:is(:hover, :focus-visible) {
+  outline: none;
+  background: var(--bg-subtle);
+  scale: var(--focus-scale-btn);
+}
+:root .watchlists-module .cmp .chart-legend .entry[aria-pressed='true'] {
+  background: var(--bg-sunken);
+  box-shadow: none;
+}
+:root .watchlists-module .cmp .chart-legend .name {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+:root .watchlists-module .cmp .chart-legend .value {
+  font-size: 12px;
+}
+:root .watchlists-module .cmp .chart-legend .value.up {
+  color: var(--up);
+}
+:root .watchlists-module .cmp .chart-legend .value.down {
+  color: var(--down);
+}
+
+/* Correlation: cells radius 8 (52px max), mono values, light ink on the strong cells, a
+   −1…+1 diverging bar as the legend. */
+:root .watchlists-module .corr {
+  --wl-ink-strong: var(--text-on-active);
+}
+:root:root[data-theme='dark'] .watchlists-module .corr {
+  --wl-ink-strong: var(--bg-page);
+}
+:root .watchlists-module .corr .cell {
+  border-radius: 8px;
+  font-size: 12px;
+  outline: none;
+  transition: opacity var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+:root .watchlists-module .corr .cell.on {
+  box-shadow: inset 0 0 0 2px var(--text-primary);
+}
+:root .watchlists-module .corr .h {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+:root .watchlists-module .corr .h.lit {
+  color: var(--text-primary);
+}
+:root .watchlists-module .corr .gscale {
+  gap: 6px;
+}
+:root .watchlists-module .corr .gbar {
+  width: 160px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--down), var(--bg-sunken) 50%, var(--up));
+}
+:root .watchlists-module .corr .gscale .sl {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+/* A short tile keeps ticker and change on one centred line. */
+:root .watchlists-module .heat .tile.flat {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 10px;
+}
+:root .watchlists-module .heat .tile.flat .chg {
+  margin-top: 0;
+  font-size: 12.5px;
+}
+:root .watchlists-module .heat .tile.flat .sym {
+  font-size: 13px;
+}
+/* Dark: the active pill sits on the card surface, so it takes the raised key fill. */
+:root:root[data-theme='dark'] .watchlists-module.watchlists-module :is(.heat, .cmp, .corr) > .bar > .seg .chip.active {
+  background: var(--bg-kbd);
+}
+
+/* ════════ Step 5: modals and popovers (shared components only) ════════
+   The modals render in a portal, outside the module: their content root carries `.wl-m`. */
+/* Search field (Add symbol): the shared solo field, focus C, the dialog's 40px field. */
+:root .searchbox.solo-field.solo-field {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+}
+:root .searchbox.solo-field > svg {
+  position: static;
+  flex: none;
+}
+:root .searchbox.solo-field .search {
+  height: 38px;
+  padding: 0;
+}
+/* Toggle groups (Crypto / Stocks, alert metric): one segmented track, the active pill raised. */
+:root .wl-m :is(.kinds, .seg) {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+}
+:root .wl-m :is(.kinds .chip, .seg .segbtn) {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .wl-m :is(.kinds .chip, .seg .segbtn):hover {
+  color: var(--text-primary);
+}
+:root .wl-m :is(.kinds .chip.active, .seg .segbtn.on) {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--ring-surface);
+}
+:root:root[data-theme='dark'] .wl-m :is(.kinds .chip.active, .seg .segbtn.on) {
+  background: var(--bg-kbd);
+}
+:root .wl-m :is(.kinds .chip, .seg .segbtn):focus-visible {
+  outline: none;
+  background: var(--bg-surface);
+  scale: var(--focus-scale-btn);
+}
+/* Channel chips: fill chips, frost when picked. */
+:root .wl-m .chans .chip {
+  height: 28px;
+  gap: 6px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+:root .wl-m .chans .chip.active {
+  background: var(--otw-frost);
+  color: var(--accent-fg);
+}
+:root:root[data-theme='dark'] .wl-m .chans .chip.active {
+  background: var(--bg-active);
+  color: var(--text-on-active);
+}
+/* Field labels as the shared dialog label (12/500); the list heading as a section title in
+   small caps (11/600, .06em). */
+:root .wl-m .lbl {
+  color: var(--text-secondary);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root .wl-m h4 {
+  color: var(--text-muted);
+  font-size: var(--text-11);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* Switch for the on / off settings (daily digest), the toolbar `.wl-sw` look. */
+:root .wl-m .wl-sw {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 18px;
+  margin: 1px 0 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--data-6);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, scale var(--dur-fast) ease;
+}
+:root .wl-m .wl-sw::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-on-band);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: left var(--dur-fast) ease;
+}
+:root .wl-m .wl-sw:checked {
+  background: var(--field-accent);
+}
+:root .wl-m .wl-sw:checked::after {
+  left: 16px;
+}
+:root .wl-m .wl-sw:focus-visible {
+  outline: none;
+  scale: var(--focus-scale-btn);
+}
+/* Flag picker (row edit): 28px tiles, the picked one raised, no ring colour. */
+:root .wl-m .flag {
+  border: none;
+  border-radius: 8px;
+}
+:root .wl-m .flag.on {
+  background: var(--bg-surface);
+  box-shadow: var(--ring-surface);
+}
+/* Column picker popover: the surface menu. */
+:root .watchlists-module .picker .menu {
+  border: none;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-modal);
+}
